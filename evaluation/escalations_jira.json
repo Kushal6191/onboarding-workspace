@@ -1,0 +1,142 @@
+{
+  "issueUpdates": [
+    {
+      "fields": {
+        "description": "Account: Juniper Learning (ACC-014, enterprise, ARR $500,000)\nTask: Complete security questionnaire (ACC-014/sec_quest)\nIssue: blocked; blocked for 14 business days\nCause: Questionnaire returned incomplete: data residency section and SOC 2 bridge letter unanswered\nAction needed from: Customer admin\nEscalation level 4 (Executive sponsor); SLA critical\nNotify: Customer admin, Customer success manager, Account executive, Onboarding manager, VP customer success\nDownstream tasks held up: 6\nSynthetic data from the onboarding-workspace project.",
+        "duedate": "2026-11-03",
+        "issuetype": {
+          "name": "Task"
+        },
+        "labels": [
+          "onboarding-escalation",
+          "level-4",
+          "blocked",
+          "security",
+          "enterprise"
+        ],
+        "priority": {
+          "name": "Highest"
+        },
+        "project": {
+          "key": "ONB"
+        },
+        "summary": "[ACC-014] Complete security questionnaire: blocked for 14 business days"
+      }
+    },
+    {
+      "fields": {
+        "description": "Account: Kestrel Robotics (ACC-005, mid_market, ARR $115,000)\nTask: Schedule kickoff call (ACC-005/kickoff_sched)\nIssue: no_progress; no update for 6 business days, 21 business days past due\nCause: no blocker recorded\nAction needed from: Customer success manager\nEscalation level 2 (Account team (SLA breach)); SLA breached\nNotify: Customer success manager, Account executive\nDownstream tasks held up: 10\nSynthetic data from the onboarding-workspace project.",
+        "duedate": "2026-11-05",
+        "issuetype": {
+          "name": "Task"
+        },
+        "labels": [
+          "onboarding-escalation",
+          "level-2",
+          "no-progress",
+          "kickoff",
+          "mid-market"
+        ],
+        "priority": {
+          "name": "Medium"
+        },
+        "project": {
+          "key": "ONB"
+        },
+        "summary": "[ACC-005] Schedule kickoff call: no update for 6 business days"
+      }
+    },
+    {
+      "fields": {
+        "description": "Account: Kestrel Labs (ACC-018, mid_market, ARR $81,000)\nTask: Review security questionnaire (ACC-018/sec_review)\nIssue: blocked; blocked for 7 business days\nCause: No reviewer assigned: security review queue is full\nAction needed from: Security reviewer\nEscalation level 2 (Account team (SLA breach)); SLA breached\nNotify: Security reviewer, Customer success manager, Account executive\nDownstream tasks held up: 4\nSynthetic data from the onboarding-workspace project.",
+        "duedate": "2026-11-05",
+        "issuetype": {
+          "name": "Task"
+        },
+        "labels": [
+          "onboarding-escalation",
+          "level-2",
+          "blocked",
+          "security",
+          "mid-market"
+        ],
+        "priority": {
+          "name": "Medium"
+        },
+        "project": {
+          "key": "ONB"
+        },
+        "summary": "[ACC-018] Review security questionnaire: blocked for 7 business days"
+      }
+    },
+    {
+      "fields": {
+        "description": "Account: Birchwood Energy (ACC-010, smb, ARR $22,000)\nTask: Roll out end-user training (ACC-010/user_training)\nIssue: no_progress; no update for 6 business days\nCause: no blocker recorded\nAction needed from: Customer admin\nEscalation level 1 (Owner reminder); SLA at_risk\nNotify: Customer admin\nDownstream tasks held up: 1\nSynthetic data from the onboarding-workspace project.",
+        "duedate": "2026-11-07",
+        "issuetype": {
+          "name": "Task"
+        },
+        "labels": [
+          "onboarding-escalation",
+          "level-1",
+          "no-progress",
+          "training",
+          "smb"
+        ],
+        "priority": {
+          "name": "Low"
+        },
+        "project": {
+          "key": "ONB"
+        },
+        "summary": "[ACC-010] Roll out end-user training: no update for 6 business days"
+      }
+    },
+    {
+      "fields": {
+        "description": "Account: Juniper Labs (ACC-012, enterprise, ARR $492,000)\nTask: Configure SSO (ACC-012/sso_config)\nIssue: overdue; 6 business days past due\nCause: no blocker recorded\nAction needed from: Implementation engineer\nEscalation level 2 (Account team (SLA breach)); SLA breached\nNotify: Implementation engineer, Customer success manager, Account executive\nDownstream tasks held up: 4\nSynthetic data from the onboarding-workspace project.",
+        "duedate": "2026-11-05",
+        "issuetype": {
+          "name": "Task"
+        },
+        "labels": [
+          "onboarding-escalation",
+          "level-2",
+          "overdue",
+          "sso",
+          "enterprise"
+        ],
+        "priority": {
+          "name": "Medium"
+        },
+        "project": {
+          "key": "ONB"
+        },
+        "summary": "[ACC-012] Configure SSO: 6 business days past due"
+      }
+    },
+    {
+      "fields": {
+        "description": "Account: Meridian Finance (ACC-024, mid_market, ARR $111,000)\nTask: Hold executive value check-in (ACC-024/exec_checkin)\nIssue: overdue; 6 business days past due\nCause: no blocker recorded\nAction needed from: Account executive\nEscalation level 1 (Owner reminder); SLA at_risk\nNotify: Account executive\nDownstream tasks held up: 0\nSynthetic data from the onboarding-workspace project.",
+        "duedate": "2026-11-07",
+        "issuetype": {
+          "name": "Task"
+        },
+        "labels": [
+          "onboarding-escalation",
+          "level-1",
+          "overdue",
+          "commercial",
+          "mid-market"
+        ],
+        "priority": {
+          "name": "Low"
+        },
+        "project": {
+          "key": "ONB"
+        },
+        "summary": "[ACC-024] Hold executive value check-in: 6 business days past due"
+      }
+    }
+  ]
+}

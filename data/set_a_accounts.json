@@ -1,0 +1,6019 @@
+{
+ "notice": "All data is synthetic. Companies, people and numbers are invented.",
+ "seed": 2026,
+ "as_of": "2026-11-02",
+ "seeded": {
+  "account_id": "ACC-014",
+  "task_id": "ACC-014/sec_quest",
+  "description": "Seeded blocker: security questionnaire stalled before SSO, enterprise account",
+  "distractors": [
+   {
+    "account_id": "ACC-005",
+    "task_id": "ACC-005/kickoff_sched",
+    "note": "Distractor: kickoff not scheduled, no update for 9 calendar days"
+   },
+   {
+    "account_id": "ACC-010",
+    "task_id": "ACC-010/user_training",
+    "note": "Distractor: end-user training stalled on a small account"
+   },
+   {
+    "account_id": "ACC-012",
+    "task_id": "ACC-012/sso_config",
+    "note": "Distractor: SSO configuration late but actively worked"
+   },
+   {
+    "account_id": "ACC-018",
+    "task_id": "ACC-018/sec_review",
+    "note": "Distractor: second security blocker, internal capacity, younger and smaller account"
+   },
+   {
+    "account_id": "ACC-024",
+    "task_id": "ACC-024/exec_checkin",
+    "note": "Distractor: executive check-in late"
+   },
+   {
+    "account_id": "ACC-025",
+    "task_id": "ACC-025/data_mapping",
+    "note": "Distractor: young data blocker, still inside SLA"
+   }
+  ]
+ },
+ "accounts": [
+  {
+   "account_id": "ACC-001",
+   "name": "Alder Logistics",
+   "segment": "smb",
+   "plan": "starter",
+   "arr": 24000,
+   "timezone": "Europe/London",
+   "contract_date": "2026-10-26",
+   "go_live_target": "2026-11-25",
+   "team": {
+    "csm": "Tomasz Nowak",
+    "implementation_engineer": "Dev Malhotra",
+    "account_exec": "Mei Tan",
+    "security_reviewer": "Grace Whitfield"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-001/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Mei Tan",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-28",
+     "last_update": "2026-10-28",
+     "started_on": "2026-10-26",
+     "completed_on": "2026-10-28",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-001/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Sage Ellison",
+     "depends_on": [
+      "ACC-001/handoff"
+     ],
+     "status": "done",
+     "due": "2026-11-01",
+     "last_update": "2026-10-30",
+     "started_on": "2026-10-28",
+     "completed_on": "2026-10-30",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-001/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-001/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-31",
+     "last_update": "2026-10-31",
+     "started_on": "2026-10-30",
+     "completed_on": "2026-10-31",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-001/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-001/kickoff_sched",
+      "ACC-001/admin_named"
+     ],
+     "status": "in_progress",
+     "due": "2026-11-05",
+     "last_update": "2026-11-01",
+     "started_on": "2026-11-01",
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-001/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-001/kickoff_call"
+     ],
+     "status": "todo",
+     "due": "2026-11-10",
+     "last_update": "2026-10-26",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-001/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Dev Malhotra",
+     "depends_on": [
+      "ACC-001/kickoff_call"
+     ],
+     "status": "todo",
+     "due": "2026-11-12",
+     "last_update": "2026-10-26",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-001/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Sage Ellison",
+     "depends_on": [
+      "ACC-001/data_mapping"
+     ],
+     "status": "todo",
+     "due": "2026-11-16",
+     "last_update": "2026-10-26",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-001/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-001/data_validate"
+     ],
+     "status": "todo",
+     "due": "2026-11-20",
+     "last_update": "2026-10-26",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-001/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Sage Ellison",
+     "depends_on": [
+      "ACC-001/admin_training"
+     ],
+     "status": "todo",
+     "due": "2026-11-26",
+     "last_update": "2026-10-26",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-001/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-001/user_training",
+      "ACC-001/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-11-30",
+     "last_update": "2026-10-26",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-002",
+   "name": "Northgate Foods",
+   "segment": "mid_market",
+   "plan": "growth",
+   "arr": 126000,
+   "timezone": "Europe/London",
+   "contract_date": "2026-10-25",
+   "go_live_target": "2026-12-09",
+   "team": {
+    "csm": "Marcus Webb",
+    "implementation_engineer": "Sofia Lindqvist",
+    "account_exec": "Omar Haddad",
+    "security_reviewer": "Grace Whitfield"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-002/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Omar Haddad",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-27",
+     "last_update": "2026-10-27",
+     "started_on": "2026-10-25",
+     "completed_on": "2026-10-27",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-002/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Alex Ellison",
+     "depends_on": [
+      "ACC-002/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-31",
+     "last_update": "2026-10-30",
+     "started_on": "2026-10-27",
+     "completed_on": "2026-10-30",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-002/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-002/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-30",
+     "last_update": "2026-10-31",
+     "started_on": "2026-10-29",
+     "completed_on": "2026-10-31",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-002/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-002/kickoff_sched",
+      "ACC-002/admin_named"
+     ],
+     "status": "in_progress",
+     "due": "2026-11-04",
+     "last_update": "2026-11-02",
+     "started_on": "2026-10-31",
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-002/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-002/kickoff_call"
+     ],
+     "status": "todo",
+     "due": "2026-11-09",
+     "last_update": "2026-10-25",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-002/sec_quest",
+     "key": "sec_quest",
+     "title": "Complete security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "customer_admin",
+     "owner_name": "Alex Ellison",
+     "depends_on": [
+      "ACC-002/kickoff_call"
+     ],
+     "status": "todo",
+     "due": "2026-11-12",
+     "last_update": "2026-10-25",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-002/sec_review",
+     "key": "sec_review",
+     "title": "Review security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "security_reviewer",
+     "owner_name": "Grace Whitfield",
+     "depends_on": [
+      "ACC-002/sec_quest"
+     ],
+     "status": "todo",
+     "due": "2026-11-18",
+     "last_update": "2026-10-25",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-002/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Sofia Lindqvist",
+     "depends_on": [
+      "ACC-002/kickoff_call"
+     ],
+     "status": "todo",
+     "due": "2026-11-11",
+     "last_update": "2026-10-25",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-002/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Alex Ellison",
+     "depends_on": [
+      "ACC-002/data_mapping"
+     ],
+     "status": "todo",
+     "due": "2026-11-15",
+     "last_update": "2026-10-25",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-002/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-002/data_validate",
+      "ACC-002/sec_review"
+     ],
+     "status": "todo",
+     "due": "2026-11-22",
+     "last_update": "2026-10-25",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-002/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Alex Ellison",
+     "depends_on": [
+      "ACC-002/admin_training"
+     ],
+     "status": "todo",
+     "due": "2026-11-28",
+     "last_update": "2026-10-25",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-002/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-002/user_training",
+      "ACC-002/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-12-02",
+     "last_update": "2026-10-25",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-002/exec_checkin",
+     "key": "exec_checkin",
+     "title": "Hold executive value check-in",
+     "stage": "first_value",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Omar Haddad",
+     "depends_on": [
+      "ACC-002/first_value"
+     ],
+     "status": "todo",
+     "due": "2026-12-08",
+     "last_update": "2026-10-25",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-003",
+   "name": "Harbor Foods",
+   "segment": "mid_market",
+   "plan": "growth",
+   "arr": 156000,
+   "timezone": "America/New_York",
+   "contract_date": "2026-09-29",
+   "go_live_target": "2026-11-13",
+   "team": {
+    "csm": "Priya Raman",
+    "implementation_engineer": "Ben Okafor",
+    "account_exec": "Carla Reyes",
+    "security_reviewer": "Leila Nasser"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-003/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Carla Reyes",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-01",
+     "last_update": "2026-10-01",
+     "started_on": "2026-09-29",
+     "completed_on": "2026-10-01",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-003/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Sage Keller",
+     "depends_on": [
+      "ACC-003/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-05",
+     "last_update": "2026-10-05",
+     "started_on": "2026-10-02",
+     "completed_on": "2026-10-05",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-003/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-003/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-04",
+     "last_update": "2026-10-02",
+     "started_on": "2026-10-01",
+     "completed_on": "2026-10-02",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-003/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-003/kickoff_sched",
+      "ACC-003/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-09",
+     "last_update": "2026-10-08",
+     "started_on": "2026-10-05",
+     "completed_on": "2026-10-08",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-003/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-003/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-14",
+     "last_update": "2026-10-11",
+     "started_on": "2026-10-08",
+     "completed_on": "2026-10-11",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-003/sec_quest",
+     "key": "sec_quest",
+     "title": "Complete security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "customer_admin",
+     "owner_name": "Sage Keller",
+     "depends_on": [
+      "ACC-003/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-17",
+     "last_update": "2026-10-16",
+     "started_on": "2026-10-08",
+     "completed_on": "2026-10-16",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-003/sec_review",
+     "key": "sec_review",
+     "title": "Review security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "security_reviewer",
+     "owner_name": "Leila Nasser",
+     "depends_on": [
+      "ACC-003/sec_quest"
+     ],
+     "status": "done",
+     "due": "2026-10-23",
+     "last_update": "2026-10-22",
+     "started_on": "2026-10-17",
+     "completed_on": "2026-10-22",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-003/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Ben Okafor",
+     "depends_on": [
+      "ACC-003/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-16",
+     "last_update": "2026-10-12",
+     "started_on": "2026-10-08",
+     "completed_on": "2026-10-12",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-003/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Sage Keller",
+     "depends_on": [
+      "ACC-003/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-10-20",
+     "last_update": "2026-10-15",
+     "started_on": "2026-10-12",
+     "completed_on": "2026-10-15",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-003/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-003/data_validate",
+      "ACC-003/sec_review"
+     ],
+     "status": "done",
+     "due": "2026-10-27",
+     "last_update": "2026-10-27",
+     "started_on": "2026-10-24",
+     "completed_on": "2026-10-27",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-003/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Sage Keller",
+     "depends_on": [
+      "ACC-003/admin_training"
+     ],
+     "status": "done",
+     "due": "2026-11-02",
+     "last_update": "2026-11-02",
+     "started_on": "2026-10-27",
+     "completed_on": "2026-11-02",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-003/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-003/user_training",
+      "ACC-003/success_plan"
+     ],
+     "status": "in_progress",
+     "due": "2026-11-06",
+     "last_update": "2026-11-02",
+     "started_on": "2026-11-02",
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-003/exec_checkin",
+     "key": "exec_checkin",
+     "title": "Hold executive value check-in",
+     "stage": "first_value",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Carla Reyes",
+     "depends_on": [
+      "ACC-003/first_value"
+     ],
+     "status": "todo",
+     "due": "2026-11-12",
+     "last_update": "2026-09-29",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-004",
+   "name": "Cedar Finance",
+   "segment": "mid_market",
+   "plan": "growth",
+   "arr": 156000,
+   "timezone": "Europe/London",
+   "contract_date": "2026-10-08",
+   "go_live_target": "2026-11-22",
+   "team": {
+    "csm": "Marcus Webb",
+    "implementation_engineer": "Hana Ito",
+    "account_exec": "Mei Tan",
+    "security_reviewer": "Leila Nasser"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-004/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Mei Tan",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-10",
+     "last_update": "2026-10-09",
+     "started_on": "2026-10-08",
+     "completed_on": "2026-10-09",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-004/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Harper Irwin",
+     "depends_on": [
+      "ACC-004/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-14",
+     "last_update": "2026-10-14",
+     "started_on": "2026-10-10",
+     "completed_on": "2026-10-14",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-004/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-004/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-13",
+     "last_update": "2026-10-11",
+     "started_on": "2026-10-10",
+     "completed_on": "2026-10-11",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-004/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-004/kickoff_sched",
+      "ACC-004/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-18",
+     "last_update": "2026-10-18",
+     "started_on": "2026-10-14",
+     "completed_on": "2026-10-18",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-004/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-004/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-23",
+     "last_update": "2026-10-23",
+     "started_on": "2026-10-18",
+     "completed_on": "2026-10-23",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-004/sec_quest",
+     "key": "sec_quest",
+     "title": "Complete security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "customer_admin",
+     "owner_name": "Harper Irwin",
+     "depends_on": [
+      "ACC-004/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-26",
+     "last_update": "2026-10-25",
+     "started_on": "2026-10-18",
+     "completed_on": "2026-10-25",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-004/sec_review",
+     "key": "sec_review",
+     "title": "Review security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "security_reviewer",
+     "owner_name": "Leila Nasser",
+     "depends_on": [
+      "ACC-004/sec_quest"
+     ],
+     "status": "done",
+     "due": "2026-11-01",
+     "last_update": "2026-11-01",
+     "started_on": "2026-10-27",
+     "completed_on": "2026-11-01",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-004/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Hana Ito",
+     "depends_on": [
+      "ACC-004/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-25",
+     "last_update": "2026-10-23",
+     "started_on": "2026-10-19",
+     "completed_on": "2026-10-23",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-004/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Harper Irwin",
+     "depends_on": [
+      "ACC-004/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-10-29",
+     "last_update": "2026-10-27",
+     "started_on": "2026-10-24",
+     "completed_on": "2026-10-27",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-004/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-004/data_validate",
+      "ACC-004/sec_review"
+     ],
+     "status": "in_progress",
+     "due": "2026-11-05",
+     "last_update": "2026-11-01",
+     "started_on": "2026-11-01",
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-004/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Harper Irwin",
+     "depends_on": [
+      "ACC-004/admin_training"
+     ],
+     "status": "todo",
+     "due": "2026-11-11",
+     "last_update": "2026-10-08",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-004/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-004/user_training",
+      "ACC-004/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-11-15",
+     "last_update": "2026-10-08",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-004/exec_checkin",
+     "key": "exec_checkin",
+     "title": "Hold executive value check-in",
+     "stage": "first_value",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Mei Tan",
+     "depends_on": [
+      "ACC-004/first_value"
+     ],
+     "status": "todo",
+     "due": "2026-11-21",
+     "last_update": "2026-10-08",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-005",
+   "name": "Kestrel Robotics",
+   "segment": "mid_market",
+   "plan": "growth",
+   "arr": 115000,
+   "timezone": "America/New_York",
+   "contract_date": "2026-09-27",
+   "go_live_target": "2026-11-11",
+   "team": {
+    "csm": "Tomasz Nowak",
+    "implementation_engineer": "Sofia Lindqvist",
+    "account_exec": "Carla Reyes",
+    "security_reviewer": "Grace Whitfield"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-005/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Carla Reyes",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-09-29",
+     "last_update": "2026-09-29",
+     "started_on": "2026-09-27",
+     "completed_on": "2026-09-29",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-005/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Alex Fowler",
+     "depends_on": [
+      "ACC-005/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-03",
+     "last_update": "2026-10-01",
+     "started_on": "2026-09-29",
+     "completed_on": "2026-10-01",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-005/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-005/handoff"
+     ],
+     "status": "in_progress",
+     "due": "2026-10-02",
+     "last_update": "2026-10-24",
+     "started_on": "2026-09-29",
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-005/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-005/kickoff_sched",
+      "ACC-005/admin_named"
+     ],
+     "status": "todo",
+     "due": "2026-10-07",
+     "last_update": "2026-09-27",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-005/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-005/kickoff_call"
+     ],
+     "status": "todo",
+     "due": "2026-10-12",
+     "last_update": "2026-09-27",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-005/sec_quest",
+     "key": "sec_quest",
+     "title": "Complete security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "customer_admin",
+     "owner_name": "Alex Fowler",
+     "depends_on": [
+      "ACC-005/kickoff_call"
+     ],
+     "status": "todo",
+     "due": "2026-10-15",
+     "last_update": "2026-09-27",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-005/sec_review",
+     "key": "sec_review",
+     "title": "Review security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "security_reviewer",
+     "owner_name": "Grace Whitfield",
+     "depends_on": [
+      "ACC-005/sec_quest"
+     ],
+     "status": "todo",
+     "due": "2026-10-21",
+     "last_update": "2026-09-27",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-005/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Sofia Lindqvist",
+     "depends_on": [
+      "ACC-005/kickoff_call"
+     ],
+     "status": "todo",
+     "due": "2026-10-14",
+     "last_update": "2026-09-27",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-005/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Alex Fowler",
+     "depends_on": [
+      "ACC-005/data_mapping"
+     ],
+     "status": "todo",
+     "due": "2026-10-18",
+     "last_update": "2026-09-27",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-005/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-005/data_validate",
+      "ACC-005/sec_review"
+     ],
+     "status": "todo",
+     "due": "2026-10-25",
+     "last_update": "2026-09-27",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-005/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Alex Fowler",
+     "depends_on": [
+      "ACC-005/admin_training"
+     ],
+     "status": "todo",
+     "due": "2026-10-31",
+     "last_update": "2026-09-27",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-005/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-005/user_training",
+      "ACC-005/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-11-04",
+     "last_update": "2026-09-27",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-005/exec_checkin",
+     "key": "exec_checkin",
+     "title": "Hold executive value check-in",
+     "stage": "first_value",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Carla Reyes",
+     "depends_on": [
+      "ACC-005/first_value"
+     ],
+     "status": "todo",
+     "due": "2026-11-10",
+     "last_update": "2026-09-27",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-006",
+   "name": "Ironbark Supply",
+   "segment": "smb",
+   "plan": "starter",
+   "arr": 31000,
+   "timezone": "Europe/London",
+   "contract_date": "2026-10-12",
+   "go_live_target": "2026-11-11",
+   "team": {
+    "csm": "Marcus Webb",
+    "implementation_engineer": "Ben Okafor",
+    "account_exec": "Jonah Fields",
+    "security_reviewer": "Ivan Petrov"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-006/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Jonah Fields",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-14",
+     "last_update": "2026-10-13",
+     "started_on": "2026-10-12",
+     "completed_on": "2026-10-13",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-006/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Casey Dalton",
+     "depends_on": [
+      "ACC-006/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-18",
+     "last_update": "2026-10-15",
+     "started_on": "2026-10-13",
+     "completed_on": "2026-10-15",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-006/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-006/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-17",
+     "last_update": "2026-10-16",
+     "started_on": "2026-10-14",
+     "completed_on": "2026-10-16",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-006/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-006/kickoff_sched",
+      "ACC-006/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-22",
+     "last_update": "2026-10-20",
+     "started_on": "2026-10-17",
+     "completed_on": "2026-10-20",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-006/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-006/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-27",
+     "last_update": "2026-10-26",
+     "started_on": "2026-10-21",
+     "completed_on": "2026-10-26",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-006/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Ben Okafor",
+     "depends_on": [
+      "ACC-006/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-29",
+     "last_update": "2026-10-24",
+     "started_on": "2026-10-20",
+     "completed_on": "2026-10-24",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-006/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Casey Dalton",
+     "depends_on": [
+      "ACC-006/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-11-02",
+     "last_update": "2026-10-27",
+     "started_on": "2026-10-24",
+     "completed_on": "2026-10-27",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-006/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-006/data_validate"
+     ],
+     "status": "done",
+     "due": "2026-11-06",
+     "last_update": "2026-10-30",
+     "started_on": "2026-10-28",
+     "completed_on": "2026-10-30",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-006/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Casey Dalton",
+     "depends_on": [
+      "ACC-006/admin_training"
+     ],
+     "status": "in_progress",
+     "due": "2026-11-12",
+     "last_update": "2026-11-01",
+     "started_on": "2026-10-31",
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-006/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-006/user_training",
+      "ACC-006/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-11-16",
+     "last_update": "2026-10-12",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-007",
+   "name": "Driftwood Supply",
+   "segment": "enterprise",
+   "plan": "enterprise",
+   "arr": 709000,
+   "timezone": "America/Chicago",
+   "contract_date": "2026-09-04",
+   "go_live_target": "2026-11-13",
+   "team": {
+    "csm": "Tomasz Nowak",
+    "implementation_engineer": "Hana Ito",
+    "account_exec": "Omar Haddad",
+    "security_reviewer": "Ivan Petrov"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-007/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Omar Haddad",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-09-06",
+     "last_update": "2026-09-06",
+     "started_on": "2026-09-04",
+     "completed_on": "2026-09-06",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-007/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Blair Irwin",
+     "depends_on": [
+      "ACC-007/handoff"
+     ],
+     "status": "done",
+     "due": "2026-09-10",
+     "last_update": "2026-09-09",
+     "started_on": "2026-09-06",
+     "completed_on": "2026-09-09",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-007/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-007/handoff"
+     ],
+     "status": "done",
+     "due": "2026-09-09",
+     "last_update": "2026-09-09",
+     "started_on": "2026-09-08",
+     "completed_on": "2026-09-09",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-007/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-007/kickoff_sched",
+      "ACC-007/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-09-14",
+     "last_update": "2026-09-15",
+     "started_on": "2026-09-11",
+     "completed_on": "2026-09-15",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-007/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-007/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-09-19",
+     "last_update": "2026-09-19",
+     "started_on": "2026-09-15",
+     "completed_on": "2026-09-19",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-007/sec_quest",
+     "key": "sec_quest",
+     "title": "Complete security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "customer_admin",
+     "owner_name": "Blair Irwin",
+     "depends_on": [
+      "ACC-007/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-09-22",
+     "last_update": "2026-09-22",
+     "started_on": "2026-09-15",
+     "completed_on": "2026-09-22",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-007/sec_review",
+     "key": "sec_review",
+     "title": "Review security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "security_reviewer",
+     "owner_name": "Ivan Petrov",
+     "depends_on": [
+      "ACC-007/sec_quest"
+     ],
+     "status": "done",
+     "due": "2026-09-28",
+     "last_update": "2026-09-28",
+     "started_on": "2026-09-22",
+     "completed_on": "2026-09-28",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-007/sso_config",
+     "key": "sso_config",
+     "title": "Configure SSO",
+     "stage": "integration",
+     "category": "sso",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Hana Ito",
+     "depends_on": [
+      "ACC-007/sec_review"
+     ],
+     "status": "done",
+     "due": "2026-10-03",
+     "last_update": "2026-10-03",
+     "started_on": "2026-09-28",
+     "completed_on": "2026-10-03",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-007/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Hana Ito",
+     "depends_on": [
+      "ACC-007/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-09-21",
+     "last_update": "2026-09-22",
+     "started_on": "2026-09-17",
+     "completed_on": "2026-09-22",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-007/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Blair Irwin",
+     "depends_on": [
+      "ACC-007/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-09-25",
+     "last_update": "2026-09-27",
+     "started_on": "2026-09-24",
+     "completed_on": "2026-09-27",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-007/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-007/data_validate",
+      "ACC-007/sec_review",
+      "ACC-007/sso_config"
+     ],
+     "status": "done",
+     "due": "2026-10-07",
+     "last_update": "2026-10-07",
+     "started_on": "2026-10-05",
+     "completed_on": "2026-10-07",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-007/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Blair Irwin",
+     "depends_on": [
+      "ACC-007/admin_training"
+     ],
+     "status": "done",
+     "due": "2026-10-13",
+     "last_update": "2026-10-12",
+     "started_on": "2026-10-07",
+     "completed_on": "2026-10-12",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-007/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-007/user_training",
+      "ACC-007/success_plan"
+     ],
+     "status": "done",
+     "due": "2026-10-17",
+     "last_update": "2026-10-15",
+     "started_on": "2026-10-13",
+     "completed_on": "2026-10-15",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-007/exec_checkin",
+     "key": "exec_checkin",
+     "title": "Hold executive value check-in",
+     "stage": "first_value",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Omar Haddad",
+     "depends_on": [
+      "ACC-007/first_value"
+     ],
+     "status": "done",
+     "due": "2026-10-23",
+     "last_update": "2026-10-18",
+     "started_on": "2026-10-15",
+     "completed_on": "2026-10-18",
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-008",
+   "name": "Cedar Media",
+   "segment": "mid_market",
+   "plan": "growth",
+   "arr": 166000,
+   "timezone": "America/Los_Angeles",
+   "contract_date": "2026-09-21",
+   "go_live_target": "2026-11-05",
+   "team": {
+    "csm": "Tomasz Nowak",
+    "implementation_engineer": "Sofia Lindqvist",
+    "account_exec": "Omar Haddad",
+    "security_reviewer": "Grace Whitfield"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-008/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Omar Haddad",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-09-23",
+     "last_update": "2026-09-24",
+     "started_on": "2026-09-21",
+     "completed_on": "2026-09-24",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-008/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Kendall Hobbs",
+     "depends_on": [
+      "ACC-008/handoff"
+     ],
+     "status": "done",
+     "due": "2026-09-27",
+     "last_update": "2026-09-28",
+     "started_on": "2026-09-26",
+     "completed_on": "2026-09-28",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-008/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-008/handoff"
+     ],
+     "status": "done",
+     "due": "2026-09-26",
+     "last_update": "2026-09-29",
+     "started_on": "2026-09-26",
+     "completed_on": "2026-09-29",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-008/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-008/kickoff_sched",
+      "ACC-008/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-01",
+     "last_update": "2026-10-02",
+     "started_on": "2026-09-29",
+     "completed_on": "2026-10-02",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-008/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-008/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-06",
+     "last_update": "2026-10-06",
+     "started_on": "2026-10-02",
+     "completed_on": "2026-10-06",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-008/sec_quest",
+     "key": "sec_quest",
+     "title": "Complete security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "customer_admin",
+     "owner_name": "Kendall Hobbs",
+     "depends_on": [
+      "ACC-008/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-09",
+     "last_update": "2026-10-06",
+     "started_on": "2026-10-02",
+     "completed_on": "2026-10-06",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-008/sec_review",
+     "key": "sec_review",
+     "title": "Review security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "security_reviewer",
+     "owner_name": "Grace Whitfield",
+     "depends_on": [
+      "ACC-008/sec_quest"
+     ],
+     "status": "done",
+     "due": "2026-10-15",
+     "last_update": "2026-10-12",
+     "started_on": "2026-10-08",
+     "completed_on": "2026-10-12",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-008/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Sofia Lindqvist",
+     "depends_on": [
+      "ACC-008/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-08",
+     "last_update": "2026-10-06",
+     "started_on": "2026-10-02",
+     "completed_on": "2026-10-06",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-008/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Kendall Hobbs",
+     "depends_on": [
+      "ACC-008/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-10-12",
+     "last_update": "2026-10-10",
+     "started_on": "2026-10-07",
+     "completed_on": "2026-10-10",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-008/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-008/data_validate",
+      "ACC-008/sec_review"
+     ],
+     "status": "done",
+     "due": "2026-10-19",
+     "last_update": "2026-10-15",
+     "started_on": "2026-10-13",
+     "completed_on": "2026-10-15",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-008/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Kendall Hobbs",
+     "depends_on": [
+      "ACC-008/admin_training"
+     ],
+     "status": "done",
+     "due": "2026-10-25",
+     "last_update": "2026-10-20",
+     "started_on": "2026-10-15",
+     "completed_on": "2026-10-20",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-008/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-008/user_training",
+      "ACC-008/success_plan"
+     ],
+     "status": "done",
+     "due": "2026-10-29",
+     "last_update": "2026-10-24",
+     "started_on": "2026-10-20",
+     "completed_on": "2026-10-24",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-008/exec_checkin",
+     "key": "exec_checkin",
+     "title": "Hold executive value check-in",
+     "stage": "first_value",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Omar Haddad",
+     "depends_on": [
+      "ACC-008/first_value"
+     ],
+     "status": "done",
+     "due": "2026-11-04",
+     "last_update": "2026-10-31",
+     "started_on": "2026-10-25",
+     "completed_on": "2026-10-31",
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-009",
+   "name": "Meridian Analytics",
+   "segment": "enterprise",
+   "plan": "enterprise",
+   "arr": 376000,
+   "timezone": "America/Chicago",
+   "contract_date": "2026-09-29",
+   "go_live_target": "2026-12-08",
+   "team": {
+    "csm": "Priya Raman",
+    "implementation_engineer": "Dev Malhotra",
+    "account_exec": "Mei Tan",
+    "security_reviewer": "Ivan Petrov"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-009/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Mei Tan",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-01",
+     "last_update": "2026-10-01",
+     "started_on": "2026-09-29",
+     "completed_on": "2026-10-01",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-009/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Taylor Irwin",
+     "depends_on": [
+      "ACC-009/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-05",
+     "last_update": "2026-10-05",
+     "started_on": "2026-10-02",
+     "completed_on": "2026-10-05",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-009/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-009/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-04",
+     "last_update": "2026-10-04",
+     "started_on": "2026-10-02",
+     "completed_on": "2026-10-04",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-009/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-009/kickoff_sched",
+      "ACC-009/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-09",
+     "last_update": "2026-10-09",
+     "started_on": "2026-10-05",
+     "completed_on": "2026-10-09",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-009/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-009/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-14",
+     "last_update": "2026-10-14",
+     "started_on": "2026-10-09",
+     "completed_on": "2026-10-14",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-009/sec_quest",
+     "key": "sec_quest",
+     "title": "Complete security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "customer_admin",
+     "owner_name": "Taylor Irwin",
+     "depends_on": [
+      "ACC-009/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-17",
+     "last_update": "2026-10-15",
+     "started_on": "2026-10-10",
+     "completed_on": "2026-10-15",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-009/sec_review",
+     "key": "sec_review",
+     "title": "Review security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "security_reviewer",
+     "owner_name": "Ivan Petrov",
+     "depends_on": [
+      "ACC-009/sec_quest"
+     ],
+     "status": "done",
+     "due": "2026-10-23",
+     "last_update": "2026-10-21",
+     "started_on": "2026-10-17",
+     "completed_on": "2026-10-21",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-009/sso_config",
+     "key": "sso_config",
+     "title": "Configure SSO",
+     "stage": "integration",
+     "category": "sso",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Dev Malhotra",
+     "depends_on": [
+      "ACC-009/sec_review"
+     ],
+     "status": "done",
+     "due": "2026-10-28",
+     "last_update": "2026-10-27",
+     "started_on": "2026-10-23",
+     "completed_on": "2026-10-27",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-009/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Dev Malhotra",
+     "depends_on": [
+      "ACC-009/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-16",
+     "last_update": "2026-10-14",
+     "started_on": "2026-10-09",
+     "completed_on": "2026-10-14",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-009/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Taylor Irwin",
+     "depends_on": [
+      "ACC-009/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-10-20",
+     "last_update": "2026-10-17",
+     "started_on": "2026-10-14",
+     "completed_on": "2026-10-17",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-009/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-009/data_validate",
+      "ACC-009/sec_review",
+      "ACC-009/sso_config"
+     ],
+     "status": "done",
+     "due": "2026-11-01",
+     "last_update": "2026-11-01",
+     "started_on": "2026-10-29",
+     "completed_on": "2026-11-01",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-009/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Taylor Irwin",
+     "depends_on": [
+      "ACC-009/admin_training"
+     ],
+     "status": "in_progress",
+     "due": "2026-11-07",
+     "last_update": "2026-11-02",
+     "started_on": "2026-11-02",
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-009/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-009/user_training",
+      "ACC-009/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-11-11",
+     "last_update": "2026-09-29",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-009/exec_checkin",
+     "key": "exec_checkin",
+     "title": "Hold executive value check-in",
+     "stage": "first_value",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Mei Tan",
+     "depends_on": [
+      "ACC-009/first_value"
+     ],
+     "status": "todo",
+     "due": "2026-11-17",
+     "last_update": "2026-09-29",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-010",
+   "name": "Birchwood Energy",
+   "segment": "smb",
+   "plan": "starter",
+   "arr": 22000,
+   "timezone": "America/Chicago",
+   "contract_date": "2026-09-29",
+   "go_live_target": "2026-10-29",
+   "team": {
+    "csm": "Elena Duarte",
+    "implementation_engineer": "Hana Ito",
+    "account_exec": "Omar Haddad",
+    "security_reviewer": "Leila Nasser"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-010/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Omar Haddad",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-01",
+     "last_update": "2026-10-02",
+     "started_on": "2026-09-29",
+     "completed_on": "2026-10-02",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-010/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Emery Lowe",
+     "depends_on": [
+      "ACC-010/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-05",
+     "last_update": "2026-10-07",
+     "started_on": "2026-10-04",
+     "completed_on": "2026-10-07",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-010/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-010/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-04",
+     "last_update": "2026-10-04",
+     "started_on": "2026-10-02",
+     "completed_on": "2026-10-04",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-010/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-010/kickoff_sched",
+      "ACC-010/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-09",
+     "last_update": "2026-10-10",
+     "started_on": "2026-10-07",
+     "completed_on": "2026-10-10",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-010/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-010/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-14",
+     "last_update": "2026-10-14",
+     "started_on": "2026-10-10",
+     "completed_on": "2026-10-14",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-010/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Hana Ito",
+     "depends_on": [
+      "ACC-010/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-16",
+     "last_update": "2026-10-16",
+     "started_on": "2026-10-10",
+     "completed_on": "2026-10-16",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-010/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Emery Lowe",
+     "depends_on": [
+      "ACC-010/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-10-20",
+     "last_update": "2026-10-21",
+     "started_on": "2026-10-18",
+     "completed_on": "2026-10-21",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-010/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-010/data_validate"
+     ],
+     "status": "done",
+     "due": "2026-10-24",
+     "last_update": "2026-10-25",
+     "started_on": "2026-10-21",
+     "completed_on": "2026-10-25",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-010/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Emery Lowe",
+     "depends_on": [
+      "ACC-010/admin_training"
+     ],
+     "status": "in_progress",
+     "due": "2026-10-30",
+     "last_update": "2026-10-25",
+     "started_on": "2026-10-25",
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-010/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-010/user_training",
+      "ACC-010/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-11-03",
+     "last_update": "2026-09-29",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-011",
+   "name": "Meridian Energy",
+   "segment": "enterprise",
+   "plan": "enterprise",
+   "arr": 527000,
+   "timezone": "America/Chicago",
+   "contract_date": "2026-10-09",
+   "go_live_target": "2026-12-18",
+   "team": {
+    "csm": "Marcus Webb",
+    "implementation_engineer": "Hana Ito",
+    "account_exec": "Carla Reyes",
+    "security_reviewer": "Leila Nasser"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-011/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Carla Reyes",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-11",
+     "last_update": "2026-10-11",
+     "started_on": "2026-10-09",
+     "completed_on": "2026-10-11",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-011/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Riley Gentry",
+     "depends_on": [
+      "ACC-011/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-15",
+     "last_update": "2026-10-13",
+     "started_on": "2026-10-11",
+     "completed_on": "2026-10-13",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-011/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-011/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-14",
+     "last_update": "2026-10-13",
+     "started_on": "2026-10-11",
+     "completed_on": "2026-10-13",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-011/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-011/kickoff_sched",
+      "ACC-011/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-19",
+     "last_update": "2026-10-16",
+     "started_on": "2026-10-13",
+     "completed_on": "2026-10-16",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-011/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-011/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-24",
+     "last_update": "2026-10-20",
+     "started_on": "2026-10-16",
+     "completed_on": "2026-10-20",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-011/sec_quest",
+     "key": "sec_quest",
+     "title": "Complete security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "customer_admin",
+     "owner_name": "Riley Gentry",
+     "depends_on": [
+      "ACC-011/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-27",
+     "last_update": "2026-10-23",
+     "started_on": "2026-10-18",
+     "completed_on": "2026-10-23",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-011/sec_review",
+     "key": "sec_review",
+     "title": "Review security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "security_reviewer",
+     "owner_name": "Leila Nasser",
+     "depends_on": [
+      "ACC-011/sec_quest"
+     ],
+     "status": "done",
+     "due": "2026-11-02",
+     "last_update": "2026-10-26",
+     "started_on": "2026-10-23",
+     "completed_on": "2026-10-26",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-011/sso_config",
+     "key": "sso_config",
+     "title": "Configure SSO",
+     "stage": "integration",
+     "category": "sso",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Hana Ito",
+     "depends_on": [
+      "ACC-011/sec_review"
+     ],
+     "status": "done",
+     "due": "2026-11-07",
+     "last_update": "2026-10-31",
+     "started_on": "2026-10-26",
+     "completed_on": "2026-10-31",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-011/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Hana Ito",
+     "depends_on": [
+      "ACC-011/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-26",
+     "last_update": "2026-10-22",
+     "started_on": "2026-10-16",
+     "completed_on": "2026-10-22",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-011/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Riley Gentry",
+     "depends_on": [
+      "ACC-011/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-10-30",
+     "last_update": "2026-10-27",
+     "started_on": "2026-10-24",
+     "completed_on": "2026-10-27",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-011/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-011/data_validate",
+      "ACC-011/sec_review",
+      "ACC-011/sso_config"
+     ],
+     "status": "in_progress",
+     "due": "2026-11-11",
+     "last_update": "2026-11-01",
+     "started_on": "2026-10-31",
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-011/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Riley Gentry",
+     "depends_on": [
+      "ACC-011/admin_training"
+     ],
+     "status": "todo",
+     "due": "2026-11-17",
+     "last_update": "2026-10-09",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-011/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-011/user_training",
+      "ACC-011/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-11-21",
+     "last_update": "2026-10-09",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-011/exec_checkin",
+     "key": "exec_checkin",
+     "title": "Hold executive value check-in",
+     "stage": "first_value",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Carla Reyes",
+     "depends_on": [
+      "ACC-011/first_value"
+     ],
+     "status": "todo",
+     "due": "2026-11-27",
+     "last_update": "2026-10-09",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-012",
+   "name": "Juniper Labs",
+   "segment": "enterprise",
+   "plan": "enterprise",
+   "arr": 492000,
+   "timezone": "Europe/London",
+   "contract_date": "2026-10-04",
+   "go_live_target": "2026-12-13",
+   "team": {
+    "csm": "Marcus Webb",
+    "implementation_engineer": "Ben Okafor",
+    "account_exec": "Jonah Fields",
+    "security_reviewer": "Ivan Petrov"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-012/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Jonah Fields",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-06",
+     "last_update": "2026-10-07",
+     "started_on": "2026-10-04",
+     "completed_on": "2026-10-07",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-012/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Parker Abbott",
+     "depends_on": [
+      "ACC-012/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-10",
+     "last_update": "2026-10-12",
+     "started_on": "2026-10-08",
+     "completed_on": "2026-10-12",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-012/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-012/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-09",
+     "last_update": "2026-10-09",
+     "started_on": "2026-10-07",
+     "completed_on": "2026-10-09",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-012/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-012/kickoff_sched",
+      "ACC-012/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-14",
+     "last_update": "2026-10-16",
+     "started_on": "2026-10-13",
+     "completed_on": "2026-10-16",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-012/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-012/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-19",
+     "last_update": "2026-10-20",
+     "started_on": "2026-10-16",
+     "completed_on": "2026-10-20",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-012/sec_quest",
+     "key": "sec_quest",
+     "title": "Complete security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "customer_admin",
+     "owner_name": "Parker Abbott",
+     "depends_on": [
+      "ACC-012/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-22",
+     "last_update": "2026-10-21",
+     "started_on": "2026-10-16",
+     "completed_on": "2026-10-21",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-012/sec_review",
+     "key": "sec_review",
+     "title": "Review security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "security_reviewer",
+     "owner_name": "Ivan Petrov",
+     "depends_on": [
+      "ACC-012/sec_quest"
+     ],
+     "status": "done",
+     "due": "2026-10-28",
+     "last_update": "2026-10-27",
+     "started_on": "2026-10-22",
+     "completed_on": "2026-10-27",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-012/sso_config",
+     "key": "sso_config",
+     "title": "Configure SSO",
+     "stage": "integration",
+     "category": "sso",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Ben Okafor",
+     "depends_on": [
+      "ACC-012/sec_review"
+     ],
+     "status": "in_progress",
+     "due": "2026-10-24",
+     "last_update": "2026-11-01",
+     "started_on": "2026-10-27",
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-012/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Ben Okafor",
+     "depends_on": [
+      "ACC-012/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-21",
+     "last_update": "2026-10-24",
+     "started_on": "2026-10-17",
+     "completed_on": "2026-10-24",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-012/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Parker Abbott",
+     "depends_on": [
+      "ACC-012/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-10-25",
+     "last_update": "2026-10-29",
+     "started_on": "2026-10-26",
+     "completed_on": "2026-10-29",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-012/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-012/data_validate",
+      "ACC-012/sec_review",
+      "ACC-012/sso_config"
+     ],
+     "status": "todo",
+     "due": "2026-11-06",
+     "last_update": "2026-10-04",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-012/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Parker Abbott",
+     "depends_on": [
+      "ACC-012/admin_training"
+     ],
+     "status": "todo",
+     "due": "2026-11-12",
+     "last_update": "2026-10-04",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-012/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-012/user_training",
+      "ACC-012/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-11-16",
+     "last_update": "2026-10-04",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-012/exec_checkin",
+     "key": "exec_checkin",
+     "title": "Hold executive value check-in",
+     "stage": "first_value",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Jonah Fields",
+     "depends_on": [
+      "ACC-012/first_value"
+     ],
+     "status": "todo",
+     "due": "2026-11-22",
+     "last_update": "2026-10-04",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-013",
+   "name": "Fernhill Finance",
+   "segment": "mid_market",
+   "plan": "growth",
+   "arr": 104000,
+   "timezone": "America/Los_Angeles",
+   "contract_date": "2026-10-03",
+   "go_live_target": "2026-11-17",
+   "team": {
+    "csm": "Tomasz Nowak",
+    "implementation_engineer": "Sofia Lindqvist",
+    "account_exec": "Carla Reyes",
+    "security_reviewer": "Leila Nasser"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-013/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Carla Reyes",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-05",
+     "last_update": "2026-10-05",
+     "started_on": "2026-10-03",
+     "completed_on": "2026-10-05",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-013/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Casey Hobbs",
+     "depends_on": [
+      "ACC-013/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-09",
+     "last_update": "2026-10-07",
+     "started_on": "2026-10-05",
+     "completed_on": "2026-10-07",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-013/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-013/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-08",
+     "last_update": "2026-10-08",
+     "started_on": "2026-10-06",
+     "completed_on": "2026-10-08",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-013/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-013/kickoff_sched",
+      "ACC-013/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-13",
+     "last_update": "2026-10-13",
+     "started_on": "2026-10-09",
+     "completed_on": "2026-10-13",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-013/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-013/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-18",
+     "last_update": "2026-10-16",
+     "started_on": "2026-10-13",
+     "completed_on": "2026-10-16",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-013/sec_quest",
+     "key": "sec_quest",
+     "title": "Complete security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "customer_admin",
+     "owner_name": "Casey Hobbs",
+     "depends_on": [
+      "ACC-013/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-21",
+     "last_update": "2026-10-21",
+     "started_on": "2026-10-14",
+     "completed_on": "2026-10-21",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-013/sec_review",
+     "key": "sec_review",
+     "title": "Review security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "security_reviewer",
+     "owner_name": "Leila Nasser",
+     "depends_on": [
+      "ACC-013/sec_quest"
+     ],
+     "status": "done",
+     "due": "2026-10-27",
+     "last_update": "2026-10-28",
+     "started_on": "2026-10-22",
+     "completed_on": "2026-10-28",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-013/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Sofia Lindqvist",
+     "depends_on": [
+      "ACC-013/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-20",
+     "last_update": "2026-10-20",
+     "started_on": "2026-10-13",
+     "completed_on": "2026-10-20",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-013/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Casey Hobbs",
+     "depends_on": [
+      "ACC-013/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-10-24",
+     "last_update": "2026-10-24",
+     "started_on": "2026-10-21",
+     "completed_on": "2026-10-24",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-013/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-013/data_validate",
+      "ACC-013/sec_review"
+     ],
+     "status": "done",
+     "due": "2026-10-31",
+     "last_update": "2026-10-31",
+     "started_on": "2026-10-28",
+     "completed_on": "2026-10-31",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-013/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Casey Hobbs",
+     "depends_on": [
+      "ACC-013/admin_training"
+     ],
+     "status": "in_progress",
+     "due": "2026-11-06",
+     "last_update": "2026-11-02",
+     "started_on": "2026-11-02",
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-013/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-013/user_training",
+      "ACC-013/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-11-10",
+     "last_update": "2026-10-03",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-013/exec_checkin",
+     "key": "exec_checkin",
+     "title": "Hold executive value check-in",
+     "stage": "first_value",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Carla Reyes",
+     "depends_on": [
+      "ACC-013/first_value"
+     ],
+     "status": "todo",
+     "due": "2026-11-16",
+     "last_update": "2026-10-03",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-014",
+   "name": "Juniper Learning",
+   "segment": "enterprise",
+   "plan": "enterprise",
+   "arr": 500000,
+   "timezone": "Australia/Sydney",
+   "contract_date": "2026-09-18",
+   "go_live_target": "2026-11-27",
+   "team": {
+    "csm": "Marcus Webb",
+    "implementation_engineer": "Ben Okafor",
+    "account_exec": "Mei Tan",
+    "security_reviewer": "Ivan Petrov"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-014/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Mei Tan",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-09-20",
+     "last_update": "2026-09-20",
+     "started_on": "2026-09-18",
+     "completed_on": "2026-09-20",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-014/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Parker Carver",
+     "depends_on": [
+      "ACC-014/handoff"
+     ],
+     "status": "done",
+     "due": "2026-09-24",
+     "last_update": "2026-09-23",
+     "started_on": "2026-09-20",
+     "completed_on": "2026-09-23",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-014/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-014/handoff"
+     ],
+     "status": "done",
+     "due": "2026-09-23",
+     "last_update": "2026-09-22",
+     "started_on": "2026-09-20",
+     "completed_on": "2026-09-22",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-014/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-014/kickoff_sched",
+      "ACC-014/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-09-28",
+     "last_update": "2026-09-26",
+     "started_on": "2026-09-23",
+     "completed_on": "2026-09-26",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-014/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-014/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-03",
+     "last_update": "2026-10-01",
+     "started_on": "2026-09-26",
+     "completed_on": "2026-10-01",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-014/sec_quest",
+     "key": "sec_quest",
+     "title": "Complete security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "customer_admin",
+     "owner_name": "Parker Carver",
+     "depends_on": [
+      "ACC-014/kickoff_call"
+     ],
+     "status": "blocked",
+     "due": "2026-10-06",
+     "last_update": "2026-10-13",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": {
+      "reason": "Questionnaire returned incomplete: data residency section and SOC 2 bridge letter unanswered",
+      "since": "2026-10-13",
+      "waiting_on": "customer_admin"
+     }
+    },
+    {
+     "task_id": "ACC-014/sec_review",
+     "key": "sec_review",
+     "title": "Review security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "security_reviewer",
+     "owner_name": "Ivan Petrov",
+     "depends_on": [
+      "ACC-014/sec_quest"
+     ],
+     "status": "todo",
+     "due": "2026-10-12",
+     "last_update": "2026-09-18",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-014/sso_config",
+     "key": "sso_config",
+     "title": "Configure SSO",
+     "stage": "integration",
+     "category": "sso",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Ben Okafor",
+     "depends_on": [
+      "ACC-014/sec_review"
+     ],
+     "status": "todo",
+     "due": "2026-10-17",
+     "last_update": "2026-09-18",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-014/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Ben Okafor",
+     "depends_on": [
+      "ACC-014/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-05",
+     "last_update": "2026-10-03",
+     "started_on": "2026-09-26",
+     "completed_on": "2026-10-03",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-014/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Parker Carver",
+     "depends_on": [
+      "ACC-014/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-10-09",
+     "last_update": "2026-10-05",
+     "started_on": "2026-10-03",
+     "completed_on": "2026-10-05",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-014/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-014/data_validate",
+      "ACC-014/sec_review",
+      "ACC-014/sso_config"
+     ],
+     "status": "todo",
+     "due": "2026-10-21",
+     "last_update": "2026-09-18",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-014/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Parker Carver",
+     "depends_on": [
+      "ACC-014/admin_training"
+     ],
+     "status": "todo",
+     "due": "2026-10-27",
+     "last_update": "2026-09-18",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-014/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-014/user_training",
+      "ACC-014/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-10-31",
+     "last_update": "2026-09-18",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-014/exec_checkin",
+     "key": "exec_checkin",
+     "title": "Hold executive value check-in",
+     "stage": "first_value",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Mei Tan",
+     "depends_on": [
+      "ACC-014/first_value"
+     ],
+     "status": "todo",
+     "due": "2026-11-06",
+     "last_update": "2026-09-18",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-015",
+   "name": "Alder Supply",
+   "segment": "mid_market",
+   "plan": "growth",
+   "arr": 141000,
+   "timezone": "America/Los_Angeles",
+   "contract_date": "2026-10-10",
+   "go_live_target": "2026-11-24",
+   "team": {
+    "csm": "Priya Raman",
+    "implementation_engineer": "Dev Malhotra",
+    "account_exec": "Carla Reyes",
+    "security_reviewer": "Grace Whitfield"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-015/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Carla Reyes",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-12",
+     "last_update": "2026-10-13",
+     "started_on": "2026-10-11",
+     "completed_on": "2026-10-13",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-015/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Sage Carver",
+     "depends_on": [
+      "ACC-015/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-16",
+     "last_update": "2026-10-15",
+     "started_on": "2026-10-13",
+     "completed_on": "2026-10-15",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-015/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-015/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-15",
+     "last_update": "2026-10-17",
+     "started_on": "2026-10-14",
+     "completed_on": "2026-10-17",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-015/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-015/kickoff_sched",
+      "ACC-015/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-20",
+     "last_update": "2026-10-21",
+     "started_on": "2026-10-18",
+     "completed_on": "2026-10-21",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-015/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-015/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-25",
+     "last_update": "2026-10-25",
+     "started_on": "2026-10-21",
+     "completed_on": "2026-10-25",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-015/sec_quest",
+     "key": "sec_quest",
+     "title": "Complete security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "customer_admin",
+     "owner_name": "Sage Carver",
+     "depends_on": [
+      "ACC-015/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-28",
+     "last_update": "2026-10-29",
+     "started_on": "2026-10-21",
+     "completed_on": "2026-10-29",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-015/sec_review",
+     "key": "sec_review",
+     "title": "Review security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "security_reviewer",
+     "owner_name": "Grace Whitfield",
+     "depends_on": [
+      "ACC-015/sec_quest"
+     ],
+     "status": "done",
+     "due": "2026-11-03",
+     "last_update": "2026-11-02",
+     "started_on": "2026-10-30",
+     "completed_on": "2026-11-02",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-015/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Dev Malhotra",
+     "depends_on": [
+      "ACC-015/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-27",
+     "last_update": "2026-10-28",
+     "started_on": "2026-10-23",
+     "completed_on": "2026-10-28",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-015/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Sage Carver",
+     "depends_on": [
+      "ACC-015/data_mapping"
+     ],
+     "status": "in_progress",
+     "due": "2026-10-31",
+     "last_update": "2026-10-31",
+     "started_on": "2026-10-30",
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-015/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-015/data_validate",
+      "ACC-015/sec_review"
+     ],
+     "status": "todo",
+     "due": "2026-11-07",
+     "last_update": "2026-10-10",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-015/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Sage Carver",
+     "depends_on": [
+      "ACC-015/admin_training"
+     ],
+     "status": "todo",
+     "due": "2026-11-13",
+     "last_update": "2026-10-10",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-015/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-015/user_training",
+      "ACC-015/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-11-17",
+     "last_update": "2026-10-10",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-015/exec_checkin",
+     "key": "exec_checkin",
+     "title": "Hold executive value check-in",
+     "stage": "first_value",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Carla Reyes",
+     "depends_on": [
+      "ACC-015/first_value"
+     ],
+     "status": "todo",
+     "due": "2026-11-23",
+     "last_update": "2026-10-10",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-016",
+   "name": "Cedar Energy",
+   "segment": "smb",
+   "plan": "starter",
+   "arr": 26000,
+   "timezone": "Asia/Kolkata",
+   "contract_date": "2026-10-25",
+   "go_live_target": "2026-11-24",
+   "team": {
+    "csm": "Elena Duarte",
+    "implementation_engineer": "Dev Malhotra",
+    "account_exec": "Carla Reyes",
+    "security_reviewer": "Leila Nasser"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-016/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Carla Reyes",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-27",
+     "last_update": "2026-10-27",
+     "started_on": "2026-10-25",
+     "completed_on": "2026-10-27",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-016/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Sage Keller",
+     "depends_on": [
+      "ACC-016/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-31",
+     "last_update": "2026-10-30",
+     "started_on": "2026-10-27",
+     "completed_on": "2026-10-30",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-016/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-016/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-30",
+     "last_update": "2026-10-29",
+     "started_on": "2026-10-27",
+     "completed_on": "2026-10-29",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-016/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-016/kickoff_sched",
+      "ACC-016/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-11-04",
+     "last_update": "2026-11-02",
+     "started_on": "2026-10-30",
+     "completed_on": "2026-11-02",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-016/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-016/kickoff_call"
+     ],
+     "status": "todo",
+     "due": "2026-11-09",
+     "last_update": "2026-11-02",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-016/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Dev Malhotra",
+     "depends_on": [
+      "ACC-016/kickoff_call"
+     ],
+     "status": "in_progress",
+     "due": "2026-11-11",
+     "last_update": "2026-11-02",
+     "started_on": "2026-11-02",
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-016/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Sage Keller",
+     "depends_on": [
+      "ACC-016/data_mapping"
+     ],
+     "status": "todo",
+     "due": "2026-11-15",
+     "last_update": "2026-10-25",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-016/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-016/data_validate"
+     ],
+     "status": "todo",
+     "due": "2026-11-19",
+     "last_update": "2026-10-25",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-016/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Sage Keller",
+     "depends_on": [
+      "ACC-016/admin_training"
+     ],
+     "status": "todo",
+     "due": "2026-11-25",
+     "last_update": "2026-10-25",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-016/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-016/user_training",
+      "ACC-016/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-11-29",
+     "last_update": "2026-10-25",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-017",
+   "name": "Cedar Supply",
+   "segment": "smb",
+   "plan": "starter",
+   "arr": 30000,
+   "timezone": "America/Chicago",
+   "contract_date": "2026-10-01",
+   "go_live_target": "2026-10-31",
+   "team": {
+    "csm": "Elena Duarte",
+    "implementation_engineer": "Dev Malhotra",
+    "account_exec": "Mei Tan",
+    "security_reviewer": "Grace Whitfield"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-017/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Mei Tan",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-03",
+     "last_update": "2026-10-03",
+     "started_on": "2026-10-01",
+     "completed_on": "2026-10-03",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-017/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Emery Irwin",
+     "depends_on": [
+      "ACC-017/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-07",
+     "last_update": "2026-10-07",
+     "started_on": "2026-10-05",
+     "completed_on": "2026-10-07",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-017/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-017/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-06",
+     "last_update": "2026-10-06",
+     "started_on": "2026-10-04",
+     "completed_on": "2026-10-06",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-017/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-017/kickoff_sched",
+      "ACC-017/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-11",
+     "last_update": "2026-10-11",
+     "started_on": "2026-10-08",
+     "completed_on": "2026-10-11",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-017/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-017/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-16",
+     "last_update": "2026-10-16",
+     "started_on": "2026-10-11",
+     "completed_on": "2026-10-16",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-017/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Dev Malhotra",
+     "depends_on": [
+      "ACC-017/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-18",
+     "last_update": "2026-10-18",
+     "started_on": "2026-10-11",
+     "completed_on": "2026-10-18",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-017/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Emery Irwin",
+     "depends_on": [
+      "ACC-017/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-10-22",
+     "last_update": "2026-10-21",
+     "started_on": "2026-10-19",
+     "completed_on": "2026-10-21",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-017/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-017/data_validate"
+     ],
+     "status": "done",
+     "due": "2026-10-26",
+     "last_update": "2026-10-24",
+     "started_on": "2026-10-21",
+     "completed_on": "2026-10-24",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-017/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Emery Irwin",
+     "depends_on": [
+      "ACC-017/admin_training"
+     ],
+     "status": "done",
+     "due": "2026-11-01",
+     "last_update": "2026-10-31",
+     "started_on": "2026-10-25",
+     "completed_on": "2026-10-31",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-017/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-017/user_training",
+      "ACC-017/success_plan"
+     ],
+     "status": "in_progress",
+     "due": "2026-11-05",
+     "last_update": "2026-10-31",
+     "started_on": "2026-10-31",
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-018",
+   "name": "Kestrel Labs",
+   "segment": "mid_market",
+   "plan": "growth",
+   "arr": 81000,
+   "timezone": "Europe/London",
+   "contract_date": "2026-10-07",
+   "go_live_target": "2026-11-21",
+   "team": {
+    "csm": "Tomasz Nowak",
+    "implementation_engineer": "Ben Okafor",
+    "account_exec": "Omar Haddad",
+    "security_reviewer": "Ivan Petrov"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-018/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Omar Haddad",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-09",
+     "last_update": "2026-10-09",
+     "started_on": "2026-10-07",
+     "completed_on": "2026-10-09",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-018/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Morgan Lowe",
+     "depends_on": [
+      "ACC-018/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-13",
+     "last_update": "2026-10-12",
+     "started_on": "2026-10-09",
+     "completed_on": "2026-10-12",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-018/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-018/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-12",
+     "last_update": "2026-10-11",
+     "started_on": "2026-10-09",
+     "completed_on": "2026-10-11",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-018/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-018/kickoff_sched",
+      "ACC-018/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-17",
+     "last_update": "2026-10-16",
+     "started_on": "2026-10-12",
+     "completed_on": "2026-10-16",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-018/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-018/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-22",
+     "last_update": "2026-10-22",
+     "started_on": "2026-10-18",
+     "completed_on": "2026-10-22",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-018/sec_quest",
+     "key": "sec_quest",
+     "title": "Complete security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "customer_admin",
+     "owner_name": "Morgan Lowe",
+     "depends_on": [
+      "ACC-018/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-25",
+     "last_update": "2026-10-22",
+     "started_on": "2026-10-16",
+     "completed_on": "2026-10-22",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-018/sec_review",
+     "key": "sec_review",
+     "title": "Review security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "security_reviewer",
+     "owner_name": "Ivan Petrov",
+     "depends_on": [
+      "ACC-018/sec_quest"
+     ],
+     "status": "blocked",
+     "due": "2026-10-31",
+     "last_update": "2026-10-22",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": {
+      "reason": "No reviewer assigned: security review queue is full",
+      "since": "2026-10-22",
+      "waiting_on": "security_reviewer"
+     }
+    },
+    {
+     "task_id": "ACC-018/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Ben Okafor",
+     "depends_on": [
+      "ACC-018/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-24",
+     "last_update": "2026-10-20",
+     "started_on": "2026-10-16",
+     "completed_on": "2026-10-20",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-018/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Morgan Lowe",
+     "depends_on": [
+      "ACC-018/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-10-28",
+     "last_update": "2026-10-24",
+     "started_on": "2026-10-20",
+     "completed_on": "2026-10-24",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-018/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-018/data_validate",
+      "ACC-018/sec_review"
+     ],
+     "status": "todo",
+     "due": "2026-11-04",
+     "last_update": "2026-10-07",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-018/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Morgan Lowe",
+     "depends_on": [
+      "ACC-018/admin_training"
+     ],
+     "status": "todo",
+     "due": "2026-11-10",
+     "last_update": "2026-10-07",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-018/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-018/user_training",
+      "ACC-018/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-11-14",
+     "last_update": "2026-10-07",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-018/exec_checkin",
+     "key": "exec_checkin",
+     "title": "Hold executive value check-in",
+     "stage": "first_value",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Omar Haddad",
+     "depends_on": [
+      "ACC-018/first_value"
+     ],
+     "status": "todo",
+     "due": "2026-11-20",
+     "last_update": "2026-10-07",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-019",
+   "name": "Elmstead Analytics",
+   "segment": "enterprise",
+   "plan": "enterprise",
+   "arr": 469000,
+   "timezone": "America/New_York",
+   "contract_date": "2026-09-23",
+   "go_live_target": "2026-12-02",
+   "team": {
+    "csm": "Marcus Webb",
+    "implementation_engineer": "Dev Malhotra",
+    "account_exec": "Mei Tan",
+    "security_reviewer": "Leila Nasser"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-019/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Mei Tan",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-09-25",
+     "last_update": "2026-09-24",
+     "started_on": "2026-09-23",
+     "completed_on": "2026-09-24",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-019/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Riley Dalton",
+     "depends_on": [
+      "ACC-019/handoff"
+     ],
+     "status": "done",
+     "due": "2026-09-29",
+     "last_update": "2026-09-26",
+     "started_on": "2026-09-24",
+     "completed_on": "2026-09-26",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-019/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-019/handoff"
+     ],
+     "status": "done",
+     "due": "2026-09-28",
+     "last_update": "2026-09-26",
+     "started_on": "2026-09-24",
+     "completed_on": "2026-09-26",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-019/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-019/kickoff_sched",
+      "ACC-019/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-03",
+     "last_update": "2026-10-01",
+     "started_on": "2026-09-28",
+     "completed_on": "2026-10-01",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-019/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-019/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-08",
+     "last_update": "2026-10-06",
+     "started_on": "2026-10-02",
+     "completed_on": "2026-10-06",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-019/sec_quest",
+     "key": "sec_quest",
+     "title": "Complete security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "customer_admin",
+     "owner_name": "Riley Dalton",
+     "depends_on": [
+      "ACC-019/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-11",
+     "last_update": "2026-10-09",
+     "started_on": "2026-10-01",
+     "completed_on": "2026-10-09",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-019/sec_review",
+     "key": "sec_review",
+     "title": "Review security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "security_reviewer",
+     "owner_name": "Leila Nasser",
+     "depends_on": [
+      "ACC-019/sec_quest"
+     ],
+     "status": "done",
+     "due": "2026-10-17",
+     "last_update": "2026-10-15",
+     "started_on": "2026-10-09",
+     "completed_on": "2026-10-15",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-019/sso_config",
+     "key": "sso_config",
+     "title": "Configure SSO",
+     "stage": "integration",
+     "category": "sso",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Dev Malhotra",
+     "depends_on": [
+      "ACC-019/sec_review"
+     ],
+     "status": "done",
+     "due": "2026-10-22",
+     "last_update": "2026-10-19",
+     "started_on": "2026-10-15",
+     "completed_on": "2026-10-19",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-019/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Dev Malhotra",
+     "depends_on": [
+      "ACC-019/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-10",
+     "last_update": "2026-10-10",
+     "started_on": "2026-10-02",
+     "completed_on": "2026-10-10",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-019/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Riley Dalton",
+     "depends_on": [
+      "ACC-019/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-10-14",
+     "last_update": "2026-10-13",
+     "started_on": "2026-10-11",
+     "completed_on": "2026-10-13",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-019/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-019/data_validate",
+      "ACC-019/sec_review",
+      "ACC-019/sso_config"
+     ],
+     "status": "done",
+     "due": "2026-10-26",
+     "last_update": "2026-10-22",
+     "started_on": "2026-10-19",
+     "completed_on": "2026-10-22",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-019/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Riley Dalton",
+     "depends_on": [
+      "ACC-019/admin_training"
+     ],
+     "status": "done",
+     "due": "2026-11-01",
+     "last_update": "2026-10-29",
+     "started_on": "2026-10-23",
+     "completed_on": "2026-10-29",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-019/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-019/user_training",
+      "ACC-019/success_plan"
+     ],
+     "status": "done",
+     "due": "2026-11-05",
+     "last_update": "2026-11-01",
+     "started_on": "2026-10-30",
+     "completed_on": "2026-11-01",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-019/exec_checkin",
+     "key": "exec_checkin",
+     "title": "Hold executive value check-in",
+     "stage": "first_value",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Mei Tan",
+     "depends_on": [
+      "ACC-019/first_value"
+     ],
+     "status": "in_progress",
+     "due": "2026-11-11",
+     "last_update": "2026-11-02",
+     "started_on": "2026-11-02",
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-020",
+   "name": "Meridian Health",
+   "segment": "smb",
+   "plan": "starter",
+   "arr": 38000,
+   "timezone": "America/Chicago",
+   "contract_date": "2026-10-17",
+   "go_live_target": "2026-11-16",
+   "team": {
+    "csm": "Elena Duarte",
+    "implementation_engineer": "Ben Okafor",
+    "account_exec": "Mei Tan",
+    "security_reviewer": "Grace Whitfield"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-020/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Mei Tan",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-19",
+     "last_update": "2026-10-19",
+     "started_on": "2026-10-17",
+     "completed_on": "2026-10-19",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-020/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Harper Fowler",
+     "depends_on": [
+      "ACC-020/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-23",
+     "last_update": "2026-10-22",
+     "started_on": "2026-10-19",
+     "completed_on": "2026-10-22",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-020/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-020/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-22",
+     "last_update": "2026-10-20",
+     "started_on": "2026-10-19",
+     "completed_on": "2026-10-20",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-020/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-020/kickoff_sched",
+      "ACC-020/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-27",
+     "last_update": "2026-10-25",
+     "started_on": "2026-10-22",
+     "completed_on": "2026-10-25",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-020/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-020/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-11-01",
+     "last_update": "2026-10-30",
+     "started_on": "2026-10-27",
+     "completed_on": "2026-10-30",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-020/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Ben Okafor",
+     "depends_on": [
+      "ACC-020/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-11-03",
+     "last_update": "2026-10-30",
+     "started_on": "2026-10-25",
+     "completed_on": "2026-10-30",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-020/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Harper Fowler",
+     "depends_on": [
+      "ACC-020/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-11-07",
+     "last_update": "2026-11-01",
+     "started_on": "2026-10-30",
+     "completed_on": "2026-11-01",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-020/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-020/data_validate"
+     ],
+     "status": "in_progress",
+     "due": "2026-11-11",
+     "last_update": "2026-11-01",
+     "started_on": "2026-11-01",
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-020/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Harper Fowler",
+     "depends_on": [
+      "ACC-020/admin_training"
+     ],
+     "status": "todo",
+     "due": "2026-11-17",
+     "last_update": "2026-10-17",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-020/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-020/user_training",
+      "ACC-020/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-11-21",
+     "last_update": "2026-10-17",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-021",
+   "name": "Birchwood Robotics",
+   "segment": "smb",
+   "plan": "starter",
+   "arr": 31000,
+   "timezone": "Australia/Sydney",
+   "contract_date": "2026-10-05",
+   "go_live_target": "2026-11-04",
+   "team": {
+    "csm": "Marcus Webb",
+    "implementation_engineer": "Ben Okafor",
+    "account_exec": "Omar Haddad",
+    "security_reviewer": "Leila Nasser"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-021/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Omar Haddad",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-07",
+     "last_update": "2026-10-09",
+     "started_on": "2026-10-07",
+     "completed_on": "2026-10-09",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-021/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Casey Abbott",
+     "depends_on": [
+      "ACC-021/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-11",
+     "last_update": "2026-10-14",
+     "started_on": "2026-10-10",
+     "completed_on": "2026-10-14",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-021/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-021/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-10",
+     "last_update": "2026-10-11",
+     "started_on": "2026-10-10",
+     "completed_on": "2026-10-11",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-021/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-021/kickoff_sched",
+      "ACC-021/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-15",
+     "last_update": "2026-10-17",
+     "started_on": "2026-10-15",
+     "completed_on": "2026-10-17",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-021/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-021/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-20",
+     "last_update": "2026-10-21",
+     "started_on": "2026-10-17",
+     "completed_on": "2026-10-21",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-021/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Ben Okafor",
+     "depends_on": [
+      "ACC-021/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-22",
+     "last_update": "2026-10-23",
+     "started_on": "2026-10-17",
+     "completed_on": "2026-10-23",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-021/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Casey Abbott",
+     "depends_on": [
+      "ACC-021/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-10-26",
+     "last_update": "2026-10-26",
+     "started_on": "2026-10-24",
+     "completed_on": "2026-10-26",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-021/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-021/data_validate"
+     ],
+     "status": "done",
+     "due": "2026-10-30",
+     "last_update": "2026-10-30",
+     "started_on": "2026-10-26",
+     "completed_on": "2026-10-30",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-021/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Casey Abbott",
+     "depends_on": [
+      "ACC-021/admin_training"
+     ],
+     "status": "in_progress",
+     "due": "2026-11-05",
+     "last_update": "2026-11-01",
+     "started_on": "2026-11-01",
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-021/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Marcus Webb",
+     "depends_on": [
+      "ACC-021/user_training",
+      "ACC-021/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-11-09",
+     "last_update": "2026-10-05",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-022",
+   "name": "Granite Analytics",
+   "segment": "smb",
+   "plan": "starter",
+   "arr": 26000,
+   "timezone": "Europe/London",
+   "contract_date": "2026-10-09",
+   "go_live_target": "2026-11-08",
+   "team": {
+    "csm": "Priya Raman",
+    "implementation_engineer": "Ben Okafor",
+    "account_exec": "Jonah Fields",
+    "security_reviewer": "Grace Whitfield"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-022/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Jonah Fields",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-11",
+     "last_update": "2026-10-13",
+     "started_on": "2026-10-11",
+     "completed_on": "2026-10-13",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-022/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Sage Jensen",
+     "depends_on": [
+      "ACC-022/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-15",
+     "last_update": "2026-10-17",
+     "started_on": "2026-10-14",
+     "completed_on": "2026-10-17",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-022/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-022/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-14",
+     "last_update": "2026-10-16",
+     "started_on": "2026-10-15",
+     "completed_on": "2026-10-16",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-022/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-022/kickoff_sched",
+      "ACC-022/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-19",
+     "last_update": "2026-10-20",
+     "started_on": "2026-10-17",
+     "completed_on": "2026-10-20",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-022/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-022/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-24",
+     "last_update": "2026-10-26",
+     "started_on": "2026-10-21",
+     "completed_on": "2026-10-26",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-022/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Ben Okafor",
+     "depends_on": [
+      "ACC-022/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-26",
+     "last_update": "2026-10-25",
+     "started_on": "2026-10-20",
+     "completed_on": "2026-10-25",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-022/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Sage Jensen",
+     "depends_on": [
+      "ACC-022/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-10-30",
+     "last_update": "2026-10-27",
+     "started_on": "2026-10-25",
+     "completed_on": "2026-10-27",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-022/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-022/data_validate"
+     ],
+     "status": "done",
+     "due": "2026-11-03",
+     "last_update": "2026-11-01",
+     "started_on": "2026-10-28",
+     "completed_on": "2026-11-01",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-022/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Sage Jensen",
+     "depends_on": [
+      "ACC-022/admin_training"
+     ],
+     "status": "in_progress",
+     "due": "2026-11-09",
+     "last_update": "2026-11-01",
+     "started_on": "2026-11-01",
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-022/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Priya Raman",
+     "depends_on": [
+      "ACC-022/user_training",
+      "ACC-022/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-11-13",
+     "last_update": "2026-10-09",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-023",
+   "name": "Ironbark Analytics",
+   "segment": "enterprise",
+   "plan": "enterprise",
+   "arr": 534000,
+   "timezone": "Asia/Kolkata",
+   "contract_date": "2026-09-25",
+   "go_live_target": "2026-12-04",
+   "team": {
+    "csm": "Elena Duarte",
+    "implementation_engineer": "Ben Okafor",
+    "account_exec": "Jonah Fields",
+    "security_reviewer": "Leila Nasser"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-023/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Jonah Fields",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-09-27",
+     "last_update": "2026-09-27",
+     "started_on": "2026-09-25",
+     "completed_on": "2026-09-27",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-023/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Drew Carver",
+     "depends_on": [
+      "ACC-023/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-01",
+     "last_update": "2026-10-01",
+     "started_on": "2026-09-27",
+     "completed_on": "2026-10-01",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-023/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-023/handoff"
+     ],
+     "status": "done",
+     "due": "2026-09-30",
+     "last_update": "2026-09-28",
+     "started_on": "2026-09-27",
+     "completed_on": "2026-09-28",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-023/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-023/kickoff_sched",
+      "ACC-023/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-05",
+     "last_update": "2026-10-06",
+     "started_on": "2026-10-03",
+     "completed_on": "2026-10-06",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-023/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-023/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-10",
+     "last_update": "2026-10-11",
+     "started_on": "2026-10-08",
+     "completed_on": "2026-10-11",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-023/sec_quest",
+     "key": "sec_quest",
+     "title": "Complete security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "customer_admin",
+     "owner_name": "Drew Carver",
+     "depends_on": [
+      "ACC-023/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-13",
+     "last_update": "2026-10-11",
+     "started_on": "2026-10-06",
+     "completed_on": "2026-10-11",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-023/sec_review",
+     "key": "sec_review",
+     "title": "Review security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "security_reviewer",
+     "owner_name": "Leila Nasser",
+     "depends_on": [
+      "ACC-023/sec_quest"
+     ],
+     "status": "done",
+     "due": "2026-10-19",
+     "last_update": "2026-10-15",
+     "started_on": "2026-10-11",
+     "completed_on": "2026-10-15",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-023/sso_config",
+     "key": "sso_config",
+     "title": "Configure SSO",
+     "stage": "integration",
+     "category": "sso",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Ben Okafor",
+     "depends_on": [
+      "ACC-023/sec_review"
+     ],
+     "status": "done",
+     "due": "2026-10-24",
+     "last_update": "2026-10-20",
+     "started_on": "2026-10-15",
+     "completed_on": "2026-10-20",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-023/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Ben Okafor",
+     "depends_on": [
+      "ACC-023/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-12",
+     "last_update": "2026-10-12",
+     "started_on": "2026-10-08",
+     "completed_on": "2026-10-12",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-023/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Drew Carver",
+     "depends_on": [
+      "ACC-023/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-10-16",
+     "last_update": "2026-10-15",
+     "started_on": "2026-10-12",
+     "completed_on": "2026-10-15",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-023/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-023/data_validate",
+      "ACC-023/sec_review",
+      "ACC-023/sso_config"
+     ],
+     "status": "done",
+     "due": "2026-10-28",
+     "last_update": "2026-10-22",
+     "started_on": "2026-10-20",
+     "completed_on": "2026-10-22",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-023/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Drew Carver",
+     "depends_on": [
+      "ACC-023/admin_training"
+     ],
+     "status": "done",
+     "due": "2026-11-03",
+     "last_update": "2026-10-27",
+     "started_on": "2026-10-22",
+     "completed_on": "2026-10-27",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-023/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-023/user_training",
+      "ACC-023/success_plan"
+     ],
+     "status": "done",
+     "due": "2026-11-07",
+     "last_update": "2026-10-30",
+     "started_on": "2026-10-28",
+     "completed_on": "2026-10-30",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-023/exec_checkin",
+     "key": "exec_checkin",
+     "title": "Hold executive value check-in",
+     "stage": "first_value",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Jonah Fields",
+     "depends_on": [
+      "ACC-023/first_value"
+     ],
+     "status": "in_progress",
+     "due": "2026-11-13",
+     "last_update": "2026-11-01",
+     "started_on": "2026-10-31",
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-024",
+   "name": "Meridian Finance",
+   "segment": "mid_market",
+   "plan": "growth",
+   "arr": 111000,
+   "timezone": "Asia/Kolkata",
+   "contract_date": "2026-10-01",
+   "go_live_target": "2026-11-15",
+   "team": {
+    "csm": "Elena Duarte",
+    "implementation_engineer": "Dev Malhotra",
+    "account_exec": "Jonah Fields",
+    "security_reviewer": "Leila Nasser"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-024/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Jonah Fields",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-03",
+     "last_update": "2026-10-03",
+     "started_on": "2026-10-01",
+     "completed_on": "2026-10-03",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-024/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Logan Abbott",
+     "depends_on": [
+      "ACC-024/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-07",
+     "last_update": "2026-10-07",
+     "started_on": "2026-10-04",
+     "completed_on": "2026-10-07",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-024/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-024/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-06",
+     "last_update": "2026-10-04",
+     "started_on": "2026-10-03",
+     "completed_on": "2026-10-04",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-024/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-024/kickoff_sched",
+      "ACC-024/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-11",
+     "last_update": "2026-10-11",
+     "started_on": "2026-10-07",
+     "completed_on": "2026-10-11",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-024/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-024/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-16",
+     "last_update": "2026-10-15",
+     "started_on": "2026-10-12",
+     "completed_on": "2026-10-15",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-024/sec_quest",
+     "key": "sec_quest",
+     "title": "Complete security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "customer_admin",
+     "owner_name": "Logan Abbott",
+     "depends_on": [
+      "ACC-024/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-19",
+     "last_update": "2026-10-16",
+     "started_on": "2026-10-11",
+     "completed_on": "2026-10-16",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-024/sec_review",
+     "key": "sec_review",
+     "title": "Review security questionnaire",
+     "stage": "integration",
+     "category": "security",
+     "owner_role": "security_reviewer",
+     "owner_name": "Leila Nasser",
+     "depends_on": [
+      "ACC-024/sec_quest"
+     ],
+     "status": "done",
+     "due": "2026-10-25",
+     "last_update": "2026-10-20",
+     "started_on": "2026-10-16",
+     "completed_on": "2026-10-20",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-024/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Dev Malhotra",
+     "depends_on": [
+      "ACC-024/kickoff_call"
+     ],
+     "status": "done",
+     "due": "2026-10-18",
+     "last_update": "2026-10-15",
+     "started_on": "2026-10-11",
+     "completed_on": "2026-10-15",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-024/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Logan Abbott",
+     "depends_on": [
+      "ACC-024/data_mapping"
+     ],
+     "status": "done",
+     "due": "2026-10-22",
+     "last_update": "2026-10-19",
+     "started_on": "2026-10-15",
+     "completed_on": "2026-10-19",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-024/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-024/data_validate",
+      "ACC-024/sec_review"
+     ],
+     "status": "done",
+     "due": "2026-10-29",
+     "last_update": "2026-10-22",
+     "started_on": "2026-10-20",
+     "completed_on": "2026-10-22",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-024/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Logan Abbott",
+     "depends_on": [
+      "ACC-024/admin_training"
+     ],
+     "status": "done",
+     "due": "2026-11-04",
+     "last_update": "2026-10-28",
+     "started_on": "2026-10-23",
+     "completed_on": "2026-10-28",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-024/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Elena Duarte",
+     "depends_on": [
+      "ACC-024/user_training",
+      "ACC-024/success_plan"
+     ],
+     "status": "done",
+     "due": "2026-11-08",
+     "last_update": "2026-10-31",
+     "started_on": "2026-10-28",
+     "completed_on": "2026-10-31",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-024/exec_checkin",
+     "key": "exec_checkin",
+     "title": "Hold executive value check-in",
+     "stage": "first_value",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Jonah Fields",
+     "depends_on": [
+      "ACC-024/first_value"
+     ],
+     "status": "in_progress",
+     "due": "2026-10-25",
+     "last_update": "2026-11-01",
+     "started_on": "2026-10-31",
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  },
+  {
+   "account_id": "ACC-025",
+   "name": "Fernhill Learning",
+   "segment": "smb",
+   "plan": "starter",
+   "arr": 35000,
+   "timezone": "Asia/Kolkata",
+   "contract_date": "2026-10-20",
+   "go_live_target": "2026-11-19",
+   "team": {
+    "csm": "Tomasz Nowak",
+    "implementation_engineer": "Hana Ito",
+    "account_exec": "Omar Haddad",
+    "security_reviewer": "Leila Nasser"
+   },
+   "tasks": [
+    {
+     "task_id": "ACC-025/handoff",
+     "key": "handoff",
+     "title": "Complete deal handoff notes",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "account_exec",
+     "owner_name": "Omar Haddad",
+     "depends_on": [],
+     "status": "done",
+     "due": "2026-10-22",
+     "last_update": "2026-10-22",
+     "started_on": "2026-10-20",
+     "completed_on": "2026-10-22",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-025/admin_named",
+     "key": "admin_named",
+     "title": "Name customer admin and sponsor",
+     "stage": "contract_signed",
+     "category": "commercial",
+     "owner_role": "customer_admin",
+     "owner_name": "Casey Hobbs",
+     "depends_on": [
+      "ACC-025/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-26",
+     "last_update": "2026-10-25",
+     "started_on": "2026-10-23",
+     "completed_on": "2026-10-25",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-025/kickoff_sched",
+     "key": "kickoff_sched",
+     "title": "Schedule kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-025/handoff"
+     ],
+     "status": "done",
+     "due": "2026-10-25",
+     "last_update": "2026-10-24",
+     "started_on": "2026-10-22",
+     "completed_on": "2026-10-24",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-025/kickoff_call",
+     "key": "kickoff_call",
+     "title": "Run kickoff call",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-025/kickoff_sched",
+      "ACC-025/admin_named"
+     ],
+     "status": "done",
+     "due": "2026-10-30",
+     "last_update": "2026-10-30",
+     "started_on": "2026-10-27",
+     "completed_on": "2026-10-30",
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-025/success_plan",
+     "key": "success_plan",
+     "title": "Agree success plan and first-value definition",
+     "stage": "kickoff",
+     "category": "kickoff",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-025/kickoff_call"
+     ],
+     "status": "in_progress",
+     "due": "2026-11-04",
+     "last_update": "2026-10-31",
+     "started_on": "2026-10-30",
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-025/data_mapping",
+     "key": "data_mapping",
+     "title": "Map and import customer data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "implementation_engineer",
+     "owner_name": "Hana Ito",
+     "depends_on": [
+      "ACC-025/kickoff_call"
+     ],
+     "status": "blocked",
+     "due": "2026-11-06",
+     "last_update": "2026-10-30",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": {
+      "reason": "Customer export is a scanned PDF, not a CSV",
+      "since": "2026-10-30",
+      "waiting_on": "customer_admin"
+     }
+    },
+    {
+     "task_id": "ACC-025/data_validate",
+     "key": "data_validate",
+     "title": "Validate imported data",
+     "stage": "integration",
+     "category": "data",
+     "owner_role": "customer_admin",
+     "owner_name": "Casey Hobbs",
+     "depends_on": [
+      "ACC-025/data_mapping"
+     ],
+     "status": "todo",
+     "due": "2026-11-10",
+     "last_update": "2026-10-20",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-025/admin_training",
+     "key": "admin_training",
+     "title": "Deliver admin training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-025/data_validate"
+     ],
+     "status": "todo",
+     "due": "2026-11-14",
+     "last_update": "2026-10-20",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-025/user_training",
+     "key": "user_training",
+     "title": "Roll out end-user training",
+     "stage": "training",
+     "category": "training",
+     "owner_role": "customer_admin",
+     "owner_name": "Casey Hobbs",
+     "depends_on": [
+      "ACC-025/admin_training"
+     ],
+     "status": "todo",
+     "due": "2026-11-20",
+     "last_update": "2026-10-20",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    },
+    {
+     "task_id": "ACC-025/first_value",
+     "key": "first_value",
+     "title": "Confirm first-value milestone",
+     "stage": "first_value",
+     "category": "value",
+     "owner_role": "csm",
+     "owner_name": "Tomasz Nowak",
+     "depends_on": [
+      "ACC-025/user_training",
+      "ACC-025/success_plan"
+     ],
+     "status": "todo",
+     "due": "2026-11-24",
+     "last_update": "2026-10-20",
+     "started_on": null,
+     "completed_on": null,
+     "blocker": null
+    }
+   ]
+  }
+ ]
+}

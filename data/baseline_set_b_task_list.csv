@@ -1,0 +1,306 @@
+account_id,task_id,title,owner,status,due
+ACC-001,ACC-001/handoff,Complete deal handoff notes,Carla Reyes,done,2026-10-28
+ACC-001,ACC-001/admin_named,Name customer admin and sponsor,Riley Lowe,in_progress,2026-11-01
+ACC-001,ACC-001/kickoff_sched,Schedule kickoff call,Tomasz Nowak,done,2026-10-31
+ACC-001,ACC-001/kickoff_call,Run kickoff call,Tomasz Nowak,todo,2026-11-05
+ACC-001,ACC-001/success_plan,Agree success plan and first-value definition,Tomasz Nowak,todo,2026-11-10
+ACC-001,ACC-001/data_mapping,Map and import customer data,Dev Malhotra,todo,2026-11-12
+ACC-001,ACC-001/data_validate,Validate imported data,Riley Lowe,todo,2026-11-16
+ACC-001,ACC-001/admin_training,Deliver admin training,Tomasz Nowak,todo,2026-11-20
+ACC-001,ACC-001/user_training,Roll out end-user training,Riley Lowe,todo,2026-11-26
+ACC-001,ACC-001/first_value,Confirm first-value milestone,Tomasz Nowak,todo,2026-11-30
+ACC-002,ACC-002/handoff,Complete deal handoff notes,Omar Haddad,done,2026-10-04
+ACC-002,ACC-002/admin_named,Name customer admin and sponsor,Sage Gentry,done,2026-10-08
+ACC-002,ACC-002/kickoff_sched,Schedule kickoff call,Priya Raman,done,2026-10-07
+ACC-002,ACC-002/kickoff_call,Run kickoff call,Priya Raman,done,2026-10-12
+ACC-002,ACC-002/success_plan,Agree success plan and first-value definition,Priya Raman,done,2026-10-17
+ACC-002,ACC-002/sec_quest,Complete security questionnaire,Sage Gentry,done,2026-10-20
+ACC-002,ACC-002/sec_review,Review security questionnaire,Ivan Petrov,done,2026-10-26
+ACC-002,ACC-002/sso_config,Configure SSO,Dev Malhotra,done,2026-10-31
+ACC-002,ACC-002/data_mapping,Map and import customer data,Dev Malhotra,done,2026-10-19
+ACC-002,ACC-002/data_validate,Validate imported data,Sage Gentry,done,2026-10-23
+ACC-002,ACC-002/admin_training,Deliver admin training,Priya Raman,done,2026-11-04
+ACC-002,ACC-002/user_training,Roll out end-user training,Sage Gentry,in_progress,2026-11-10
+ACC-002,ACC-002/first_value,Confirm first-value milestone,Priya Raman,todo,2026-11-14
+ACC-002,ACC-002/exec_checkin,Hold executive value check-in,Omar Haddad,todo,2026-11-20
+ACC-003,ACC-003/handoff,Complete deal handoff notes,Omar Haddad,done,2026-10-06
+ACC-003,ACC-003/admin_named,Name customer admin and sponsor,Kendall Bishop,done,2026-10-10
+ACC-003,ACC-003/kickoff_sched,Schedule kickoff call,Elena Duarte,done,2026-10-09
+ACC-003,ACC-003/kickoff_call,Run kickoff call,Elena Duarte,done,2026-10-14
+ACC-003,ACC-003/success_plan,Agree success plan and first-value definition,Elena Duarte,done,2026-10-19
+ACC-003,ACC-003/sec_quest,Complete security questionnaire,Kendall Bishop,done,2026-10-22
+ACC-003,ACC-003/sec_review,Review security questionnaire,Leila Nasser,done,2026-10-28
+ACC-003,ACC-003/data_mapping,Map and import customer data,Ben Okafor,done,2026-10-21
+ACC-003,ACC-003/data_validate,Validate imported data,Kendall Bishop,done,2026-10-25
+ACC-003,ACC-003/admin_training,Deliver admin training,Elena Duarte,done,2026-11-01
+ACC-003,ACC-003/user_training,Roll out end-user training,Kendall Bishop,in_progress,2026-11-07
+ACC-003,ACC-003/first_value,Confirm first-value milestone,Elena Duarte,todo,2026-11-11
+ACC-003,ACC-003/exec_checkin,Hold executive value check-in,Omar Haddad,todo,2026-11-17
+ACC-004,ACC-004/handoff,Complete deal handoff notes,Mei Tan,done,2026-10-21
+ACC-004,ACC-004/admin_named,Name customer admin and sponsor,Taylor Fowler,done,2026-10-25
+ACC-004,ACC-004/kickoff_sched,Schedule kickoff call,Marcus Webb,done,2026-10-24
+ACC-004,ACC-004/kickoff_call,Run kickoff call,Marcus Webb,done,2026-10-29
+ACC-004,ACC-004/success_plan,Agree success plan and first-value definition,Marcus Webb,done,2026-11-03
+ACC-004,ACC-004/data_mapping,Map and import customer data,Ben Okafor,done,2026-11-05
+ACC-004,ACC-004/data_validate,Validate imported data,Taylor Fowler,done,2026-11-09
+ACC-004,ACC-004/admin_training,Deliver admin training,Marcus Webb,in_progress,2026-11-13
+ACC-004,ACC-004/user_training,Roll out end-user training,Taylor Fowler,todo,2026-11-19
+ACC-004,ACC-004/first_value,Confirm first-value milestone,Marcus Webb,todo,2026-11-23
+ACC-005,ACC-005/handoff,Complete deal handoff notes,Jonah Fields,done,2026-10-16
+ACC-005,ACC-005/admin_named,Name customer admin and sponsor,Sage Keller,done,2026-10-20
+ACC-005,ACC-005/kickoff_sched,Schedule kickoff call,Marcus Webb,done,2026-10-19
+ACC-005,ACC-005/kickoff_call,Run kickoff call,Marcus Webb,done,2026-10-24
+ACC-005,ACC-005/success_plan,Agree success plan and first-value definition,Marcus Webb,done,2026-10-29
+ACC-005,ACC-005/data_mapping,Map and import customer data,Hana Ito,done,2026-10-31
+ACC-005,ACC-005/data_validate,Validate imported data,Sage Keller,done,2026-11-04
+ACC-005,ACC-005/admin_training,Deliver admin training,Marcus Webb,done,2026-11-08
+ACC-005,ACC-005/user_training,Roll out end-user training,Sage Keller,todo,2026-11-14
+ACC-005,ACC-005/first_value,Confirm first-value milestone,Marcus Webb,todo,2026-11-18
+ACC-006,ACC-006/handoff,Complete deal handoff notes,Carla Reyes,done,2026-10-29
+ACC-006,ACC-006/admin_named,Name customer admin and sponsor,Riley Jensen,done,2026-11-02
+ACC-006,ACC-006/kickoff_sched,Schedule kickoff call,Priya Raman,in_progress,2026-11-01
+ACC-006,ACC-006/kickoff_call,Run kickoff call,Priya Raman,todo,2026-11-06
+ACC-006,ACC-006/success_plan,Agree success plan and first-value definition,Priya Raman,todo,2026-11-11
+ACC-006,ACC-006/data_mapping,Map and import customer data,Sofia Lindqvist,todo,2026-11-13
+ACC-006,ACC-006/data_validate,Validate imported data,Riley Jensen,todo,2026-11-17
+ACC-006,ACC-006/admin_training,Deliver admin training,Priya Raman,todo,2026-11-21
+ACC-006,ACC-006/user_training,Roll out end-user training,Riley Jensen,todo,2026-11-27
+ACC-006,ACC-006/first_value,Confirm first-value milestone,Priya Raman,todo,2026-12-01
+ACC-007,ACC-007/handoff,Complete deal handoff notes,Mei Tan,done,2026-10-03
+ACC-007,ACC-007/admin_named,Name customer admin and sponsor,Logan Fowler,done,2026-10-07
+ACC-007,ACC-007/kickoff_sched,Schedule kickoff call,Marcus Webb,done,2026-10-06
+ACC-007,ACC-007/kickoff_call,Run kickoff call,Marcus Webb,done,2026-10-11
+ACC-007,ACC-007/success_plan,Agree success plan and first-value definition,Marcus Webb,done,2026-10-16
+ACC-007,ACC-007/data_mapping,Map and import customer data,Hana Ito,done,2026-10-18
+ACC-007,ACC-007/data_validate,Validate imported data,Logan Fowler,done,2026-10-22
+ACC-007,ACC-007/admin_training,Deliver admin training,Marcus Webb,done,2026-10-26
+ACC-007,ACC-007/user_training,Roll out end-user training,Logan Fowler,in_progress,2026-11-01
+ACC-007,ACC-007/first_value,Confirm first-value milestone,Marcus Webb,todo,2026-11-05
+ACC-008,ACC-008/handoff,Complete deal handoff notes,Mei Tan,done,2026-10-06
+ACC-008,ACC-008/admin_named,Name customer admin and sponsor,Drew Keller,done,2026-10-10
+ACC-008,ACC-008/kickoff_sched,Schedule kickoff call,Tomasz Nowak,done,2026-10-09
+ACC-008,ACC-008/kickoff_call,Run kickoff call,Tomasz Nowak,done,2026-10-14
+ACC-008,ACC-008/success_plan,Agree success plan and first-value definition,Tomasz Nowak,done,2026-10-19
+ACC-008,ACC-008/sec_quest,Complete security questionnaire,Drew Keller,done,2026-10-22
+ACC-008,ACC-008/sec_review,Review security questionnaire,Ivan Petrov,blocked,2026-10-28
+ACC-008,ACC-008/data_mapping,Map and import customer data,Hana Ito,done,2026-10-21
+ACC-008,ACC-008/data_validate,Validate imported data,Drew Keller,done,2026-10-25
+ACC-008,ACC-008/admin_training,Deliver admin training,Tomasz Nowak,todo,2026-11-01
+ACC-008,ACC-008/user_training,Roll out end-user training,Drew Keller,todo,2026-11-07
+ACC-008,ACC-008/first_value,Confirm first-value milestone,Tomasz Nowak,todo,2026-11-11
+ACC-008,ACC-008/exec_checkin,Hold executive value check-in,Mei Tan,todo,2026-11-17
+ACC-009,ACC-009/handoff,Complete deal handoff notes,Omar Haddad,done,2026-09-15
+ACC-009,ACC-009/admin_named,Name customer admin and sponsor,Blair Fowler,done,2026-09-19
+ACC-009,ACC-009/kickoff_sched,Schedule kickoff call,Priya Raman,done,2026-09-18
+ACC-009,ACC-009/kickoff_call,Run kickoff call,Priya Raman,done,2026-09-23
+ACC-009,ACC-009/success_plan,Agree success plan and first-value definition,Priya Raman,done,2026-09-28
+ACC-009,ACC-009/sec_quest,Complete security questionnaire,Blair Fowler,blocked,2026-10-01
+ACC-009,ACC-009/sec_review,Review security questionnaire,Leila Nasser,todo,2026-10-07
+ACC-009,ACC-009/sso_config,Configure SSO,Ben Okafor,todo,2026-10-12
+ACC-009,ACC-009/data_mapping,Map and import customer data,Ben Okafor,done,2026-09-30
+ACC-009,ACC-009/data_validate,Validate imported data,Blair Fowler,done,2026-10-04
+ACC-009,ACC-009/admin_training,Deliver admin training,Priya Raman,todo,2026-10-16
+ACC-009,ACC-009/user_training,Roll out end-user training,Blair Fowler,todo,2026-10-22
+ACC-009,ACC-009/first_value,Confirm first-value milestone,Priya Raman,todo,2026-10-26
+ACC-009,ACC-009/exec_checkin,Hold executive value check-in,Omar Haddad,todo,2026-11-01
+ACC-010,ACC-010/handoff,Complete deal handoff notes,Carla Reyes,done,2026-10-09
+ACC-010,ACC-010/admin_named,Name customer admin and sponsor,Kendall Abbott,done,2026-10-13
+ACC-010,ACC-010/kickoff_sched,Schedule kickoff call,Priya Raman,done,2026-10-12
+ACC-010,ACC-010/kickoff_call,Run kickoff call,Priya Raman,done,2026-10-17
+ACC-010,ACC-010/success_plan,Agree success plan and first-value definition,Priya Raman,done,2026-10-22
+ACC-010,ACC-010/data_mapping,Map and import customer data,Dev Malhotra,blocked,2026-10-24
+ACC-010,ACC-010/data_validate,Validate imported data,Kendall Abbott,todo,2026-10-28
+ACC-010,ACC-010/admin_training,Deliver admin training,Priya Raman,todo,2026-11-01
+ACC-010,ACC-010/user_training,Roll out end-user training,Kendall Abbott,todo,2026-11-07
+ACC-010,ACC-010/first_value,Confirm first-value milestone,Priya Raman,todo,2026-11-11
+ACC-011,ACC-011/handoff,Complete deal handoff notes,Omar Haddad,done,2026-10-16
+ACC-011,ACC-011/admin_named,Name customer admin and sponsor,Sage Bishop,done,2026-10-20
+ACC-011,ACC-011/kickoff_sched,Schedule kickoff call,Marcus Webb,done,2026-10-19
+ACC-011,ACC-011/kickoff_call,Run kickoff call,Marcus Webb,done,2026-10-24
+ACC-011,ACC-011/success_plan,Agree success plan and first-value definition,Marcus Webb,done,2026-10-29
+ACC-011,ACC-011/sec_quest,Complete security questionnaire,Sage Bishop,done,2026-11-01
+ACC-011,ACC-011/sec_review,Review security questionnaire,Grace Whitfield,in_progress,2026-11-07
+ACC-011,ACC-011/sso_config,Configure SSO,Ben Okafor,todo,2026-11-12
+ACC-011,ACC-011/data_mapping,Map and import customer data,Ben Okafor,done,2026-10-31
+ACC-011,ACC-011/data_validate,Validate imported data,Sage Bishop,done,2026-11-04
+ACC-011,ACC-011/admin_training,Deliver admin training,Marcus Webb,todo,2026-11-16
+ACC-011,ACC-011/user_training,Roll out end-user training,Sage Bishop,todo,2026-11-22
+ACC-011,ACC-011/first_value,Confirm first-value milestone,Marcus Webb,todo,2026-11-26
+ACC-011,ACC-011/exec_checkin,Hold executive value check-in,Omar Haddad,todo,2026-12-02
+ACC-012,ACC-012/handoff,Complete deal handoff notes,Mei Tan,done,2026-10-17
+ACC-012,ACC-012/admin_named,Name customer admin and sponsor,Sage Fowler,done,2026-10-21
+ACC-012,ACC-012/kickoff_sched,Schedule kickoff call,Priya Raman,done,2026-10-20
+ACC-012,ACC-012/kickoff_call,Run kickoff call,Priya Raman,done,2026-10-25
+ACC-012,ACC-012/success_plan,Agree success plan and first-value definition,Priya Raman,done,2026-10-30
+ACC-012,ACC-012/data_mapping,Map and import customer data,Sofia Lindqvist,in_progress,2026-11-01
+ACC-012,ACC-012/data_validate,Validate imported data,Sage Fowler,todo,2026-11-05
+ACC-012,ACC-012/admin_training,Deliver admin training,Priya Raman,todo,2026-11-09
+ACC-012,ACC-012/user_training,Roll out end-user training,Sage Fowler,todo,2026-11-15
+ACC-012,ACC-012/first_value,Confirm first-value milestone,Priya Raman,todo,2026-11-19
+ACC-013,ACC-013/handoff,Complete deal handoff notes,Jonah Fields,done,2026-10-04
+ACC-013,ACC-013/admin_named,Name customer admin and sponsor,Parker Lowe,done,2026-10-08
+ACC-013,ACC-013/kickoff_sched,Schedule kickoff call,Tomasz Nowak,done,2026-10-07
+ACC-013,ACC-013/kickoff_call,Run kickoff call,Tomasz Nowak,done,2026-10-12
+ACC-013,ACC-013/success_plan,Agree success plan and first-value definition,Tomasz Nowak,done,2026-10-17
+ACC-013,ACC-013/sec_quest,Complete security questionnaire,Parker Lowe,done,2026-10-20
+ACC-013,ACC-013/sec_review,Review security questionnaire,Grace Whitfield,done,2026-10-26
+ACC-013,ACC-013/sso_config,Configure SSO,Sofia Lindqvist,in_progress,2026-10-31
+ACC-013,ACC-013/data_mapping,Map and import customer data,Sofia Lindqvist,done,2026-10-19
+ACC-013,ACC-013/data_validate,Validate imported data,Parker Lowe,done,2026-10-23
+ACC-013,ACC-013/admin_training,Deliver admin training,Tomasz Nowak,todo,2026-11-04
+ACC-013,ACC-013/user_training,Roll out end-user training,Parker Lowe,todo,2026-11-10
+ACC-013,ACC-013/first_value,Confirm first-value milestone,Tomasz Nowak,todo,2026-11-14
+ACC-013,ACC-013/exec_checkin,Hold executive value check-in,Jonah Fields,todo,2026-11-20
+ACC-014,ACC-014/handoff,Complete deal handoff notes,Omar Haddad,done,2026-10-19
+ACC-014,ACC-014/admin_named,Name customer admin and sponsor,Taylor Keller,done,2026-10-23
+ACC-014,ACC-014/kickoff_sched,Schedule kickoff call,Tomasz Nowak,done,2026-10-22
+ACC-014,ACC-014/kickoff_call,Run kickoff call,Tomasz Nowak,done,2026-10-27
+ACC-014,ACC-014/success_plan,Agree success plan and first-value definition,Tomasz Nowak,done,2026-11-01
+ACC-014,ACC-014/data_mapping,Map and import customer data,Dev Malhotra,done,2026-11-03
+ACC-014,ACC-014/data_validate,Validate imported data,Taylor Keller,in_progress,2026-11-07
+ACC-014,ACC-014/admin_training,Deliver admin training,Tomasz Nowak,todo,2026-11-11
+ACC-014,ACC-014/user_training,Roll out end-user training,Taylor Keller,todo,2026-11-17
+ACC-014,ACC-014/first_value,Confirm first-value milestone,Tomasz Nowak,todo,2026-11-21
+ACC-015,ACC-015/handoff,Complete deal handoff notes,Mei Tan,done,2026-10-15
+ACC-015,ACC-015/admin_named,Name customer admin and sponsor,Blair Hobbs,done,2026-10-19
+ACC-015,ACC-015/kickoff_sched,Schedule kickoff call,Elena Duarte,done,2026-10-18
+ACC-015,ACC-015/kickoff_call,Run kickoff call,Elena Duarte,done,2026-10-23
+ACC-015,ACC-015/success_plan,Agree success plan and first-value definition,Elena Duarte,done,2026-10-28
+ACC-015,ACC-015/data_mapping,Map and import customer data,Ben Okafor,done,2026-10-30
+ACC-015,ACC-015/data_validate,Validate imported data,Blair Hobbs,done,2026-11-03
+ACC-015,ACC-015/admin_training,Deliver admin training,Elena Duarte,done,2026-11-07
+ACC-015,ACC-015/user_training,Roll out end-user training,Blair Hobbs,in_progress,2026-11-13
+ACC-015,ACC-015/first_value,Confirm first-value milestone,Elena Duarte,todo,2026-11-17
+ACC-016,ACC-016/handoff,Complete deal handoff notes,Jonah Fields,done,2026-09-11
+ACC-016,ACC-016/admin_named,Name customer admin and sponsor,Quinn Dalton,done,2026-09-15
+ACC-016,ACC-016/kickoff_sched,Schedule kickoff call,Priya Raman,done,2026-09-14
+ACC-016,ACC-016/kickoff_call,Run kickoff call,Priya Raman,done,2026-09-19
+ACC-016,ACC-016/success_plan,Agree success plan and first-value definition,Priya Raman,done,2026-09-24
+ACC-016,ACC-016/sec_quest,Complete security questionnaire,Quinn Dalton,done,2026-09-27
+ACC-016,ACC-016/sec_review,Review security questionnaire,Grace Whitfield,done,2026-10-03
+ACC-016,ACC-016/sso_config,Configure SSO,Sofia Lindqvist,done,2026-10-08
+ACC-016,ACC-016/data_mapping,Map and import customer data,Sofia Lindqvist,done,2026-09-26
+ACC-016,ACC-016/data_validate,Validate imported data,Quinn Dalton,done,2026-09-30
+ACC-016,ACC-016/admin_training,Deliver admin training,Priya Raman,done,2026-10-12
+ACC-016,ACC-016/user_training,Roll out end-user training,Quinn Dalton,done,2026-10-18
+ACC-016,ACC-016/first_value,Confirm first-value milestone,Priya Raman,done,2026-10-22
+ACC-016,ACC-016/exec_checkin,Hold executive value check-in,Jonah Fields,done,2026-10-28
+ACC-017,ACC-017/handoff,Complete deal handoff notes,Jonah Fields,done,2026-09-26
+ACC-017,ACC-017/admin_named,Name customer admin and sponsor,Riley Lowe,done,2026-09-30
+ACC-017,ACC-017/kickoff_sched,Schedule kickoff call,Tomasz Nowak,done,2026-09-29
+ACC-017,ACC-017/kickoff_call,Run kickoff call,Tomasz Nowak,done,2026-10-04
+ACC-017,ACC-017/success_plan,Agree success plan and first-value definition,Tomasz Nowak,done,2026-10-09
+ACC-017,ACC-017/sec_quest,Complete security questionnaire,Riley Lowe,done,2026-10-12
+ACC-017,ACC-017/sec_review,Review security questionnaire,Grace Whitfield,done,2026-10-18
+ACC-017,ACC-017/data_mapping,Map and import customer data,Sofia Lindqvist,done,2026-10-11
+ACC-017,ACC-017/data_validate,Validate imported data,Riley Lowe,done,2026-10-15
+ACC-017,ACC-017/admin_training,Deliver admin training,Tomasz Nowak,done,2026-10-22
+ACC-017,ACC-017/user_training,Roll out end-user training,Riley Lowe,done,2026-10-28
+ACC-017,ACC-017/first_value,Confirm first-value milestone,Tomasz Nowak,done,2026-11-01
+ACC-017,ACC-017/exec_checkin,Hold executive value check-in,Jonah Fields,in_progress,2026-10-25
+ACC-018,ACC-018/handoff,Complete deal handoff notes,Mei Tan,done,2026-10-01
+ACC-018,ACC-018/admin_named,Name customer admin and sponsor,Finley Lowe,done,2026-10-05
+ACC-018,ACC-018/kickoff_sched,Schedule kickoff call,Elena Duarte,done,2026-10-04
+ACC-018,ACC-018/kickoff_call,Run kickoff call,Elena Duarte,done,2026-10-09
+ACC-018,ACC-018/success_plan,Agree success plan and first-value definition,Elena Duarte,done,2026-10-14
+ACC-018,ACC-018/sec_quest,Complete security questionnaire,Finley Lowe,done,2026-10-17
+ACC-018,ACC-018/sec_review,Review security questionnaire,Grace Whitfield,done,2026-10-23
+ACC-018,ACC-018/data_mapping,Map and import customer data,Dev Malhotra,done,2026-10-16
+ACC-018,ACC-018/data_validate,Validate imported data,Finley Lowe,done,2026-10-20
+ACC-018,ACC-018/admin_training,Deliver admin training,Elena Duarte,done,2026-10-27
+ACC-018,ACC-018/user_training,Roll out end-user training,Finley Lowe,done,2026-11-02
+ACC-018,ACC-018/first_value,Confirm first-value milestone,Elena Duarte,done,2026-11-06
+ACC-018,ACC-018/exec_checkin,Hold executive value check-in,Mei Tan,in_progress,2026-11-12
+ACC-019,ACC-019/handoff,Complete deal handoff notes,Omar Haddad,done,2026-09-26
+ACC-019,ACC-019/admin_named,Name customer admin and sponsor,Finley Keller,done,2026-09-30
+ACC-019,ACC-019/kickoff_sched,Schedule kickoff call,Elena Duarte,done,2026-09-29
+ACC-019,ACC-019/kickoff_call,Run kickoff call,Elena Duarte,done,2026-10-04
+ACC-019,ACC-019/success_plan,Agree success plan and first-value definition,Elena Duarte,done,2026-10-09
+ACC-019,ACC-019/sec_quest,Complete security questionnaire,Finley Keller,done,2026-10-12
+ACC-019,ACC-019/sec_review,Review security questionnaire,Grace Whitfield,done,2026-10-18
+ACC-019,ACC-019/sso_config,Configure SSO,Dev Malhotra,in_progress,2026-10-24
+ACC-019,ACC-019/data_mapping,Map and import customer data,Dev Malhotra,done,2026-10-11
+ACC-019,ACC-019/data_validate,Validate imported data,Finley Keller,done,2026-10-15
+ACC-019,ACC-019/admin_training,Deliver admin training,Elena Duarte,todo,2026-10-27
+ACC-019,ACC-019/user_training,Roll out end-user training,Finley Keller,todo,2026-11-02
+ACC-019,ACC-019/first_value,Confirm first-value milestone,Elena Duarte,todo,2026-11-06
+ACC-019,ACC-019/exec_checkin,Hold executive value check-in,Omar Haddad,todo,2026-11-12
+ACC-020,ACC-020/handoff,Complete deal handoff notes,Omar Haddad,done,2026-10-19
+ACC-020,ACC-020/admin_named,Name customer admin and sponsor,Logan Ellison,done,2026-10-23
+ACC-020,ACC-020/kickoff_sched,Schedule kickoff call,Priya Raman,done,2026-10-22
+ACC-020,ACC-020/kickoff_call,Run kickoff call,Priya Raman,done,2026-10-27
+ACC-020,ACC-020/success_plan,Agree success plan and first-value definition,Priya Raman,done,2026-11-01
+ACC-020,ACC-020/sec_quest,Complete security questionnaire,Logan Ellison,in_progress,2026-11-04
+ACC-020,ACC-020/sec_review,Review security questionnaire,Leila Nasser,todo,2026-11-10
+ACC-020,ACC-020/data_mapping,Map and import customer data,Ben Okafor,in_progress,2026-11-03
+ACC-020,ACC-020/data_validate,Validate imported data,Logan Ellison,todo,2026-11-07
+ACC-020,ACC-020/admin_training,Deliver admin training,Priya Raman,todo,2026-11-14
+ACC-020,ACC-020/user_training,Roll out end-user training,Logan Ellison,todo,2026-11-20
+ACC-020,ACC-020/first_value,Confirm first-value milestone,Priya Raman,todo,2026-11-24
+ACC-020,ACC-020/exec_checkin,Hold executive value check-in,Omar Haddad,todo,2026-11-30
+ACC-021,ACC-021/handoff,Complete deal handoff notes,Mei Tan,done,2026-10-13
+ACC-021,ACC-021/admin_named,Name customer admin and sponsor,Harper Fowler,done,2026-10-17
+ACC-021,ACC-021/kickoff_sched,Schedule kickoff call,Tomasz Nowak,done,2026-10-16
+ACC-021,ACC-021/kickoff_call,Run kickoff call,Tomasz Nowak,done,2026-10-21
+ACC-021,ACC-021/success_plan,Agree success plan and first-value definition,Tomasz Nowak,done,2026-10-26
+ACC-021,ACC-021/sec_quest,Complete security questionnaire,Harper Fowler,done,2026-10-29
+ACC-021,ACC-021/sec_review,Review security questionnaire,Grace Whitfield,in_progress,2026-11-04
+ACC-021,ACC-021/data_mapping,Map and import customer data,Dev Malhotra,done,2026-10-28
+ACC-021,ACC-021/data_validate,Validate imported data,Harper Fowler,done,2026-11-01
+ACC-021,ACC-021/admin_training,Deliver admin training,Tomasz Nowak,todo,2026-11-08
+ACC-021,ACC-021/user_training,Roll out end-user training,Harper Fowler,todo,2026-11-14
+ACC-021,ACC-021/first_value,Confirm first-value milestone,Tomasz Nowak,todo,2026-11-18
+ACC-021,ACC-021/exec_checkin,Hold executive value check-in,Mei Tan,todo,2026-11-24
+ACC-022,ACC-022/handoff,Complete deal handoff notes,Omar Haddad,done,2026-10-12
+ACC-022,ACC-022/admin_named,Name customer admin and sponsor,Harper Abbott,done,2026-10-16
+ACC-022,ACC-022/kickoff_sched,Schedule kickoff call,Marcus Webb,done,2026-10-15
+ACC-022,ACC-022/kickoff_call,Run kickoff call,Marcus Webb,done,2026-10-20
+ACC-022,ACC-022/success_plan,Agree success plan and first-value definition,Marcus Webb,done,2026-10-25
+ACC-022,ACC-022/sec_quest,Complete security questionnaire,Harper Abbott,done,2026-10-28
+ACC-022,ACC-022/sec_review,Review security questionnaire,Grace Whitfield,in_progress,2026-11-03
+ACC-022,ACC-022/data_mapping,Map and import customer data,Sofia Lindqvist,done,2026-10-27
+ACC-022,ACC-022/data_validate,Validate imported data,Harper Abbott,in_progress,2026-10-31
+ACC-022,ACC-022/admin_training,Deliver admin training,Marcus Webb,todo,2026-11-07
+ACC-022,ACC-022/user_training,Roll out end-user training,Harper Abbott,todo,2026-11-13
+ACC-022,ACC-022/first_value,Confirm first-value milestone,Marcus Webb,todo,2026-11-17
+ACC-022,ACC-022/exec_checkin,Hold executive value check-in,Omar Haddad,todo,2026-11-23
+ACC-023,ACC-023/handoff,Complete deal handoff notes,Mei Tan,done,2026-09-18
+ACC-023,ACC-023/admin_named,Name customer admin and sponsor,Sage Gentry,done,2026-09-22
+ACC-023,ACC-023/kickoff_sched,Schedule kickoff call,Tomasz Nowak,done,2026-09-21
+ACC-023,ACC-023/kickoff_call,Run kickoff call,Tomasz Nowak,done,2026-09-26
+ACC-023,ACC-023/success_plan,Agree success plan and first-value definition,Tomasz Nowak,done,2026-10-01
+ACC-023,ACC-023/sec_quest,Complete security questionnaire,Sage Gentry,done,2026-10-04
+ACC-023,ACC-023/sec_review,Review security questionnaire,Ivan Petrov,done,2026-10-10
+ACC-023,ACC-023/sso_config,Configure SSO,Hana Ito,done,2026-10-15
+ACC-023,ACC-023/data_mapping,Map and import customer data,Hana Ito,done,2026-10-03
+ACC-023,ACC-023/data_validate,Validate imported data,Sage Gentry,done,2026-10-07
+ACC-023,ACC-023/admin_training,Deliver admin training,Tomasz Nowak,done,2026-10-19
+ACC-023,ACC-023/user_training,Roll out end-user training,Sage Gentry,done,2026-10-25
+ACC-023,ACC-023/first_value,Confirm first-value milestone,Tomasz Nowak,done,2026-10-29
+ACC-023,ACC-023/exec_checkin,Hold executive value check-in,Mei Tan,done,2026-11-04
+ACC-024,ACC-024/handoff,Complete deal handoff notes,Mei Tan,done,2026-09-30
+ACC-024,ACC-024/admin_named,Name customer admin and sponsor,Jordan Lowe,done,2026-10-04
+ACC-024,ACC-024/kickoff_sched,Schedule kickoff call,Marcus Webb,in_progress,2026-10-03
+ACC-024,ACC-024/kickoff_call,Run kickoff call,Marcus Webb,todo,2026-10-08
+ACC-024,ACC-024/success_plan,Agree success plan and first-value definition,Marcus Webb,todo,2026-10-13
+ACC-024,ACC-024/sec_quest,Complete security questionnaire,Jordan Lowe,todo,2026-10-16
+ACC-024,ACC-024/sec_review,Review security questionnaire,Grace Whitfield,todo,2026-10-22
+ACC-024,ACC-024/data_mapping,Map and import customer data,Ben Okafor,todo,2026-10-15
+ACC-024,ACC-024/data_validate,Validate imported data,Jordan Lowe,todo,2026-10-19
+ACC-024,ACC-024/admin_training,Deliver admin training,Marcus Webb,todo,2026-10-26
+ACC-024,ACC-024/user_training,Roll out end-user training,Jordan Lowe,todo,2026-11-01
+ACC-024,ACC-024/first_value,Confirm first-value milestone,Marcus Webb,todo,2026-11-05
+ACC-024,ACC-024/exec_checkin,Hold executive value check-in,Mei Tan,todo,2026-11-11
+ACC-025,ACC-025/handoff,Complete deal handoff notes,Omar Haddad,done,2026-10-26
+ACC-025,ACC-025/admin_named,Name customer admin and sponsor,Riley Dalton,done,2026-10-30
+ACC-025,ACC-025/kickoff_sched,Schedule kickoff call,Elena Duarte,done,2026-10-29
+ACC-025,ACC-025/kickoff_call,Run kickoff call,Elena Duarte,done,2026-11-03
+ACC-025,ACC-025/success_plan,Agree success plan and first-value definition,Elena Duarte,in_progress,2026-11-08
+ACC-025,ACC-025/sec_quest,Complete security questionnaire,Riley Dalton,in_progress,2026-11-11
+ACC-025,ACC-025/sec_review,Review security questionnaire,Grace Whitfield,todo,2026-11-17
+ACC-025,ACC-025/data_mapping,Map and import customer data,Sofia Lindqvist,in_progress,2026-11-10
+ACC-025,ACC-025/data_validate,Validate imported data,Riley Dalton,todo,2026-11-14
+ACC-025,ACC-025/admin_training,Deliver admin training,Elena Duarte,todo,2026-11-21
+ACC-025,ACC-025/user_training,Roll out end-user training,Riley Dalton,todo,2026-11-27
+ACC-025,ACC-025/first_value,Confirm first-value milestone,Elena Duarte,todo,2026-12-01
+ACC-025,ACC-025/exec_checkin,Hold executive value check-in,Omar Haddad,todo,2026-12-07

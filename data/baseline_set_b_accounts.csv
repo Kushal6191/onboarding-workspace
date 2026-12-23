@@ -1,0 +1,26 @@
+account_id,name,segment,stage,done,total
+ACC-001,Granite Finance,smb,Contract signed,2,10
+ACC-002,Meridian Logistics,enterprise,Training,11,14
+ACC-003,Alder Energy,mid_market,Training,10,13
+ACC-004,Kestrel Media,smb,Training,7,10
+ACC-005,Harbor Finance,smb,Training,8,10
+ACC-006,Kestrel Foods,smb,Kickoff,2,10
+ACC-007,Kestrel Supply,smb,Training,8,10
+ACC-008,Elmstead Health,mid_market,Data and SSO integration,8,13
+ACC-009,Alder Logistics,enterprise,Data and SSO integration,7,14
+ACC-010,Driftwood Labs,smb,Data and SSO integration,5,10
+ACC-011,Elmstead Textiles,enterprise,Data and SSO integration,8,14
+ACC-012,Kestrel Logistics,smb,Data and SSO integration,5,10
+ACC-013,Harbor Foods,enterprise,Data and SSO integration,9,14
+ACC-014,Birchwood Textiles,smb,Data and SSO integration,6,10
+ACC-015,Alder Analytics,smb,Training,8,10
+ACC-016,Northgate Supply,enterprise,Complete,14,14
+ACC-017,Birchwood Logistics,mid_market,First value,12,13
+ACC-018,Birchwood Labs,mid_market,First value,12,13
+ACC-019,Driftwood Finance,enterprise,Data and SSO integration,9,14
+ACC-020,Cedar Foods,mid_market,Data and SSO integration,5,13
+ACC-021,Kestrel Textiles,mid_market,Data and SSO integration,8,13
+ACC-022,Ironbark Energy,mid_market,Data and SSO integration,7,13
+ACC-023,Alder Health,enterprise,Complete,14,14
+ACC-024,Harbor Energy,mid_market,Kickoff,2,13
+ACC-025,Harbor Health,mid_market,Kickoff,4,13

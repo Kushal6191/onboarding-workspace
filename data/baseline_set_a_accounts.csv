@@ -1,0 +1,26 @@
+account_id,name,segment,stage,done,total
+ACC-001,Alder Logistics,smb,Kickoff,3,10
+ACC-002,Northgate Foods,mid_market,Kickoff,3,13
+ACC-003,Harbor Foods,mid_market,First value,11,13
+ACC-004,Cedar Finance,mid_market,Training,9,13
+ACC-005,Kestrel Robotics,mid_market,Kickoff,2,13
+ACC-006,Ironbark Supply,smb,Training,8,10
+ACC-007,Driftwood Supply,enterprise,Complete,14,14
+ACC-008,Cedar Media,mid_market,Complete,13,13
+ACC-009,Meridian Analytics,enterprise,Training,11,14
+ACC-010,Birchwood Energy,smb,Training,8,10
+ACC-011,Meridian Energy,enterprise,Training,10,14
+ACC-012,Juniper Labs,enterprise,Data and SSO integration,9,14
+ACC-013,Fernhill Finance,mid_market,Training,10,13
+ACC-014,Juniper Learning,enterprise,Data and SSO integration,7,14
+ACC-015,Alder Supply,mid_market,Data and SSO integration,8,13
+ACC-016,Cedar Energy,smb,Kickoff,4,10
+ACC-017,Cedar Supply,smb,First value,9,10
+ACC-018,Kestrel Labs,mid_market,Data and SSO integration,8,13
+ACC-019,Elmstead Analytics,enterprise,First value,13,14
+ACC-020,Meridian Health,smb,Training,7,10
+ACC-021,Birchwood Robotics,smb,Training,8,10
+ACC-022,Granite Analytics,smb,Training,8,10
+ACC-023,Ironbark Analytics,enterprise,First value,13,14
+ACC-024,Meridian Finance,mid_market,First value,12,13
+ACC-025,Fernhill Learning,smb,Kickoff,4,10

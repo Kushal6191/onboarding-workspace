@@ -1,0 +1,26 @@
+rank,account_id,account_name,segment,arr_usd,tier,health_score,health_band,priority_score,top_task,issue_kind,age_business_days,escalation_level,sla_state,acting_role,downstream_tasks_held,headline,next_action
+1,ACC-014,Juniper Learning,enterprise,500000,act,60,amber,56.25,ACC-014/sec_quest,blocked,14,4,critical,customer_admin,6,"Complete security questionnaire: blocked for 14 business days, waiting on customer admin; 6 downstream tasks held up","Executive sponsor: notify Customer admin, Customer success manager, Account executive, Onboarding manager, VP customer success"
+2,ACC-005,Kestrel Robotics,mid_market,115000,act,72,amber,21.60,ACC-005/kickoff_sched,no_progress,6,2,breached,csm,10,Schedule kickoff call: no update for 6 business days; 10 downstream tasks held up,"Account team (SLA breach): notify Customer success manager, Account executive"
+3,ACC-018,Kestrel Labs,mid_market,81000,act,70,amber,21.60,ACC-018/sec_review,blocked,7,2,breached,security_reviewer,4,"Review security questionnaire: blocked for 7 business days, waiting on security reviewer; 4 downstream tasks held up","Account team (SLA breach): notify Security reviewer, Customer success manager, Account executive"
+4,ACC-010,Birchwood Energy,smb,22000,watch,74,amber,10.00,ACC-010/user_training,no_progress,6,1,at_risk,customer_admin,1,Roll out end-user training: no update for 6 business days; 1 downstream task held up,Owner reminder: notify Customer admin
+5,ACC-012,Juniper Labs,enterprise,492000,act,79,amber,9.00,ACC-012/sso_config,overdue,6,2,breached,implementation_engineer,4,Configure SSO: 6 business days past due; 4 downstream tasks held up,"Account team (SLA breach): notify Implementation engineer, Customer success manager, Account executive"
+6,ACC-025,Fernhill Learning,smb,35000,watch,78,amber,6.00,ACC-025/data_mapping,blocked,1,0,within_sla,customer_admin,4,"Map and import customer data: blocked for 1 business day, waiting on customer admin; 4 downstream tasks held up",Watch; no action yet
+7,ACC-024,Meridian Finance,mid_market,111000,watch,91,green,2.40,ACC-024/exec_checkin,overdue,6,1,at_risk,account_exec,0,Hold executive value check-in: 6 business days past due,Owner reminder: notify Account executive
+8,ACC-001,Alder Logistics,smb,24000,ok,100,green,0.00,,,0,0,within_sla,,0,No issues,None
+9,ACC-002,Northgate Foods,mid_market,126000,ok,100,green,0.00,,,0,0,within_sla,,0,No issues,None
+10,ACC-003,Harbor Foods,mid_market,156000,ok,100,green,0.00,,,0,0,within_sla,,0,No issues,None
+11,ACC-004,Cedar Finance,mid_market,156000,ok,100,green,0.00,,,0,0,within_sla,,0,No issues,None
+12,ACC-006,Ironbark Supply,smb,31000,ok,100,green,0.00,,,0,0,within_sla,,0,No issues,None
+13,ACC-007,Driftwood Supply,enterprise,709000,ok,100,green,0.00,,,0,0,within_sla,,0,No issues,None
+14,ACC-008,Cedar Media,mid_market,166000,ok,100,green,0.00,,,0,0,within_sla,,0,No issues,None
+15,ACC-009,Meridian Analytics,enterprise,376000,ok,100,green,0.00,,,0,0,within_sla,,0,No issues,None
+16,ACC-011,Meridian Energy,enterprise,527000,ok,100,green,0.00,,,0,0,within_sla,,0,No issues,None
+17,ACC-013,Fernhill Finance,mid_market,104000,ok,100,green,0.00,,,0,0,within_sla,,0,No issues,None
+18,ACC-015,Alder Supply,mid_market,141000,ok,100,green,0.00,,,0,0,within_sla,,0,No issues,None
+19,ACC-016,Cedar Energy,smb,26000,ok,100,green,0.00,,,0,0,within_sla,,0,No issues,None
+20,ACC-017,Cedar Supply,smb,30000,ok,90,green,0.00,,,0,0,within_sla,,0,No issues,None
+21,ACC-019,Elmstead Analytics,enterprise,469000,ok,100,green,0.00,,,0,0,within_sla,,0,No issues,None
+22,ACC-020,Meridian Health,smb,38000,ok,100,green,0.00,,,0,0,within_sla,,0,No issues,None
+23,ACC-021,Birchwood Robotics,smb,31000,ok,100,green,0.00,,,0,0,within_sla,,0,No issues,None
+24,ACC-022,Granite Analytics,smb,26000,ok,100,green,0.00,,,0,0,within_sla,,0,No issues,None
+25,ACC-023,Ironbark Analytics,enterprise,534000,ok,100,green,0.00,,,0,0,within_sla,,0,No issues,None

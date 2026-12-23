@@ -1,0 +1,55 @@
+Summary,Issue Type,Priority,Description,Labels,Labels,Labels,Labels,Labels,Components,Due Date,Custom field (Account ID),Custom field (Task ID),Custom field (Escalation level),Custom field (Blocked business days),Custom field (Notify)
+[ACC-014] Complete security questionnaire: blocked for 14 business days,Task,Highest,"Account: Juniper Learning (ACC-014, enterprise, ARR $500,000)
+Task: Complete security questionnaire (ACC-014/sec_quest)
+Issue: blocked; blocked for 14 business days
+Cause: Questionnaire returned incomplete: data residency section and SOC 2 bridge letter unanswered
+Action needed from: Customer admin
+Escalation level 4 (Executive sponsor); SLA critical
+Notify: Customer admin, Customer success manager, Account executive, Onboarding manager, VP customer success
+Downstream tasks held up: 6
+Synthetic data from the onboarding-workspace project.",onboarding-escalation,level-4,blocked,security,enterprise,Juniper Learning,2026-11-03,ACC-014,ACC-014/sec_quest,4,14,Customer admin; Customer success manager; Account executive; Onboarding manager; VP customer success
+[ACC-005] Schedule kickoff call: no update for 6 business days,Task,Medium,"Account: Kestrel Robotics (ACC-005, mid_market, ARR $115,000)
+Task: Schedule kickoff call (ACC-005/kickoff_sched)
+Issue: no_progress; no update for 6 business days, 21 business days past due
+Cause: no blocker recorded
+Action needed from: Customer success manager
+Escalation level 2 (Account team (SLA breach)); SLA breached
+Notify: Customer success manager, Account executive
+Downstream tasks held up: 10
+Synthetic data from the onboarding-workspace project.",onboarding-escalation,level-2,no-progress,kickoff,mid-market,Kestrel Robotics,2026-11-05,ACC-005,ACC-005/kickoff_sched,2,6,Customer success manager; Account executive
+[ACC-018] Review security questionnaire: blocked for 7 business days,Task,Medium,"Account: Kestrel Labs (ACC-018, mid_market, ARR $81,000)
+Task: Review security questionnaire (ACC-018/sec_review)
+Issue: blocked; blocked for 7 business days
+Cause: No reviewer assigned: security review queue is full
+Action needed from: Security reviewer
+Escalation level 2 (Account team (SLA breach)); SLA breached
+Notify: Security reviewer, Customer success manager, Account executive
+Downstream tasks held up: 4
+Synthetic data from the onboarding-workspace project.",onboarding-escalation,level-2,blocked,security,mid-market,Kestrel Labs,2026-11-05,ACC-018,ACC-018/sec_review,2,7,Security reviewer; Customer success manager; Account executive
+[ACC-010] Roll out end-user training: no update for 6 business days,Task,Low,"Account: Birchwood Energy (ACC-010, smb, ARR $22,000)
+Task: Roll out end-user training (ACC-010/user_training)
+Issue: no_progress; no update for 6 business days
+Cause: no blocker recorded
+Action needed from: Customer admin
+Escalation level 1 (Owner reminder); SLA at_risk
+Notify: Customer admin
+Downstream tasks held up: 1
+Synthetic data from the onboarding-workspace project.",onboarding-escalation,level-1,no-progress,training,smb,Birchwood Energy,2026-11-07,ACC-010,ACC-010/user_training,1,6,Customer admin
+[ACC-012] Configure SSO: 6 business days past due,Task,Medium,"Account: Juniper Labs (ACC-012, enterprise, ARR $492,000)
+Task: Configure SSO (ACC-012/sso_config)
+Issue: overdue; 6 business days past due
+Cause: no blocker recorded
+Action needed from: Implementation engineer
+Escalation level 2 (Account team (SLA breach)); SLA breached
+Notify: Implementation engineer, Customer success manager, Account executive
+Downstream tasks held up: 4
+Synthetic data from the onboarding-workspace project.",onboarding-escalation,level-2,overdue,sso,enterprise,Juniper Labs,2026-11-05,ACC-012,ACC-012/sso_config,2,6,Implementation engineer; Customer success manager; Account executive
+[ACC-024] Hold executive value check-in: 6 business days past due,Task,Low,"Account: Meridian Finance (ACC-024, mid_market, ARR $111,000)
+Task: Hold executive value check-in (ACC-024/exec_checkin)
+Issue: overdue; 6 business days past due
+Cause: no blocker recorded
+Action needed from: Account executive
+Escalation level 1 (Owner reminder); SLA at_risk
+Notify: Account executive
+Downstream tasks held up: 0
+Synthetic data from the onboarding-workspace project.",onboarding-escalation,level-1,overdue,commercial,mid-market,Meridian Finance,2026-11-07,ACC-024,ACC-024/exec_checkin,1,6,Account executive

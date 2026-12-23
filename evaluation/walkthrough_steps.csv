@@ -1,0 +1,25 @@
+set,label,persona_id,role,condition,steps,found_account,found_task,root_cause_correct,action_taken,addressed,success,gave_up,note
+A,"SIMULATED: scripted personas, not human participants",P1,csm,baseline,29,ACC-014,ACC-014/sec_quest,True,nudge_owner,True,True,False,compared 2 candidate(s)
+A,"SIMULATED: scripted personas, not human participants",P1,csm,workspace,5,ACC-014,ACC-014/sec_quest,True,escalate,True,True,False,checked 2 candidate(s) in top 5
+A,"SIMULATED: scripted personas, not human participants",P2,implementation_engineer,baseline,5,ACC-014,ACC-014/sec_quest,True,nudge_owner,True,True,False,stopped at first match
+A,"SIMULATED: scripted personas, not human participants",P2,implementation_engineer,workspace,5,ACC-014,ACC-014/sec_quest,True,nudge_owner,True,True,False,checked 2 candidate(s) in top 3
+A,"SIMULATED: scripted personas, not human participants",P3,account_exec,baseline,7,ACC-014,ACC-014/sec_quest,True,nudge_owner,True,True,False,stopped at first match
+A,"SIMULATED: scripted personas, not human participants",P3,account_exec,workspace,4,ACC-014,ACC-014/sec_quest,True,escalate,True,True,False,checked 2 candidate(s) in top 5
+A,"SIMULATED: scripted personas, not human participants",P4,customer_admin,baseline,3,ACC-014,ACC-014/sec_quest,True,provide_input,True,True,False,compared 1 candidate(s)
+A,"SIMULATED: scripted personas, not human participants",P4,customer_admin,workspace,2,ACC-014,ACC-014/sec_quest,True,provide_input,True,True,False,found on own checklist
+A,"SIMULATED: scripted personas, not human participants",P5,security_reviewer,baseline,29,ACC-014,ACC-014/sec_quest,True,nudge_owner,True,True,False,compared 2 candidate(s)
+A,"SIMULATED: scripted personas, not human participants",P5,security_reviewer,workspace,4,ACC-014,ACC-014/sec_quest,True,nudge_owner,True,True,False,checked 2 candidate(s) in top 10
+A,"SIMULATED: scripted personas, not human participants",P6,onboarding_manager,baseline,5,ACC-014,ACC-014/sec_quest,True,nudge_owner,True,True,False,stopped at first match
+A,"SIMULATED: scripted personas, not human participants",P6,onboarding_manager,workspace,4,ACC-014,ACC-014/sec_quest,True,escalate,True,True,False,checked 2 candidate(s) in top 5
+B,"SIMULATED: scripted personas, not human participants",P1,csm,baseline,29,ACC-009,ACC-009/sec_quest,True,nudge_owner,True,True,False,compared 2 candidate(s)
+B,"SIMULATED: scripted personas, not human participants",P1,csm,workspace,5,ACC-009,ACC-009/sec_quest,True,escalate,True,True,False,checked 2 candidate(s) in top 5
+B,"SIMULATED: scripted personas, not human participants",P2,implementation_engineer,baseline,4,ACC-008,ACC-008/sec_review,False,nudge_owner,True,False,False,stopped at first match
+B,"SIMULATED: scripted personas, not human participants",P2,implementation_engineer,workspace,5,ACC-009,ACC-009/sec_quest,True,nudge_owner,True,True,False,checked 2 candidate(s) in top 3
+B,"SIMULATED: scripted personas, not human participants",P3,account_exec,baseline,8,ACC-009,ACC-009/sec_quest,True,nudge_owner,True,True,False,stopped at first match
+B,"SIMULATED: scripted personas, not human participants",P3,account_exec,workspace,4,ACC-009,ACC-009/sec_quest,True,escalate,True,True,False,checked 2 candidate(s) in top 5
+B,"SIMULATED: scripted personas, not human participants",P4,customer_admin,baseline,3,ACC-009,ACC-009/sec_quest,True,provide_input,True,True,False,compared 1 candidate(s)
+B,"SIMULATED: scripted personas, not human participants",P4,customer_admin,workspace,2,ACC-009,ACC-009/sec_quest,True,provide_input,True,True,False,found on own checklist
+B,"SIMULATED: scripted personas, not human participants",P5,security_reviewer,baseline,29,ACC-009,ACC-009/sec_quest,True,nudge_owner,True,True,False,compared 2 candidate(s)
+B,"SIMULATED: scripted personas, not human participants",P5,security_reviewer,workspace,4,ACC-009,ACC-009/sec_quest,True,nudge_owner,True,True,False,checked 2 candidate(s) in top 10
+B,"SIMULATED: scripted personas, not human participants",P6,onboarding_manager,baseline,5,ACC-009,ACC-009/sec_quest,True,nudge_owner,True,True,False,stopped at first match
+B,"SIMULATED: scripted personas, not human participants",P6,onboarding_manager,workspace,4,ACC-009,ACC-009/sec_quest,True,escalate,True,True,False,checked 2 candidate(s) in top 5

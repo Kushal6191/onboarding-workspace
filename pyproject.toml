@@ -1,0 +1,7 @@
+[project]
+name = "onboarding-workspace"
+version = "1.0.0"
+description = "B2B SaaS customer onboarding workspace: role checklists, blocker escalation and a modelled account-review time on 25 synthetic accounts"
+requires-python = ">=3.11"
+authors = [{ name = "Kushal Ankush Swaraj" }]
+license = { text = "MIT" }
