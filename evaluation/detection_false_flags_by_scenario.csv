@@ -1,0 +1,8 @@
+scenario,grade0_accounts,flagged
+benign_extension,40,0
+benign_pause,40,0
+benign_slippage_a,36,0
+benign_slippage_b,40,0
+benign_stale_status,40,15
+benign_unblocked,38,0
+clean,198,0

@@ -40,6 +40,7 @@ def dataset_to_dict(ds: Dataset) -> dict:
                         "owner_role": t.owner_role.value, "owner_name": t.owner_name, "depends_on": list(t.depends_on),
                         "status": t.status.value, "due": t.due.isoformat(), "last_update": t.last_update.isoformat(),
                         "started_on": _d(t.started_on), "completed_on": _d(t.completed_on),
+                        "paused_until": _d(t.paused_until), "extended_due": _d(t.extended_due),
                         "blocker": None if t.blocker is None else {"reason": t.blocker.reason, "since": t.blocker.since.isoformat(), "waiting_on": t.blocker.waiting_on.value},
                     }
                     for t in a.tasks
@@ -59,6 +60,7 @@ def dataset_from_dict(d: dict) -> Dataset:
                 category=t["category"], owner_role=Role(t["owner_role"]), owner_name=t["owner_name"], depends_on=tuple(t["depends_on"]),
                 status=Status(t["status"]), due=date.fromisoformat(t["due"]), last_update=date.fromisoformat(t["last_update"]),
                 started_on=_pd(t["started_on"]), completed_on=_pd(t["completed_on"]),
+                paused_until=_pd(t.get("paused_until")), extended_due=_pd(t.get("extended_due")),
                 blocker=None if t["blocker"] is None else Blocker(t["blocker"]["reason"], date.fromisoformat(t["blocker"]["since"]), Role(t["blocker"]["waiting_on"])),
             )
             for t in a["tasks"]

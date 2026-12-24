@@ -50,6 +50,7 @@ def apply_action(
     kind: ActionKind,
     actor_role: Role,
     on: date,
+    authorized_accounts: frozenset[str] | None = None,
 ) -> tuple[Account, ActionRecord]:
     """Apply one action and return the new account (the input is not modified) and a log record.
 
@@ -57,6 +58,8 @@ def apply_action(
     allowed only for the role the blocker is waiting on, and only on a blocked task: it clears the
     blocker and marks the task in progress with today's update date.
     """
+    if authorized_accounts is not None and account.account_id not in authorized_accounts:
+        raise ActionError(f"{actor_role.value} is not authorised for {account.account_id}")
     if kind not in ALLOWED_ACTIONS[actor_role]:
         raise ActionError(f"{actor_role.value} cannot {kind.value}")
     if issue.account_id != account.account_id:

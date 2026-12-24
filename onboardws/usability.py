@@ -1,15 +1,22 @@
 """Scoring for the usability test in docs/usability_test_protocol.md.
 
-No sessions have been run. This module turns a filled-in scoring sheet into the two pre-registered
-criteria, and it is tested with invented rows that live only in the test suite.
+No sessions have been run. This module turns a filled-in scoring sheet into the two predefined criteria, and it is
+tested with invented rows that live only in the test suite. The six-person test is formative: it can reveal
+problems and give a rough signal, not establish an effect.
 
-Criteria (fixed before any data):
-  1. Resolution: at least 5 of 6 participants resolve the seeded blocker in the workspace condition.
-     Resolved means the right account, the right root-cause task, a role-appropriate action judged correct
-     by the facilitator's rubric, all within 300 seconds.
-  2. Review time: the median workspace review time is at least 25% below the median baseline review time,
-     and accuracy does not drop (median recall of the flagged accounts is no lower in the workspace).
-     The customer admin does not review accounts, so this uses the internal participants.
+Four outcomes are scored for each participant and condition, in order of strength:
+  1. account identified   (the named account is the planted one)
+  2. root cause identified (the named task is the planted root-cause task)
+  3. action initiated      (the facilitator rubric marks the participant's action correct, within 300 seconds, on the right task)
+  4. blocker removed       (observed in the prototype; only the party the blocker waits on can do this)
+
+Criteria (predefined in the project brief and the first commit; there is no earlier immutable record):
+  1. Action initiated: at least 5 of 6 participants in the workspace condition. Blocker removal is reported, not required,
+     because for most roles it depends on someone else.
+  2. Review time: the median workspace review time is at least 25% below the median baseline review time, and accuracy does
+     not drop (median recall of the flagged accounts is no lower in the workspace). The customer admin does not review
+     accounts, so this uses the internal participants (five). With five pairs, individual paired values are shown; no
+     interval is computed from them.
 """
 
 from __future__ import annotations
@@ -21,13 +28,13 @@ from typing import Mapping, Sequence
 
 from .models import Dataset
 from .review import Tier
-from .stats import bootstrap_ci, clopper_pearson, median
+from .stats import clopper_pearson, median
 
 TIME_LIMIT_S = 300
-TARGET_RESOLVED = 5
+TARGET_ACTION_INITIATED = 5
 TARGET_REDUCTION = 0.25
 CONDITIONS = ("baseline", "workspace")
-PER_CONDITION = ("found_account", "root_cause_task", "action_correct", "seconds_to_resolve", "review_seconds", "review_flagged_accounts", "seq_ease_1to7")
+PER_CONDITION = ("found_account", "root_cause_task", "action_correct", "seconds_to_action", "blocker_removed", "review_seconds", "review_flagged_accounts", "seq_ease_1to7")
 COLUMNS = ["participant_id", "role", "first_condition", "baseline_set", "workspace_set"] + [f"{c}_{f}" for c in CONDITIONS for f in PER_CONDITION] + ["facilitator_notes"]
 
 ROLES = ("csm", "implementation_engineer", "account_exec", "customer_admin", "security_reviewer", "onboarding_manager")
@@ -66,15 +73,27 @@ def _num(v: str) -> float | None:
     return float(v) if v else None
 
 
-def resolved(row: Mapping[str, str], cond: str, truth: Truth, limit: int = TIME_LIMIT_S) -> bool:
-    secs = _num(row.get(f"{cond}_seconds_to_resolve", ""))
+def account_identified(row: Mapping[str, str], cond: str, truth: "Truth") -> bool:
+    return row.get(f"{cond}_found_account", "").strip() == truth.account_id
+
+
+def root_cause_identified(row: Mapping[str, str], cond: str, truth: "Truth") -> bool:
+    return account_identified(row, cond, truth) and row.get(f"{cond}_root_cause_task", "").strip() == truth.task_id
+
+
+def action_initiated(row: Mapping[str, str], cond: str, truth: "Truth", limit: int = TIME_LIMIT_S) -> bool:
+    """Right account, right root-cause task, an action the rubric marks correct, all within the time limit."""
+    secs = _num(row.get(f"{cond}_seconds_to_action", ""))
     return (
-        row.get(f"{cond}_found_account", "").strip() == truth.account_id
-        and row.get(f"{cond}_root_cause_task", "").strip() == truth.task_id
+        root_cause_identified(row, cond, truth)
         and row.get(f"{cond}_action_correct", "").strip() == "1"
         and secs is not None
         and 0 <= secs <= limit
     )
+
+
+def blocker_removed(row: Mapping[str, str], cond: str) -> bool:
+    return row.get(f"{cond}_blocker_removed", "").strip() == "1"
 
 
 def recall_precision(row: Mapping[str, str], cond: str, truth: Truth) -> tuple[float, float] | None:
@@ -96,13 +115,16 @@ def score(rows: Sequence[Mapping[str, str]], truths: Mapping[str, Truth], seed: 
         raise ValueError("participant ids must be distinct")
     out: dict = {"n": 6}
     for cond in CONDITIONS:
-        flags = [resolved(r, cond, truths[r[f"{cond}_set"]]) for r in rows]
-        k = sum(flags)
+        t = lambda r: truths[r[f"{cond}_set"]]
+        k = sum(action_initiated(r, cond, t(r)) for r in rows)
         lo, hi = clopper_pearson(k, 6)
-        out[f"{cond}_resolved"] = k
-        out[f"{cond}_resolved_ci95"] = (lo, hi)
-        out[f"{cond}_resolved_by_participant"] = dict(zip((r["participant_id"] for r in rows), flags))
-    out["criterion_1_met"] = out["workspace_resolved"] >= TARGET_RESOLVED
+        out[f"{cond}_account_identified"] = sum(account_identified(r, cond, t(r)) for r in rows)
+        out[f"{cond}_root_cause_identified"] = sum(root_cause_identified(r, cond, t(r)) for r in rows)
+        out[f"{cond}_action_initiated"] = k
+        out[f"{cond}_action_initiated_ci95"] = (lo, hi)
+        out[f"{cond}_blocker_removed"] = sum(blocker_removed(r, cond) for r in rows)
+        out[f"{cond}_action_initiated_by_participant"] = {r["participant_id"]: action_initiated(r, cond, t(r)) for r in rows}
+    out["criterion_1_met"] = out["workspace_action_initiated"] >= TARGET_ACTION_INITIATED
 
     pairs = []
     for r in rows:
@@ -122,7 +144,7 @@ def score(rows: Sequence[Mapping[str, str]], truths: Mapping[str, Truth], seed: 
         out["median_reduction"] = 1 - mw / mb
         per = [1 - p[2] / p[1] for p in pairs]
         out["paired_reductions"] = dict(zip((p[0] for p in pairs), per))
-        out["paired_reduction_ci95"] = bootstrap_ci(per, median, seed=seed)
+        out["paired_reduction_range"] = (min(per), max(per))  # five pairs: look at the values, not an interval
         recall_ok = median([p[4] for p in pairs]) >= median([p[3] for p in pairs])
         out["accuracy_guard_met"] = recall_ok
         out["criterion_2_met"] = out["median_reduction"] >= TARGET_REDUCTION and recall_ok
@@ -159,7 +181,7 @@ def main(argv: list[str] | None = None) -> int:
     out = score(rows, truths)
     for k in sorted(out):
         print(f"{k}: {out[k]}")
-    print("Criterion 1 (5 of 6 resolve in workspace):", out["criterion_1_met"])
+    print("Criterion 1 (5 of 6 initiate the right action in workspace):", out["criterion_1_met"])
     print("Criterion 2 (median review time 25% lower, accuracy not lower):", out["criterion_2_met"])
     return 0
 

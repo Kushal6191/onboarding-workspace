@@ -1,6 +1,7 @@
-statistic,modelled_reduction
-p2.5,0.3733
-p25,0.5165
-median,0.5896
-p75,0.6571
-p97.5,0.7681
+statistic,value
+p2.5_reduction,-0.0386
+p25_reduction,0.2270
+median_reduction,0.3418
+p75_reduction,0.4468
+p97.5_reduction,0.6015
+share_full_target_met,0.7140

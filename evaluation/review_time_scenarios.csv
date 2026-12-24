@@ -1,6 +1,0 @@
-scenario,baseline_s,workspace_s,reduction
-Nominal assumptions,2350.0000,757.2000,0.6778
-Reviewer re-checks every unflagged account the baseline way (spot_check 1.0),2350.0000,1866.0000,0.2060
-Reviewer re-checks half of unflagged accounts (spot_check 0.5),2350.0000,1250.0000,0.4681
-"Adversarial corner: baseline costs at low, workspace costs at high",1175,1373.0000,-0.1685
-"Favourable corner: baseline costs at high, workspace costs at low",4700,506.0000,0.8923

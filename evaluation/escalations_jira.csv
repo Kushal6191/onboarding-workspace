@@ -8,15 +8,15 @@ Escalation level 4 (Executive sponsor); SLA critical
 Notify: Customer admin, Customer success manager, Account executive, Onboarding manager, VP customer success
 Downstream tasks held up: 6
 Synthetic data from the onboarding-workspace project.",onboarding-escalation,level-4,blocked,security,enterprise,Juniper Learning,2026-11-03,ACC-014,ACC-014/sec_quest,4,14,Customer admin; Customer success manager; Account executive; Onboarding manager; VP customer success
-[ACC-005] Schedule kickoff call: no update for 6 business days,Task,Medium,"Account: Kestrel Robotics (ACC-005, mid_market, ARR $115,000)
+[ACC-005] Schedule kickoff call: no update for 6 business days,Task,High,"Account: Kestrel Robotics (ACC-005, mid_market, ARR $115,000)
 Task: Schedule kickoff call (ACC-005/kickoff_sched)
 Issue: no_progress; no update for 6 business days, 21 business days past due
 Cause: no blocker recorded
 Action needed from: Customer success manager
-Escalation level 2 (Account team (SLA breach)); SLA breached
-Notify: Customer success manager, Account executive
+Escalation level 3 (Onboarding manager); SLA breached
+Notify: Customer success manager, Account executive, Onboarding manager
 Downstream tasks held up: 10
-Synthetic data from the onboarding-workspace project.",onboarding-escalation,level-2,no-progress,kickoff,mid-market,Kestrel Robotics,2026-11-05,ACC-005,ACC-005/kickoff_sched,2,6,Customer success manager; Account executive
+Synthetic data from the onboarding-workspace project.",onboarding-escalation,level-3,no-progress,kickoff,mid-market,Kestrel Robotics,2026-11-04,ACC-005,ACC-005/kickoff_sched,3,6,Customer success manager; Account executive; Onboarding manager
 [ACC-018] Review security questionnaire: blocked for 7 business days,Task,Medium,"Account: Kestrel Labs (ACC-018, mid_market, ARR $81,000)
 Task: Review security questionnaire (ACC-018/sec_review)
 Issue: blocked; blocked for 7 business days

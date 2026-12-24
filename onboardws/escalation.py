@@ -44,13 +44,27 @@ DEFAULT_KIND_FACTOR: dict[IssueKind, float] = {
 
 @dataclass(frozen=True)
 class EscalationPolicy:
+    """Thresholds per segment and the speed of each clock.
+
+    kind_factor is merged over the defaults, so a partial mapping cannot make a missing kind escalate at full
+    speed. DEPENDENCY_BLOCKED must stay at zero: a task that only waits on another is never escalated by itself.
+    """
+
     thresholds: Mapping[Segment, tuple[int, int, int, int]] = field(default_factory=lambda: dict(DEFAULT_THRESHOLDS))
     kind_factor: Mapping[IssueKind, float] = field(default_factory=lambda: dict(DEFAULT_KIND_FACTOR))
 
     def __post_init__(self) -> None:
-        for seg, th in self.thresholds.items():
-            if len(th) != 4 or any(a >= b for a, b in zip(th, th[1:])) or th[0] < 1:
+        th = {**DEFAULT_THRESHOLDS, **dict(self.thresholds)}
+        kf = {**DEFAULT_KIND_FACTOR, **dict(self.kind_factor)}
+        for seg, t in th.items():
+            if len(t) != 4 or any(a >= b for a, b in zip(t, t[1:])) or t[0] < 1:
                 raise ValueError(f"thresholds for {seg} must be four strictly increasing days, starting at 1 or more")
+        if any(v < 0 for v in kf.values()):
+            raise ValueError("kind factors must not be negative")
+        if kf[IssueKind.DEPENDENCY_BLOCKED] != 0:
+            raise ValueError("a dependency-only issue must not escalate on its own (factor must be 0)")
+        object.__setattr__(self, "thresholds", th)
+        object.__setattr__(self, "kind_factor", kf)
 
 
 @dataclass(frozen=True)
@@ -65,13 +79,33 @@ class Escalation:
     effective_age: float
 
 
+def _clocks(issue: Issue, policy: EscalationPolicy) -> list[tuple[float, float]]:
+    """(effective age, speed) for every running clock. Empty for an issue that never escalates."""
+    if not issue.root_cause or issue.kind is IssueKind.DEPENDENCY_BLOCKED:
+        return []
+    kf = policy.kind_factor
+    raw_clocks = [
+        (issue.blocked_bdays, IssueKind.BLOCKED),
+        (issue.idle_bdays, IssueKind.NO_PROGRESS),
+        (issue.late_bdays, IssueKind.OVERDUE),
+    ]
+    # A clock that is not running (zero days, and not the issue's own kind) cannot bring the next level any closer.
+    clocks = [(raw * kf[k], kf[k]) for raw, k in raw_clocks if raw > 0 or k is issue.kind]
+    return [(e, f) for e, f in clocks if f > 0]
+
+
+def _clock_speed(issue: Issue, policy: EscalationPolicy) -> tuple[float, float]:
+    """(effective age, speed of the clock that sets it). The effective age is the worst running clock."""
+    clocks = _clocks(issue, policy)
+    return max(clocks) if clocks else (0.0, 0.0)
+
+
 def escalation_level(issue: Issue, segment: Segment, policy: EscalationPolicy = EscalationPolicy()) -> int:
-    th = policy.thresholds[segment]
-    factor = policy.kind_factor.get(issue.kind, 1.0)
-    eff = issue.age_bdays * factor
+    """Level 0 to 4 from the worst running clock, so it never falls while the issue keeps getting older."""
+    eff, factor = _clock_speed(issue, policy)
     if factor <= 0:
         return 0
-    return sum(eff >= x for x in th)
+    return sum(eff >= x for x in policy.thresholds[segment])
 
 
 def recipients_for(level: int, issue: Issue, segment: Segment) -> tuple[Role, ...]:
@@ -99,8 +133,7 @@ def recipients_for(level: int, issue: Issue, segment: Segment) -> tuple[Role, ..
 def escalate(issue: Issue, account: Account, policy: EscalationPolicy = EscalationPolicy()) -> Escalation:
     level = escalation_level(issue, account.segment, policy)
     th = policy.thresholds[account.segment]
-    factor = policy.kind_factor.get(issue.kind, 1.0)
-    eff = issue.age_bdays * factor
+    eff, factor = _clock_speed(issue, policy)
     if level == 0:
         state = SlaState.WITHIN
     elif level == 1:
@@ -111,8 +144,8 @@ def escalate(issue: Issue, account: Account, policy: EscalationPolicy = Escalati
         state = SlaState.CRITICAL
     nxt: int | None = None
     if factor > 0 and level < 4:
-        min_age = math.ceil(th[level] / factor - 1e-9)  # age at which the next level starts
-        nxt = max(1, min_age - issue.age_bdays)
+        # Business days until the first running clock reaches the next threshold.
+        nxt = max(1, min(math.ceil((th[level] - e) / f - 1e-9) for e, f in _clocks(issue, policy)))
     return Escalation(
         account_id=issue.account_id,
         task_id=issue.task_id,

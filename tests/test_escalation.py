@@ -6,8 +6,11 @@ from onboardws.escalation import DEFAULT_THRESHOLDS, EscalationPolicy, SlaState,
 from onboardws.models import Role, Segment, Status
 
 
-def issue(age, kind=IssueKind.BLOCKED, actor=Role.CUSTOMER_ADMIN, owner=Role.CUSTOMER_ADMIN):
-    return Issue("ACC-T", "ACC-T/a", kind, ("r",), age, owner, "n", actor, True, None, (), "d")
+def issue(age, kind=IssueKind.BLOCKED, actor=Role.CUSTOMER_ADMIN, owner=Role.CUSTOMER_ADMIN, **clocks):
+    """An issue whose primary clock matches its kind; extra clocks (blocked_bdays, idle_bdays, late_bdays) can be added."""
+    own = {IssueKind.BLOCKED: "blocked_bdays", IssueKind.NO_PROGRESS: "idle_bdays", IssueKind.OVERDUE: "late_bdays"}.get(kind)
+    clocks = {own: age, **clocks} if own else clocks
+    return Issue("ACC-T", "ACC-T/a", kind, ("r",), age, owner, "n", actor, kind is not IssueKind.DEPENDENCY_BLOCKED, None, (), "d", **clocks)
 
 
 @pytest.mark.parametrize("segment", list(Segment))
@@ -81,3 +84,32 @@ def test_end_to_end_from_detected_issue():
     (i,) = detect_issues(acct, AS_OF, DetectionRules())
     e = escalate(i, acct)
     assert e.level == 4 and e.sla_state is SlaState.CRITICAL and Role.EXEC_SPONSOR in e.recipients
+
+
+# ---- Regression tests for review findings H2 and L2 ----
+
+def test_h2_level_never_falls_as_a_task_gets_older_even_when_its_primary_kind_changes():
+    """Before the fix a task idle 16 days showed level 4 as overdue, then level 3 when the primary kind flipped to no_progress."""
+    seg = Segment.ENTERPRISE
+    for idle in range(0, 40):
+        # An overdue task that is also idle: the primary kind flips from overdue to no_progress as idle grows.
+        kind = IssueKind.OVERDUE if idle < 7 else IssueKind.NO_PROGRESS
+        before = escalation_level(issue(16 if kind is IssueKind.OVERDUE else idle, kind, late_bdays=16 + idle, idle_bdays=idle), seg)
+        after = escalation_level(issue(16 if kind is IssueKind.OVERDUE else idle + 1, kind, late_bdays=17 + idle, idle_bdays=idle + 1), seg)
+        assert after >= before
+
+
+def test_h2_level_is_monotone_in_every_clock():
+    seg = Segment.MID_MARKET
+    for kind in (IssueKind.BLOCKED, IssueKind.NO_PROGRESS, IssueKind.OVERDUE):
+        levels = [escalation_level(issue(n, kind), seg) for n in range(0, 40)]
+        assert levels == sorted(levels)
+
+
+def test_l2_partial_kind_factor_merges_with_defaults_and_cannot_escalate_dependency_only_issues():
+    p = EscalationPolicy(kind_factor={IssueKind.OVERDUE: 1.0})
+    assert p.kind_factor[IssueKind.BLOCKED] == EscalationPolicy().kind_factor[IssueKind.BLOCKED]
+    assert p.kind_factor[IssueKind.NO_PROGRESS] == EscalationPolicy().kind_factor[IssueKind.NO_PROGRESS]
+    with pytest.raises(ValueError):
+        EscalationPolicy(kind_factor={IssueKind.DEPENDENCY_BLOCKED: 1.0})
+    assert escalation_level(issue(100, IssueKind.DEPENDENCY_BLOCKED), Segment.ENTERPRISE, p) == 0

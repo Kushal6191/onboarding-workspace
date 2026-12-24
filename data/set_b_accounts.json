@@ -70,6 +70,8 @@
      "last_update": "2026-10-30",
      "started_on": "2026-10-28",
      "completed_on": "2026-10-30",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -88,6 +90,8 @@
      "last_update": "2026-11-02",
      "started_on": "2026-10-31",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -106,6 +110,8 @@
      "last_update": "2026-11-01",
      "started_on": "2026-10-30",
      "completed_on": "2026-11-01",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -125,6 +131,8 @@
      "last_update": "2026-10-26",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -143,6 +151,8 @@
      "last_update": "2026-10-26",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -161,6 +171,8 @@
      "last_update": "2026-10-26",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -179,6 +191,8 @@
      "last_update": "2026-10-26",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -197,6 +211,8 @@
      "last_update": "2026-10-26",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -215,6 +231,8 @@
      "last_update": "2026-10-26",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -234,6 +252,8 @@
      "last_update": "2026-10-26",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -268,6 +288,8 @@
      "last_update": "2026-10-04",
      "started_on": "2026-10-03",
      "completed_on": "2026-10-04",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -286,6 +308,8 @@
      "last_update": "2026-10-08",
      "started_on": "2026-10-05",
      "completed_on": "2026-10-08",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -304,6 +328,8 @@
      "last_update": "2026-10-05",
      "started_on": "2026-10-04",
      "completed_on": "2026-10-05",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -323,6 +349,8 @@
      "last_update": "2026-10-11",
      "started_on": "2026-10-08",
      "completed_on": "2026-10-11",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -341,6 +369,8 @@
      "last_update": "2026-10-15",
      "started_on": "2026-10-11",
      "completed_on": "2026-10-15",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -359,6 +389,8 @@
      "last_update": "2026-10-18",
      "started_on": "2026-10-11",
      "completed_on": "2026-10-18",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -377,6 +409,8 @@
      "last_update": "2026-10-22",
      "started_on": "2026-10-19",
      "completed_on": "2026-10-22",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -395,6 +429,8 @@
      "last_update": "2026-10-26",
      "started_on": "2026-10-23",
      "completed_on": "2026-10-26",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -413,6 +449,8 @@
      "last_update": "2026-10-15",
      "started_on": "2026-10-11",
      "completed_on": "2026-10-15",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -431,6 +469,8 @@
      "last_update": "2026-10-19",
      "started_on": "2026-10-15",
      "completed_on": "2026-10-19",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -451,6 +491,8 @@
      "last_update": "2026-10-30",
      "started_on": "2026-10-27",
      "completed_on": "2026-10-30",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -469,6 +511,8 @@
      "last_update": "2026-10-31",
      "started_on": "2026-10-31",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -488,6 +532,8 @@
      "last_update": "2026-10-02",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -506,6 +552,8 @@
      "last_update": "2026-10-02",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -540,6 +588,8 @@
      "last_update": "2026-10-06",
      "started_on": "2026-10-04",
      "completed_on": "2026-10-06",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -558,6 +608,8 @@
      "last_update": "2026-10-08",
      "started_on": "2026-10-06",
      "completed_on": "2026-10-08",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -576,6 +628,8 @@
      "last_update": "2026-10-08",
      "started_on": "2026-10-06",
      "completed_on": "2026-10-08",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -595,6 +649,8 @@
      "last_update": "2026-10-14",
      "started_on": "2026-10-10",
      "completed_on": "2026-10-14",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -613,6 +669,8 @@
      "last_update": "2026-10-19",
      "started_on": "2026-10-15",
      "completed_on": "2026-10-19",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -631,6 +689,8 @@
      "last_update": "2026-10-21",
      "started_on": "2026-10-14",
      "completed_on": "2026-10-21",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -649,6 +709,8 @@
      "last_update": "2026-10-26",
      "started_on": "2026-10-23",
      "completed_on": "2026-10-26",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -667,6 +729,8 @@
      "last_update": "2026-10-20",
      "started_on": "2026-10-16",
      "completed_on": "2026-10-20",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -685,6 +749,8 @@
      "last_update": "2026-10-25",
      "started_on": "2026-10-22",
      "completed_on": "2026-10-25",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -704,6 +770,8 @@
      "last_update": "2026-10-30",
      "started_on": "2026-10-26",
      "completed_on": "2026-10-30",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -722,6 +790,8 @@
      "last_update": "2026-10-31",
      "started_on": "2026-10-31",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -741,6 +811,8 @@
      "last_update": "2026-10-04",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -759,6 +831,8 @@
      "last_update": "2026-10-04",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -793,6 +867,8 @@
      "last_update": "2026-10-21",
      "started_on": "2026-10-19",
      "completed_on": "2026-10-21",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -811,6 +887,8 @@
      "last_update": "2026-10-24",
      "started_on": "2026-10-21",
      "completed_on": "2026-10-24",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -829,6 +907,8 @@
      "last_update": "2026-10-23",
      "started_on": "2026-10-21",
      "completed_on": "2026-10-23",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -848,6 +928,8 @@
      "last_update": "2026-10-27",
      "started_on": "2026-10-24",
      "completed_on": "2026-10-27",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -866,6 +948,8 @@
      "last_update": "2026-10-31",
      "started_on": "2026-10-27",
      "completed_on": "2026-10-31",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -884,6 +968,8 @@
      "last_update": "2026-10-31",
      "started_on": "2026-10-27",
      "completed_on": "2026-10-31",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -902,6 +988,8 @@
      "last_update": "2026-11-02",
      "started_on": "2026-10-31",
      "completed_on": "2026-11-02",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -920,6 +1008,8 @@
      "last_update": "2026-11-02",
      "started_on": "2026-11-02",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -938,6 +1028,8 @@
      "last_update": "2026-10-19",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -957,6 +1049,8 @@
      "last_update": "2026-10-19",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -991,6 +1085,8 @@
      "last_update": "2026-10-16",
      "started_on": "2026-10-14",
      "completed_on": "2026-10-16",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1009,6 +1105,8 @@
      "last_update": "2026-10-19",
      "started_on": "2026-10-17",
      "completed_on": "2026-10-19",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1027,6 +1125,8 @@
      "last_update": "2026-10-18",
      "started_on": "2026-10-16",
      "completed_on": "2026-10-18",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1046,6 +1146,8 @@
      "last_update": "2026-10-21",
      "started_on": "2026-10-19",
      "completed_on": "2026-10-21",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1064,6 +1166,8 @@
      "last_update": "2026-10-25",
      "started_on": "2026-10-22",
      "completed_on": "2026-10-25",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1082,6 +1186,8 @@
      "last_update": "2026-10-26",
      "started_on": "2026-10-21",
      "completed_on": "2026-10-26",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1100,6 +1206,8 @@
      "last_update": "2026-10-30",
      "started_on": "2026-10-27",
      "completed_on": "2026-10-30",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1118,6 +1226,8 @@
      "last_update": "2026-11-02",
      "started_on": "2026-10-30",
      "completed_on": "2026-11-02",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1136,6 +1246,8 @@
      "last_update": "2026-11-02",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1155,6 +1267,8 @@
      "last_update": "2026-10-14",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -1189,6 +1303,8 @@
      "last_update": "2026-10-31",
      "started_on": "2026-10-29",
      "completed_on": "2026-10-31",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1207,6 +1323,8 @@
      "last_update": "2026-11-02",
      "started_on": "2026-10-31",
      "completed_on": "2026-11-02",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1225,6 +1343,8 @@
      "last_update": "2026-11-02",
      "started_on": "2026-11-02",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1244,6 +1364,8 @@
      "last_update": "2026-10-27",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1262,6 +1384,8 @@
      "last_update": "2026-10-27",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1280,6 +1404,8 @@
      "last_update": "2026-10-27",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1298,6 +1424,8 @@
      "last_update": "2026-10-27",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1316,6 +1444,8 @@
      "last_update": "2026-10-27",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1334,6 +1464,8 @@
      "last_update": "2026-10-27",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1353,6 +1485,8 @@
      "last_update": "2026-10-27",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -1387,6 +1521,8 @@
      "last_update": "2026-10-03",
      "started_on": "2026-10-01",
      "completed_on": "2026-10-03",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1405,6 +1541,8 @@
      "last_update": "2026-10-06",
      "started_on": "2026-10-04",
      "completed_on": "2026-10-06",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1423,6 +1561,8 @@
      "last_update": "2026-10-07",
      "started_on": "2026-10-05",
      "completed_on": "2026-10-07",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1442,6 +1582,8 @@
      "last_update": "2026-10-11",
      "started_on": "2026-10-08",
      "completed_on": "2026-10-11",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1460,6 +1602,8 @@
      "last_update": "2026-10-15",
      "started_on": "2026-10-11",
      "completed_on": "2026-10-15",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1478,6 +1622,8 @@
      "last_update": "2026-10-17",
      "started_on": "2026-10-11",
      "completed_on": "2026-10-17",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1496,6 +1642,8 @@
      "last_update": "2026-10-19",
      "started_on": "2026-10-17",
      "completed_on": "2026-10-19",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1514,6 +1662,8 @@
      "last_update": "2026-10-23",
      "started_on": "2026-10-20",
      "completed_on": "2026-10-23",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1532,6 +1682,8 @@
      "last_update": "2026-10-25",
      "started_on": "2026-10-25",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1551,6 +1703,8 @@
      "last_update": "2026-10-01",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -1585,6 +1739,8 @@
      "last_update": "2026-10-06",
      "started_on": "2026-10-04",
      "completed_on": "2026-10-06",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1603,6 +1759,8 @@
      "last_update": "2026-10-09",
      "started_on": "2026-10-06",
      "completed_on": "2026-10-09",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1621,6 +1779,8 @@
      "last_update": "2026-10-09",
      "started_on": "2026-10-06",
      "completed_on": "2026-10-09",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1640,6 +1800,8 @@
      "last_update": "2026-10-11",
      "started_on": "2026-10-09",
      "completed_on": "2026-10-11",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1658,6 +1820,8 @@
      "last_update": "2026-10-14",
      "started_on": "2026-10-11",
      "completed_on": "2026-10-14",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1676,6 +1840,8 @@
      "last_update": "2026-10-22",
      "started_on": "2026-10-13",
      "completed_on": "2026-10-22",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1694,6 +1860,8 @@
      "last_update": "2026-10-22",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": {
       "reason": "No reviewer assigned: security review queue is full",
       "since": "2026-10-22",
@@ -1716,6 +1884,8 @@
      "last_update": "2026-10-17",
      "started_on": "2026-10-11",
      "completed_on": "2026-10-17",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1734,6 +1904,8 @@
      "last_update": "2026-10-20",
      "started_on": "2026-10-17",
      "completed_on": "2026-10-20",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1753,6 +1925,8 @@
      "last_update": "2026-10-04",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1771,6 +1945,8 @@
      "last_update": "2026-10-04",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1790,6 +1966,8 @@
      "last_update": "2026-10-04",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1808,6 +1986,8 @@
      "last_update": "2026-10-04",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -1842,6 +2022,8 @@
      "last_update": "2026-09-15",
      "started_on": "2026-09-13",
      "completed_on": "2026-09-15",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1860,6 +2042,8 @@
      "last_update": "2026-09-17",
      "started_on": "2026-09-15",
      "completed_on": "2026-09-17",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1878,6 +2062,8 @@
      "last_update": "2026-09-17",
      "started_on": "2026-09-15",
      "completed_on": "2026-09-17",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1897,6 +2083,8 @@
      "last_update": "2026-09-20",
      "started_on": "2026-09-17",
      "completed_on": "2026-09-20",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1915,6 +2103,8 @@
      "last_update": "2026-09-24",
      "started_on": "2026-09-20",
      "completed_on": "2026-09-24",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1933,6 +2123,8 @@
      "last_update": "2026-10-13",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": {
       "reason": "Questionnaire returned incomplete: data residency section and SOC 2 bridge letter unanswered",
       "since": "2026-10-13",
@@ -1955,6 +2147,8 @@
      "last_update": "2026-09-13",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1973,6 +2167,8 @@
      "last_update": "2026-09-13",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -1991,6 +2187,8 @@
      "last_update": "2026-09-27",
      "started_on": "2026-09-20",
      "completed_on": "2026-09-27",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2009,6 +2207,8 @@
      "last_update": "2026-09-29",
      "started_on": "2026-09-27",
      "completed_on": "2026-09-29",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2029,6 +2229,8 @@
      "last_update": "2026-09-13",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2047,6 +2249,8 @@
      "last_update": "2026-09-13",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2066,6 +2270,8 @@
      "last_update": "2026-09-13",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2084,6 +2290,8 @@
      "last_update": "2026-09-13",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -2118,6 +2326,8 @@
      "last_update": "2026-10-10",
      "started_on": "2026-10-09",
      "completed_on": "2026-10-10",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2136,6 +2346,8 @@
      "last_update": "2026-10-12",
      "started_on": "2026-10-10",
      "completed_on": "2026-10-12",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2154,6 +2366,8 @@
      "last_update": "2026-10-13",
      "started_on": "2026-10-10",
      "completed_on": "2026-10-13",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2173,6 +2387,8 @@
      "last_update": "2026-10-17",
      "started_on": "2026-10-13",
      "completed_on": "2026-10-17",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2191,6 +2407,8 @@
      "last_update": "2026-10-21",
      "started_on": "2026-10-17",
      "completed_on": "2026-10-21",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2209,6 +2427,8 @@
      "last_update": "2026-10-30",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": {
       "reason": "Customer export is a scanned PDF, not a CSV",
       "since": "2026-10-30",
@@ -2231,6 +2451,8 @@
      "last_update": "2026-10-07",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2249,6 +2471,8 @@
      "last_update": "2026-10-07",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2267,6 +2491,8 @@
      "last_update": "2026-10-07",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2286,6 +2512,8 @@
      "last_update": "2026-10-07",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -2320,6 +2548,8 @@
      "last_update": "2026-10-16",
      "started_on": "2026-10-14",
      "completed_on": "2026-10-16",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2338,6 +2568,8 @@
      "last_update": "2026-10-18",
      "started_on": "2026-10-16",
      "completed_on": "2026-10-18",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2356,6 +2588,8 @@
      "last_update": "2026-10-19",
      "started_on": "2026-10-17",
      "completed_on": "2026-10-19",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2375,6 +2609,8 @@
      "last_update": "2026-10-21",
      "started_on": "2026-10-19",
      "completed_on": "2026-10-21",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2393,6 +2629,8 @@
      "last_update": "2026-10-27",
      "started_on": "2026-10-23",
      "completed_on": "2026-10-27",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2411,6 +2649,8 @@
      "last_update": "2026-10-30",
      "started_on": "2026-10-21",
      "completed_on": "2026-10-30",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2429,6 +2669,8 @@
      "last_update": "2026-11-02",
      "started_on": "2026-10-31",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2447,6 +2689,8 @@
      "last_update": "2026-10-14",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2465,6 +2709,8 @@
      "last_update": "2026-10-26",
      "started_on": "2026-10-21",
      "completed_on": "2026-10-26",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2483,6 +2729,8 @@
      "last_update": "2026-10-31",
      "started_on": "2026-10-27",
      "completed_on": "2026-10-31",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2503,6 +2751,8 @@
      "last_update": "2026-10-14",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2521,6 +2771,8 @@
      "last_update": "2026-10-14",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2540,6 +2792,8 @@
      "last_update": "2026-10-14",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2558,6 +2812,8 @@
      "last_update": "2026-10-14",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -2592,6 +2848,8 @@
      "last_update": "2026-10-18",
      "started_on": "2026-10-16",
      "completed_on": "2026-10-18",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2610,6 +2868,8 @@
      "last_update": "2026-10-21",
      "started_on": "2026-10-19",
      "completed_on": "2026-10-21",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2628,6 +2888,8 @@
      "last_update": "2026-10-19",
      "started_on": "2026-10-18",
      "completed_on": "2026-10-19",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2647,6 +2909,8 @@
      "last_update": "2026-10-27",
      "started_on": "2026-10-23",
      "completed_on": "2026-10-27",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2665,6 +2929,8 @@
      "last_update": "2026-11-01",
      "started_on": "2026-10-27",
      "completed_on": "2026-11-01",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2683,6 +2949,8 @@
      "last_update": "2026-10-30",
      "started_on": "2026-10-27",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2701,6 +2969,8 @@
      "last_update": "2026-10-15",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2719,6 +2989,8 @@
      "last_update": "2026-10-15",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2737,6 +3009,8 @@
      "last_update": "2026-10-15",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2756,6 +3030,8 @@
      "last_update": "2026-10-15",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -2790,6 +3066,8 @@
      "last_update": "2026-10-05",
      "started_on": "2026-10-03",
      "completed_on": "2026-10-05",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2808,6 +3086,8 @@
      "last_update": "2026-10-08",
      "started_on": "2026-10-05",
      "completed_on": "2026-10-08",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2826,6 +3106,8 @@
      "last_update": "2026-10-07",
      "started_on": "2026-10-05",
      "completed_on": "2026-10-07",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2845,6 +3127,8 @@
      "last_update": "2026-10-12",
      "started_on": "2026-10-08",
      "completed_on": "2026-10-12",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2863,6 +3147,8 @@
      "last_update": "2026-10-16",
      "started_on": "2026-10-13",
      "completed_on": "2026-10-16",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2881,6 +3167,8 @@
      "last_update": "2026-10-21",
      "started_on": "2026-10-13",
      "completed_on": "2026-10-21",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2899,6 +3187,8 @@
      "last_update": "2026-10-27",
      "started_on": "2026-10-21",
      "completed_on": "2026-10-27",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2917,6 +3207,8 @@
      "last_update": "2026-10-30",
      "started_on": "2026-10-29",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2935,6 +3227,8 @@
      "last_update": "2026-10-19",
      "started_on": "2026-10-12",
      "completed_on": "2026-10-19",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2953,6 +3247,8 @@
      "last_update": "2026-10-22",
      "started_on": "2026-10-19",
      "completed_on": "2026-10-22",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2973,6 +3269,8 @@
      "last_update": "2026-10-02",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -2991,6 +3289,8 @@
      "last_update": "2026-10-02",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3010,6 +3310,8 @@
      "last_update": "2026-10-02",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3028,6 +3330,8 @@
      "last_update": "2026-10-02",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -3062,6 +3366,8 @@
      "last_update": "2026-10-19",
      "started_on": "2026-10-17",
      "completed_on": "2026-10-19",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3080,6 +3386,8 @@
      "last_update": "2026-10-22",
      "started_on": "2026-10-19",
      "completed_on": "2026-10-22",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3098,6 +3406,8 @@
      "last_update": "2026-10-23",
      "started_on": "2026-10-21",
      "completed_on": "2026-10-23",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3117,6 +3427,8 @@
      "last_update": "2026-10-27",
      "started_on": "2026-10-25",
      "completed_on": "2026-10-27",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3135,6 +3447,8 @@
      "last_update": "2026-10-30",
      "started_on": "2026-10-27",
      "completed_on": "2026-10-30",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3153,6 +3467,8 @@
      "last_update": "2026-11-02",
      "started_on": "2026-10-27",
      "completed_on": "2026-11-02",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3171,6 +3487,8 @@
      "last_update": "2026-11-02",
      "started_on": "2026-11-02",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3189,6 +3507,8 @@
      "last_update": "2026-10-17",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3207,6 +3527,8 @@
      "last_update": "2026-10-17",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3226,6 +3548,8 @@
      "last_update": "2026-10-17",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -3260,6 +3584,8 @@
      "last_update": "2026-10-15",
      "started_on": "2026-10-13",
      "completed_on": "2026-10-15",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3278,6 +3604,8 @@
      "last_update": "2026-10-17",
      "started_on": "2026-10-15",
      "completed_on": "2026-10-17",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3296,6 +3624,8 @@
      "last_update": "2026-10-17",
      "started_on": "2026-10-15",
      "completed_on": "2026-10-17",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3315,6 +3645,8 @@
      "last_update": "2026-10-20",
      "started_on": "2026-10-17",
      "completed_on": "2026-10-20",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3333,6 +3665,8 @@
      "last_update": "2026-10-23",
      "started_on": "2026-10-20",
      "completed_on": "2026-10-23",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3351,6 +3685,8 @@
      "last_update": "2026-10-24",
      "started_on": "2026-10-20",
      "completed_on": "2026-10-24",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3369,6 +3705,8 @@
      "last_update": "2026-10-28",
      "started_on": "2026-10-26",
      "completed_on": "2026-10-28",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3387,6 +3725,8 @@
      "last_update": "2026-10-31",
      "started_on": "2026-10-29",
      "completed_on": "2026-10-31",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3405,6 +3745,8 @@
      "last_update": "2026-10-31",
      "started_on": "2026-10-31",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3424,6 +3766,8 @@
      "last_update": "2026-10-13",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -3458,6 +3802,8 @@
      "last_update": "2026-09-11",
      "started_on": "2026-09-09",
      "completed_on": "2026-09-11",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3476,6 +3822,8 @@
      "last_update": "2026-09-15",
      "started_on": "2026-09-11",
      "completed_on": "2026-09-15",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3494,6 +3842,8 @@
      "last_update": "2026-09-12",
      "started_on": "2026-09-11",
      "completed_on": "2026-09-12",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3513,6 +3863,8 @@
      "last_update": "2026-09-20",
      "started_on": "2026-09-17",
      "completed_on": "2026-09-20",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3531,6 +3883,8 @@
      "last_update": "2026-09-25",
      "started_on": "2026-09-21",
      "completed_on": "2026-09-25",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3549,6 +3903,8 @@
      "last_update": "2026-09-28",
      "started_on": "2026-09-21",
      "completed_on": "2026-09-28",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3567,6 +3923,8 @@
      "last_update": "2026-10-03",
      "started_on": "2026-09-28",
      "completed_on": "2026-10-03",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3585,6 +3943,8 @@
      "last_update": "2026-10-07",
      "started_on": "2026-10-03",
      "completed_on": "2026-10-07",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3603,6 +3963,8 @@
      "last_update": "2026-09-28",
      "started_on": "2026-09-21",
      "completed_on": "2026-09-28",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3621,6 +3983,8 @@
      "last_update": "2026-09-30",
      "started_on": "2026-09-28",
      "completed_on": "2026-09-30",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3641,6 +4005,8 @@
      "last_update": "2026-10-10",
      "started_on": "2026-10-07",
      "completed_on": "2026-10-10",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3659,6 +4025,8 @@
      "last_update": "2026-10-16",
      "started_on": "2026-10-10",
      "completed_on": "2026-10-16",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3678,6 +4046,8 @@
      "last_update": "2026-10-18",
      "started_on": "2026-10-16",
      "completed_on": "2026-10-18",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3696,6 +4066,8 @@
      "last_update": "2026-10-21",
      "started_on": "2026-10-18",
      "completed_on": "2026-10-21",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -3707,8 +4079,8 @@
    "plan": "growth",
    "arr": 125000,
    "timezone": "Asia/Kolkata",
-   "contract_date": "2026-09-24",
-   "go_live_target": "2026-11-08",
+   "contract_date": "2026-09-21",
+   "go_live_target": "2026-11-05",
    "team": {
     "csm": "Tomasz Nowak",
     "implementation_engineer": "Sofia Lindqvist",
@@ -3726,10 +4098,12 @@
      "owner_name": "Jonah Fields",
      "depends_on": [],
      "status": "done",
-     "due": "2026-09-26",
-     "last_update": "2026-09-25",
-     "started_on": "2026-09-24",
-     "completed_on": "2026-09-25",
+     "due": "2026-09-23",
+     "last_update": "2026-09-22",
+     "started_on": "2026-09-21",
+     "completed_on": "2026-09-22",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3744,10 +4118,12 @@
       "ACC-017/handoff"
      ],
      "status": "done",
-     "due": "2026-09-30",
-     "last_update": "2026-09-30",
-     "started_on": "2026-09-26",
-     "completed_on": "2026-09-30",
+     "due": "2026-09-27",
+     "last_update": "2026-09-27",
+     "started_on": "2026-09-23",
+     "completed_on": "2026-09-27",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3762,10 +4138,12 @@
       "ACC-017/handoff"
      ],
      "status": "done",
-     "due": "2026-09-29",
-     "last_update": "2026-09-28",
-     "started_on": "2026-09-26",
-     "completed_on": "2026-09-28",
+     "due": "2026-09-26",
+     "last_update": "2026-09-25",
+     "started_on": "2026-09-23",
+     "completed_on": "2026-09-25",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3781,10 +4159,12 @@
       "ACC-017/admin_named"
      ],
      "status": "done",
-     "due": "2026-10-04",
-     "last_update": "2026-10-03",
-     "started_on": "2026-09-30",
-     "completed_on": "2026-10-03",
+     "due": "2026-10-01",
+     "last_update": "2026-09-30",
+     "started_on": "2026-09-27",
+     "completed_on": "2026-09-30",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3799,10 +4179,12 @@
       "ACC-017/kickoff_call"
      ],
      "status": "done",
-     "due": "2026-10-09",
-     "last_update": "2026-10-06",
-     "started_on": "2026-10-03",
-     "completed_on": "2026-10-06",
+     "due": "2026-10-06",
+     "last_update": "2026-10-03",
+     "started_on": "2026-09-30",
+     "completed_on": "2026-10-03",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3817,10 +4199,12 @@
       "ACC-017/kickoff_call"
      ],
      "status": "done",
-     "due": "2026-10-12",
-     "last_update": "2026-10-12",
-     "started_on": "2026-10-03",
-     "completed_on": "2026-10-12",
+     "due": "2026-10-09",
+     "last_update": "2026-10-09",
+     "started_on": "2026-09-30",
+     "completed_on": "2026-10-09",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3835,10 +4219,12 @@
       "ACC-017/sec_quest"
      ],
      "status": "done",
-     "due": "2026-10-18",
-     "last_update": "2026-10-18",
-     "started_on": "2026-10-14",
-     "completed_on": "2026-10-18",
+     "due": "2026-10-15",
+     "last_update": "2026-10-15",
+     "started_on": "2026-10-11",
+     "completed_on": "2026-10-15",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3853,10 +4239,12 @@
       "ACC-017/kickoff_call"
      ],
      "status": "done",
-     "due": "2026-10-11",
-     "last_update": "2026-10-11",
-     "started_on": "2026-10-04",
-     "completed_on": "2026-10-11",
+     "due": "2026-10-08",
+     "last_update": "2026-10-08",
+     "started_on": "2026-10-01",
+     "completed_on": "2026-10-08",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3871,10 +4259,12 @@
       "ACC-017/data_mapping"
      ],
      "status": "done",
-     "due": "2026-10-15",
-     "last_update": "2026-10-14",
-     "started_on": "2026-10-11",
-     "completed_on": "2026-10-14",
+     "due": "2026-10-12",
+     "last_update": "2026-10-11",
+     "started_on": "2026-10-08",
+     "completed_on": "2026-10-11",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3890,10 +4280,12 @@
       "ACC-017/sec_review"
      ],
      "status": "done",
-     "due": "2026-10-22",
-     "last_update": "2026-10-20",
-     "started_on": "2026-10-18",
-     "completed_on": "2026-10-20",
+     "due": "2026-10-19",
+     "last_update": "2026-10-17",
+     "started_on": "2026-10-15",
+     "completed_on": "2026-10-17",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3908,10 +4300,12 @@
       "ACC-017/admin_training"
      ],
      "status": "done",
-     "due": "2026-10-28",
-     "last_update": "2026-10-24",
-     "started_on": "2026-10-20",
-     "completed_on": "2026-10-24",
+     "due": "2026-10-25",
+     "last_update": "2026-10-21",
+     "started_on": "2026-10-17",
+     "completed_on": "2026-10-21",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3927,10 +4321,12 @@
       "ACC-017/success_plan"
      ],
      "status": "done",
-     "due": "2026-11-01",
-     "last_update": "2026-10-28",
-     "started_on": "2026-10-24",
-     "completed_on": "2026-10-28",
+     "due": "2026-10-29",
+     "last_update": "2026-10-25",
+     "started_on": "2026-10-21",
+     "completed_on": "2026-10-25",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -3947,8 +4343,10 @@
      "status": "in_progress",
      "due": "2026-10-25",
      "last_update": "2026-11-01",
-     "started_on": "2026-10-28",
+     "started_on": "2026-10-25",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -3983,6 +4381,8 @@
      "last_update": "2026-10-03",
      "started_on": "2026-10-01",
      "completed_on": "2026-10-03",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4001,6 +4401,8 @@
      "last_update": "2026-10-07",
      "started_on": "2026-10-05",
      "completed_on": "2026-10-07",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4019,6 +4421,8 @@
      "last_update": "2026-10-05",
      "started_on": "2026-10-04",
      "completed_on": "2026-10-05",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4038,6 +4442,8 @@
      "last_update": "2026-10-12",
      "started_on": "2026-10-08",
      "completed_on": "2026-10-12",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4056,6 +4462,8 @@
      "last_update": "2026-10-15",
      "started_on": "2026-10-12",
      "completed_on": "2026-10-15",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4074,6 +4482,8 @@
      "last_update": "2026-10-20",
      "started_on": "2026-10-12",
      "completed_on": "2026-10-20",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4092,6 +4502,8 @@
      "last_update": "2026-10-25",
      "started_on": "2026-10-21",
      "completed_on": "2026-10-25",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4110,6 +4522,8 @@
      "last_update": "2026-10-20",
      "started_on": "2026-10-14",
      "completed_on": "2026-10-20",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4128,6 +4542,8 @@
      "last_update": "2026-10-25",
      "started_on": "2026-10-21",
      "completed_on": "2026-10-25",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4147,6 +4563,8 @@
      "last_update": "2026-10-27",
      "started_on": "2026-10-25",
      "completed_on": "2026-10-27",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4165,6 +4583,8 @@
      "last_update": "2026-10-30",
      "started_on": "2026-10-27",
      "completed_on": "2026-10-30",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4184,6 +4604,8 @@
      "last_update": "2026-11-02",
      "started_on": "2026-10-30",
      "completed_on": "2026-11-02",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4202,6 +4624,8 @@
      "last_update": "2026-11-02",
      "started_on": "2026-11-02",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -4236,6 +4660,8 @@
      "last_update": "2026-09-26",
      "started_on": "2026-09-24",
      "completed_on": "2026-09-26",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4254,6 +4680,8 @@
      "last_update": "2026-09-29",
      "started_on": "2026-09-27",
      "completed_on": "2026-09-29",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4272,6 +4700,8 @@
      "last_update": "2026-09-29",
      "started_on": "2026-09-27",
      "completed_on": "2026-09-29",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4291,6 +4721,8 @@
      "last_update": "2026-10-03",
      "started_on": "2026-10-01",
      "completed_on": "2026-10-03",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4309,6 +4741,8 @@
      "last_update": "2026-10-08",
      "started_on": "2026-10-04",
      "completed_on": "2026-10-08",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4327,6 +4761,8 @@
      "last_update": "2026-10-12",
      "started_on": "2026-10-03",
      "completed_on": "2026-10-12",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4345,6 +4781,8 @@
      "last_update": "2026-10-17",
      "started_on": "2026-10-13",
      "completed_on": "2026-10-17",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4363,6 +4801,8 @@
      "last_update": "2026-11-01",
      "started_on": "2026-10-17",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4381,6 +4821,8 @@
      "last_update": "2026-10-10",
      "started_on": "2026-10-05",
      "completed_on": "2026-10-10",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4399,6 +4841,8 @@
      "last_update": "2026-10-13",
      "started_on": "2026-10-10",
      "completed_on": "2026-10-13",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4419,6 +4863,8 @@
      "last_update": "2026-09-24",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4437,6 +4883,8 @@
      "last_update": "2026-09-24",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4456,6 +4904,8 @@
      "last_update": "2026-09-24",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4474,6 +4924,8 @@
      "last_update": "2026-09-24",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -4508,6 +4960,8 @@
      "last_update": "2026-10-20",
      "started_on": "2026-10-19",
      "completed_on": "2026-10-20",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4526,6 +4980,8 @@
      "last_update": "2026-10-25",
      "started_on": "2026-10-21",
      "completed_on": "2026-10-25",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4544,6 +5000,8 @@
      "last_update": "2026-10-24",
      "started_on": "2026-10-21",
      "completed_on": "2026-10-24",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4563,6 +5021,8 @@
      "last_update": "2026-10-28",
      "started_on": "2026-10-25",
      "completed_on": "2026-10-28",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4581,6 +5041,8 @@
      "last_update": "2026-11-01",
      "started_on": "2026-10-28",
      "completed_on": "2026-11-01",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4599,6 +5061,8 @@
      "last_update": "2026-11-01",
      "started_on": "2026-10-28",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4617,6 +5081,8 @@
      "last_update": "2026-10-17",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4635,6 +5101,8 @@
      "last_update": "2026-11-02",
      "started_on": "2026-10-28",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4653,6 +5121,8 @@
      "last_update": "2026-10-17",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4672,6 +5142,8 @@
      "last_update": "2026-10-17",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4690,6 +5162,8 @@
      "last_update": "2026-10-17",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4709,6 +5183,8 @@
      "last_update": "2026-10-17",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4727,6 +5203,8 @@
      "last_update": "2026-10-17",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -4761,6 +5239,8 @@
      "last_update": "2026-10-15",
      "started_on": "2026-10-12",
      "completed_on": "2026-10-15",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4779,6 +5259,8 @@
      "last_update": "2026-10-19",
      "started_on": "2026-10-15",
      "completed_on": "2026-10-19",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4797,6 +5279,8 @@
      "last_update": "2026-10-18",
      "started_on": "2026-10-17",
      "completed_on": "2026-10-18",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4816,6 +5300,8 @@
      "last_update": "2026-10-22",
      "started_on": "2026-10-19",
      "completed_on": "2026-10-22",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4834,6 +5320,8 @@
      "last_update": "2026-10-25",
      "started_on": "2026-10-22",
      "completed_on": "2026-10-25",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4852,6 +5340,8 @@
      "last_update": "2026-10-31",
      "started_on": "2026-10-22",
      "completed_on": "2026-10-31",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4870,6 +5360,8 @@
      "last_update": "2026-10-31",
      "started_on": "2026-10-31",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4888,6 +5380,8 @@
      "last_update": "2026-10-29",
      "started_on": "2026-10-23",
      "completed_on": "2026-10-29",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4906,6 +5400,8 @@
      "last_update": "2026-11-02",
      "started_on": "2026-10-30",
      "completed_on": "2026-11-02",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4925,6 +5421,8 @@
      "last_update": "2026-10-11",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4943,6 +5441,8 @@
      "last_update": "2026-10-11",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4962,6 +5462,8 @@
      "last_update": "2026-10-11",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -4980,6 +5482,8 @@
      "last_update": "2026-10-11",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -5014,6 +5518,8 @@
      "last_update": "2026-10-13",
      "started_on": "2026-10-11",
      "completed_on": "2026-10-13",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5032,6 +5538,8 @@
      "last_update": "2026-10-18",
      "started_on": "2026-10-15",
      "completed_on": "2026-10-18",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5050,6 +5558,8 @@
      "last_update": "2026-10-17",
      "started_on": "2026-10-15",
      "completed_on": "2026-10-17",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5069,6 +5579,8 @@
      "last_update": "2026-10-24",
      "started_on": "2026-10-20",
      "completed_on": "2026-10-24",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5087,6 +5599,8 @@
      "last_update": "2026-10-29",
      "started_on": "2026-10-24",
      "completed_on": "2026-10-29",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5105,6 +5619,8 @@
      "last_update": "2026-10-31",
      "started_on": "2026-10-24",
      "completed_on": "2026-10-31",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5123,6 +5639,8 @@
      "last_update": "2026-11-02",
      "started_on": "2026-11-02",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5141,6 +5659,8 @@
      "last_update": "2026-10-30",
      "started_on": "2026-10-24",
      "completed_on": "2026-10-30",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5159,6 +5679,8 @@
      "last_update": "2026-10-31",
      "started_on": "2026-10-31",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5178,6 +5700,8 @@
      "last_update": "2026-10-10",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5196,6 +5720,8 @@
      "last_update": "2026-10-10",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5215,6 +5741,8 @@
      "last_update": "2026-10-10",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5233,6 +5761,8 @@
      "last_update": "2026-10-10",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -5267,6 +5797,8 @@
      "last_update": "2026-09-18",
      "started_on": "2026-09-16",
      "completed_on": "2026-09-18",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5285,6 +5817,8 @@
      "last_update": "2026-09-24",
      "started_on": "2026-09-20",
      "completed_on": "2026-09-24",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5303,6 +5837,8 @@
      "last_update": "2026-09-19",
      "started_on": "2026-09-18",
      "completed_on": "2026-09-19",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5322,6 +5858,8 @@
      "last_update": "2026-09-26",
      "started_on": "2026-09-24",
      "completed_on": "2026-09-26",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5340,6 +5878,8 @@
      "last_update": "2026-10-02",
      "started_on": "2026-09-27",
      "completed_on": "2026-10-02",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5358,6 +5898,8 @@
      "last_update": "2026-10-04",
      "started_on": "2026-09-28",
      "completed_on": "2026-10-04",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5376,6 +5918,8 @@
      "last_update": "2026-10-08",
      "started_on": "2026-10-05",
      "completed_on": "2026-10-08",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5394,6 +5938,8 @@
      "last_update": "2026-10-12",
      "started_on": "2026-10-08",
      "completed_on": "2026-10-12",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5412,6 +5958,8 @@
      "last_update": "2026-10-01",
      "started_on": "2026-09-26",
      "completed_on": "2026-10-01",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5430,6 +5978,8 @@
      "last_update": "2026-10-05",
      "started_on": "2026-10-02",
      "completed_on": "2026-10-05",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5450,6 +6000,8 @@
      "last_update": "2026-10-14",
      "started_on": "2026-10-12",
      "completed_on": "2026-10-14",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5468,6 +6020,8 @@
      "last_update": "2026-10-19",
      "started_on": "2026-10-14",
      "completed_on": "2026-10-19",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5487,6 +6041,8 @@
      "last_update": "2026-10-24",
      "started_on": "2026-10-21",
      "completed_on": "2026-10-24",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5505,6 +6061,8 @@
      "last_update": "2026-10-28",
      "started_on": "2026-10-24",
      "completed_on": "2026-10-28",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -5539,6 +6097,8 @@
      "last_update": "2026-10-02",
      "started_on": "2026-09-30",
      "completed_on": "2026-10-02",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5557,6 +6117,8 @@
      "last_update": "2026-10-05",
      "started_on": "2026-10-02",
      "completed_on": "2026-10-05",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5575,6 +6137,8 @@
      "last_update": "2026-10-24",
      "started_on": "2026-10-02",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5594,6 +6158,8 @@
      "last_update": "2026-09-28",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5612,6 +6178,8 @@
      "last_update": "2026-09-28",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5630,6 +6198,8 @@
      "last_update": "2026-09-28",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5648,6 +6218,8 @@
      "last_update": "2026-09-28",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5666,6 +6238,8 @@
      "last_update": "2026-09-28",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5684,6 +6258,8 @@
      "last_update": "2026-09-28",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5703,6 +6279,8 @@
      "last_update": "2026-09-28",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5721,6 +6299,8 @@
      "last_update": "2026-09-28",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5740,6 +6320,8 @@
      "last_update": "2026-09-28",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5758,6 +6340,8 @@
      "last_update": "2026-09-28",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]
@@ -5792,6 +6376,8 @@
      "last_update": "2026-10-26",
      "started_on": "2026-10-24",
      "completed_on": "2026-10-26",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5810,6 +6396,8 @@
      "last_update": "2026-10-28",
      "started_on": "2026-10-26",
      "completed_on": "2026-10-28",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5828,6 +6416,8 @@
      "last_update": "2026-10-28",
      "started_on": "2026-10-26",
      "completed_on": "2026-10-28",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5847,6 +6437,8 @@
      "last_update": "2026-10-31",
      "started_on": "2026-10-28",
      "completed_on": "2026-10-31",
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5865,6 +6457,8 @@
      "last_update": "2026-11-02",
      "started_on": "2026-10-31",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5883,6 +6477,8 @@
      "last_update": "2026-10-31",
      "started_on": "2026-10-31",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5901,6 +6497,8 @@
      "last_update": "2026-10-24",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5919,6 +6517,8 @@
      "last_update": "2026-11-02",
      "started_on": "2026-11-02",
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5937,6 +6537,8 @@
      "last_update": "2026-10-24",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5956,6 +6558,8 @@
      "last_update": "2026-10-24",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5974,6 +6578,8 @@
      "last_update": "2026-10-24",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -5993,6 +6599,8 @@
      "last_update": "2026-10-24",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     },
     {
@@ -6011,6 +6619,8 @@
      "last_update": "2026-10-24",
      "started_on": null,
      "completed_on": null,
+     "paused_until": null,
+     "extended_due": null,
      "blocker": null
     }
    ]

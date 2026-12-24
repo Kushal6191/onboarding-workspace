@@ -1,26 +1,26 @@
-account_id,name,segment,stage,done,total
-ACC-001,Granite Finance,smb,Contract signed,2,10
-ACC-002,Meridian Logistics,enterprise,Training,11,14
-ACC-003,Alder Energy,mid_market,Training,10,13
-ACC-004,Kestrel Media,smb,Training,7,10
-ACC-005,Harbor Finance,smb,Training,8,10
-ACC-006,Kestrel Foods,smb,Kickoff,2,10
-ACC-007,Kestrel Supply,smb,Training,8,10
-ACC-008,Elmstead Health,mid_market,Data and SSO integration,8,13
-ACC-009,Alder Logistics,enterprise,Data and SSO integration,7,14
-ACC-010,Driftwood Labs,smb,Data and SSO integration,5,10
-ACC-011,Elmstead Textiles,enterprise,Data and SSO integration,8,14
-ACC-012,Kestrel Logistics,smb,Data and SSO integration,5,10
-ACC-013,Harbor Foods,enterprise,Data and SSO integration,9,14
-ACC-014,Birchwood Textiles,smb,Data and SSO integration,6,10
-ACC-015,Alder Analytics,smb,Training,8,10
-ACC-016,Northgate Supply,enterprise,Complete,14,14
-ACC-017,Birchwood Logistics,mid_market,First value,12,13
-ACC-018,Birchwood Labs,mid_market,First value,12,13
-ACC-019,Driftwood Finance,enterprise,Data and SSO integration,9,14
-ACC-020,Cedar Foods,mid_market,Data and SSO integration,5,13
-ACC-021,Kestrel Textiles,mid_market,Data and SSO integration,8,13
-ACC-022,Ironbark Energy,mid_market,Data and SSO integration,7,13
-ACC-023,Alder Health,enterprise,Complete,14,14
-ACC-024,Harbor Energy,mid_market,Kickoff,2,13
-ACC-025,Harbor Health,mid_market,Kickoff,4,13
+account_id,name,segment,stage,arr,contract_date,csm,account_exec,done,total
+ACC-001,Granite Finance,smb,Contract signed,31000,2026-10-26,Tomasz Nowak,Carla Reyes,2,10
+ACC-002,Meridian Logistics,enterprise,Training,566000,2026-10-02,Priya Raman,Omar Haddad,11,14
+ACC-003,Alder Energy,mid_market,Training,73000,2026-10-04,Elena Duarte,Omar Haddad,10,13
+ACC-004,Kestrel Media,smb,Training,28000,2026-10-19,Marcus Webb,Mei Tan,7,10
+ACC-005,Harbor Finance,smb,Training,36000,2026-10-14,Marcus Webb,Jonah Fields,8,10
+ACC-006,Kestrel Foods,smb,Kickoff,17000,2026-10-27,Priya Raman,Carla Reyes,2,10
+ACC-007,Kestrel Supply,smb,Training,16000,2026-10-01,Marcus Webb,Mei Tan,8,10
+ACC-008,Elmstead Health,mid_market,Data and SSO integration,153000,2026-10-04,Tomasz Nowak,Mei Tan,8,13
+ACC-009,Alder Logistics,enterprise,Data and SSO integration,500000,2026-09-13,Priya Raman,Omar Haddad,7,14
+ACC-010,Driftwood Labs,smb,Data and SSO integration,21000,2026-10-07,Priya Raman,Carla Reyes,5,10
+ACC-011,Elmstead Textiles,enterprise,Data and SSO integration,711000,2026-10-14,Marcus Webb,Omar Haddad,8,14
+ACC-012,Kestrel Logistics,smb,Data and SSO integration,29000,2026-10-15,Priya Raman,Mei Tan,5,10
+ACC-013,Harbor Foods,enterprise,Data and SSO integration,388000,2026-10-02,Tomasz Nowak,Jonah Fields,9,14
+ACC-014,Birchwood Textiles,smb,Data and SSO integration,19000,2026-10-17,Tomasz Nowak,Omar Haddad,6,10
+ACC-015,Alder Analytics,smb,Training,40000,2026-10-13,Elena Duarte,Mei Tan,8,10
+ACC-016,Northgate Supply,enterprise,Complete,264000,2026-09-09,Priya Raman,Jonah Fields,14,14
+ACC-017,Birchwood Logistics,mid_market,First value,125000,2026-09-21,Tomasz Nowak,Jonah Fields,12,13
+ACC-018,Birchwood Labs,mid_market,First value,80000,2026-09-29,Elena Duarte,Mei Tan,12,13
+ACC-019,Driftwood Finance,enterprise,Data and SSO integration,798000,2026-09-24,Elena Duarte,Omar Haddad,9,14
+ACC-020,Cedar Foods,mid_market,Data and SSO integration,68000,2026-10-17,Priya Raman,Omar Haddad,5,13
+ACC-021,Kestrel Textiles,mid_market,Data and SSO integration,104000,2026-10-11,Tomasz Nowak,Mei Tan,8,13
+ACC-022,Ironbark Energy,mid_market,Data and SSO integration,114000,2026-10-10,Marcus Webb,Omar Haddad,7,13
+ACC-023,Alder Health,enterprise,Complete,803000,2026-09-16,Tomasz Nowak,Mei Tan,14,14
+ACC-024,Harbor Energy,mid_market,Kickoff,84000,2026-09-28,Marcus Webb,Mei Tan,2,13
+ACC-025,Harbor Health,mid_market,Kickoff,89000,2026-10-24,Elena Duarte,Omar Haddad,4,13

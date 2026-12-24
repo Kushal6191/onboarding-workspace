@@ -96,6 +96,12 @@ class Task:
     started_on: date | None = None
     completed_on: date | None = None
     blocker: Blocker | None = None
+    paused_until: date | None = None  # customer-requested pause: no follow-up expected before this date
+    extended_due: date | None = None  # approved extension of the due date
+
+    @property
+    def effective_due(self) -> date:
+        return max(self.due, self.extended_due) if self.extended_due else self.due
 
 
 @dataclass(frozen=True)

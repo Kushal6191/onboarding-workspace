@@ -38,6 +38,7 @@ def checklist_rows(ds, role: Role, account_id: str | None) -> list[dict]:
             "due": i.due.isoformat(),
             "business days overdue": i.days_overdue,
             "action needed": "yes" if i.action_needed else "",
+            "relationship": "requested from you" if i.relationship == "requested" else "owned",
             "note": i.note,
         }
         for i in items

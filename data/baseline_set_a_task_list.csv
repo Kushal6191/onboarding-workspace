@@ -136,20 +136,20 @@ ACC-011,ACC-011/admin_training,Deliver admin training,Marcus Webb,in_progress,20
 ACC-011,ACC-011/user_training,Roll out end-user training,Riley Gentry,todo,2026-11-17
 ACC-011,ACC-011/first_value,Confirm first-value milestone,Marcus Webb,todo,2026-11-21
 ACC-011,ACC-011/exec_checkin,Hold executive value check-in,Carla Reyes,todo,2026-11-27
-ACC-012,ACC-012/handoff,Complete deal handoff notes,Jonah Fields,done,2026-10-06
-ACC-012,ACC-012/admin_named,Name customer admin and sponsor,Parker Abbott,done,2026-10-10
-ACC-012,ACC-012/kickoff_sched,Schedule kickoff call,Marcus Webb,done,2026-10-09
-ACC-012,ACC-012/kickoff_call,Run kickoff call,Marcus Webb,done,2026-10-14
-ACC-012,ACC-012/success_plan,Agree success plan and first-value definition,Marcus Webb,done,2026-10-19
-ACC-012,ACC-012/sec_quest,Complete security questionnaire,Parker Abbott,done,2026-10-22
-ACC-012,ACC-012/sec_review,Review security questionnaire,Ivan Petrov,done,2026-10-28
+ACC-012,ACC-012/handoff,Complete deal handoff notes,Jonah Fields,done,2026-10-03
+ACC-012,ACC-012/admin_named,Name customer admin and sponsor,Parker Abbott,done,2026-10-07
+ACC-012,ACC-012/kickoff_sched,Schedule kickoff call,Marcus Webb,done,2026-10-06
+ACC-012,ACC-012/kickoff_call,Run kickoff call,Marcus Webb,done,2026-10-11
+ACC-012,ACC-012/success_plan,Agree success plan and first-value definition,Marcus Webb,done,2026-10-16
+ACC-012,ACC-012/sec_quest,Complete security questionnaire,Parker Abbott,done,2026-10-19
+ACC-012,ACC-012/sec_review,Review security questionnaire,Ivan Petrov,done,2026-10-25
 ACC-012,ACC-012/sso_config,Configure SSO,Ben Okafor,in_progress,2026-10-24
-ACC-012,ACC-012/data_mapping,Map and import customer data,Ben Okafor,done,2026-10-21
-ACC-012,ACC-012/data_validate,Validate imported data,Parker Abbott,done,2026-10-25
-ACC-012,ACC-012/admin_training,Deliver admin training,Marcus Webb,todo,2026-11-06
-ACC-012,ACC-012/user_training,Roll out end-user training,Parker Abbott,todo,2026-11-12
-ACC-012,ACC-012/first_value,Confirm first-value milestone,Marcus Webb,todo,2026-11-16
-ACC-012,ACC-012/exec_checkin,Hold executive value check-in,Jonah Fields,todo,2026-11-22
+ACC-012,ACC-012/data_mapping,Map and import customer data,Ben Okafor,done,2026-10-18
+ACC-012,ACC-012/data_validate,Validate imported data,Parker Abbott,done,2026-10-22
+ACC-012,ACC-012/admin_training,Deliver admin training,Marcus Webb,todo,2026-11-03
+ACC-012,ACC-012/user_training,Roll out end-user training,Parker Abbott,todo,2026-11-09
+ACC-012,ACC-012/first_value,Confirm first-value milestone,Marcus Webb,todo,2026-11-13
+ACC-012,ACC-012/exec_checkin,Hold executive value check-in,Jonah Fields,todo,2026-11-19
 ACC-013,ACC-013/handoff,Complete deal handoff notes,Carla Reyes,done,2026-10-05
 ACC-013,ACC-013/admin_named,Name customer admin and sponsor,Casey Hobbs,done,2026-10-09
 ACC-013,ACC-013/kickoff_sched,Schedule kickoff call,Tomasz Nowak,done,2026-10-08
@@ -281,18 +281,18 @@ ACC-023,ACC-023/admin_training,Deliver admin training,Elena Duarte,done,2026-10-
 ACC-023,ACC-023/user_training,Roll out end-user training,Drew Carver,done,2026-11-03
 ACC-023,ACC-023/first_value,Confirm first-value milestone,Elena Duarte,done,2026-11-07
 ACC-023,ACC-023/exec_checkin,Hold executive value check-in,Jonah Fields,in_progress,2026-11-13
-ACC-024,ACC-024/handoff,Complete deal handoff notes,Jonah Fields,done,2026-10-03
-ACC-024,ACC-024/admin_named,Name customer admin and sponsor,Logan Abbott,done,2026-10-07
-ACC-024,ACC-024/kickoff_sched,Schedule kickoff call,Elena Duarte,done,2026-10-06
-ACC-024,ACC-024/kickoff_call,Run kickoff call,Elena Duarte,done,2026-10-11
-ACC-024,ACC-024/success_plan,Agree success plan and first-value definition,Elena Duarte,done,2026-10-16
-ACC-024,ACC-024/sec_quest,Complete security questionnaire,Logan Abbott,done,2026-10-19
-ACC-024,ACC-024/sec_review,Review security questionnaire,Leila Nasser,done,2026-10-25
-ACC-024,ACC-024/data_mapping,Map and import customer data,Dev Malhotra,done,2026-10-18
-ACC-024,ACC-024/data_validate,Validate imported data,Logan Abbott,done,2026-10-22
-ACC-024,ACC-024/admin_training,Deliver admin training,Elena Duarte,done,2026-10-29
-ACC-024,ACC-024/user_training,Roll out end-user training,Logan Abbott,done,2026-11-04
-ACC-024,ACC-024/first_value,Confirm first-value milestone,Elena Duarte,done,2026-11-08
+ACC-024,ACC-024/handoff,Complete deal handoff notes,Jonah Fields,done,2026-09-27
+ACC-024,ACC-024/admin_named,Name customer admin and sponsor,Logan Abbott,done,2026-10-01
+ACC-024,ACC-024/kickoff_sched,Schedule kickoff call,Elena Duarte,done,2026-09-30
+ACC-024,ACC-024/kickoff_call,Run kickoff call,Elena Duarte,done,2026-10-05
+ACC-024,ACC-024/success_plan,Agree success plan and first-value definition,Elena Duarte,done,2026-10-10
+ACC-024,ACC-024/sec_quest,Complete security questionnaire,Logan Abbott,done,2026-10-13
+ACC-024,ACC-024/sec_review,Review security questionnaire,Leila Nasser,done,2026-10-19
+ACC-024,ACC-024/data_mapping,Map and import customer data,Dev Malhotra,done,2026-10-12
+ACC-024,ACC-024/data_validate,Validate imported data,Logan Abbott,done,2026-10-16
+ACC-024,ACC-024/admin_training,Deliver admin training,Elena Duarte,done,2026-10-23
+ACC-024,ACC-024/user_training,Roll out end-user training,Logan Abbott,done,2026-10-29
+ACC-024,ACC-024/first_value,Confirm first-value milestone,Elena Duarte,done,2026-11-02
 ACC-024,ACC-024/exec_checkin,Hold executive value check-in,Jonah Fields,in_progress,2026-10-25
 ACC-025,ACC-025/handoff,Complete deal handoff notes,Omar Haddad,done,2026-10-22
 ACC-025,ACC-025/admin_named,Name customer admin and sponsor,Casey Hobbs,done,2026-10-26

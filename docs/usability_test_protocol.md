@@ -1,17 +1,24 @@
 # Usability test protocol (ready to run, not yet run)
 
-**Status: no session has been run.** This document is the plan and the scripts. Nothing in this repository reports a human result. The targets below are pre-registered success criteria, written before any data exists.
+**Status: no session has been run.** This document is the plan and the scripts. Nothing in this repository reports a human result. The targets below are predefined success criteria, written before any data exists. They are not pre-registered in any auditable sense: they were stated in the project brief and appear in this repository's first commit, and no earlier immutable record exists. The study is **formative**: six people can reveal gross failures and confusing screens, not establish an effect.
 
-## 1. Questions and pre-registered criteria
+## 1. Questions and predefined criteria
 
-| # | Question | Pre-registered criterion |
+| # | Question | Predefined criterion |
 |---|---|---|
-| 1 | Can users find and address the seeded blocker in the workspace? | At least **5 of 6** participants resolve it in the workspace condition. *Resolved* means: the right account, the right root-cause task, an action the facilitator rubric marks correct, all within **300 seconds**. |
+| 1 | Can users find the seeded blocker and start the right action in the workspace? | At least **5 of 6** participants reach **action initiated** in the workspace condition: the right account, the right root-cause task, and an action the facilitator rubric marks correct, all within **300 seconds**. |
 | 2 | Is account review faster? | The median workspace review time is at least **25% below** the median baseline review time, **and** accuracy does not drop (median recall of the flagged accounts is no lower in the workspace). |
 
 With six participants these criteria can screen a design, not prove it. A result of 5 of 6 has an exact 95% interval of about 36% to 100%; 6 of 6 has a lower bound of about 54%. Report the interval with the count.
 
 If a criterion is missed, report it as missed. Do not change a threshold, a time limit or a rubric after seeing data. If a change is unavoidable (for example a broken prototype screen), record it in the notes column and in a "changes" section of the write-up.
+
+Four outcomes are recorded and reported separately, because notifying someone is not the same as removing the problem:
+
+1. **Account identified.** The participant named the right account.
+2. **Root cause identified.** The right account and the right root-cause task.
+3. **Action initiated** (the endpoint for criterion 1). Root cause identified, plus an action the rubric marks correct, within 300 seconds. A nudge, an escalation or a request counts; it does not mean the blocker is gone.
+4. **Blocker removed and dependent work resumed.** The blocked task is no longer blocked and work that waited on it has restarted. Only the party that owes the input can do this, so internal participants will normally score no here; record it, but do not score criterion 1 on it.
 
 ## 2. Design
 
@@ -71,7 +78,8 @@ Start the clock on the first screen action. Stop at "done". Record the list of a
 | `first_condition`, `baseline_set`, `workspace_set` | Pre-filled counterbalancing |
 | `<cond>_found_account`, `<cond>_root_cause_task` | What the participant named (e.g. `ACC-014`, `ACC-014/sec_quest`) |
 | `<cond>_action_correct` | 1 or 0 from the rubric |
-| `<cond>_seconds_to_resolve` | Task 1 time in seconds; leave blank if not finished |
+| `<cond>_blocker_removed` | 1 if the blocked task was actually unblocked in the session (customer admin only, normally), else 0 |
+| `<cond>_seconds_to_action` | Task 1 time in seconds until the action was initiated; leave blank if not finished |
 | `<cond>_review_seconds` | Task 2 time in seconds (blank for the customer admin) |
 | `<cond>_review_flagged_accounts` | Account ids listed, separated by `;` |
 | `<cond>_seq_ease_1to7` | SEQ after Task 1 |
@@ -87,8 +95,8 @@ python -m onboardws.usability data/usability_scoring_template.csv   # replace wi
 
 The scorer refuses a sheet that does not have six distinct participants. It then reports:
 
-1. **Resolved count and exact 95% interval** per condition (Clopper-Pearson). Criterion 1 is met when the workspace count is 5 or more.
-2. **Review reduction**: `1 - median(workspace review seconds) / median(baseline review seconds)` over the internal participants with complete rows, the paired per-participant reductions with a bootstrap interval (5 values, so wide), and the accuracy guard (median recall of `facilitator_ground_truth_set_*.json` flagged accounts in the workspace is at least the baseline's). Criterion 2 is met when the reduction is 25% or more and the guard holds.
+1. **The four outcomes** per condition, with the count of **action initiated** and its exact 95% interval (Clopper-Pearson; 5 of 6 is 35.9% to 99.6%, 6 of 6 is 54.1% to 100%). Criterion 1 is met when the workspace count of action initiated is 5 or more.
+2. **Review reduction**: `1 - median(workspace review seconds) / median(baseline review seconds)` over the internal participants with complete rows, the five paired per-participant reductions, listed individually with their minimum and maximum (no bootstrap interval: with five values it only restates the range), and the accuracy guard (median recall of `facilitator_ground_truth_set_*.json` flagged accounts in the workspace is at least the baseline's). Criterion 2 is met when the reduction is 25% or more and the guard holds.
 
 By hand: recall = (listed accounts that are in the ground-truth list) / (accounts in the ground-truth list); precision = the same count over the number listed.
 
@@ -96,4 +104,4 @@ The scoring code is tested on invented rows that live only in `tests/test_usabil
 
 ## 8. Reporting
 
-Report the counts, intervals, the five paired reductions, every participant's notes on failure, and the SEQ values as a list (not a mean of six). State the date, the prototype commit and the dataset seeds. Say plainly which criteria were met, which were not and that six people cannot establish an effect. Quotes are fine if they are real and the participant agreed; never paraphrase a participant into a quote.
+Report the counts of all four outcomes, intervals, the five paired reductions, every participant's notes on failure, and the SEQ values as a list (not a mean of six). State the date, the prototype commit and the dataset seeds. Say plainly which criteria were met, which were not and that six people cannot establish an effect. Quotes are fine if they are real and the participant agreed; never paraphrase a participant into a quote.

@@ -3,27 +3,29 @@
 ## What this project is not
 
 - It is not a user study. No human has used the prototype. The "six users" test is a ready-to-run protocol (`usability_test_protocol.md`) and a simulated harness.
-- The 5 of 6 and 25% figures are **targets**. Neither has been measured with people.
+- The 5 of 6 and 25% figures are **predefined targets**. Neither has been measured with people, and they are not pre-registered in an auditable sense.
+- The ranking evaluation is on synthetic portfolios labelled by a rubric I wrote. It compares orderings; it says nothing about real accounts.
 
 ## Threats to validity
 
 **Construct validity**
 
 - *Simulated walkthroughs are not users.* The personas follow scripts I wrote, including their scan heuristics and how many queue rows each reads. They can show that a path exists and what it costs in screens. They cannot show confusion, misreading, or what a real person would try.
-- *Review time is a cost model.* Its eight parameters are my guesses with ranges. The reduction mostly reflects the structural assumption that a ranked queue lets a reviewer skip scanning unflagged accounts. See `review_time_model.md`.
-- *"Resolved" is defined by me.* The rubric asks for the right account, root-cause task and a role-appropriate action. A different definition would change the count.
+- *Review time is a conditional feasibility analysis.* Its ten parameters are my guesses with ranges. The saving mostly reflects the structural assumption that a ranked queue lets a reviewer skip scanning unflagged accounts, so it is reported as break-even points and a failure boundary. See `review_time_model.md`.
+- *"Action initiated" is defined by me.* The rubric asks for the right account, root-cause task and a role-appropriate action. Initiating an action is not the same as removing the blocker, which only the party owing the input can do; both are recorded.
+- *Labels and engine share an author.* The hard-set rubric never calls the engine, but its cut-offs sit near the engine's thresholds on purpose, and the hand-labelled detection cases were written after the engine. Agreement is not independent confirmation. See `hard_set_rubric.md`.
 - *Step counts are a proxy.* A step is one screen opened or one action. It ignores reading time and decision difficulty.
 
 **Internal validity**
 
-- *The seeded blocker is built to be findable by the workspace.* It is the oldest blocker, at the highest escalation level, on an enterprise account, so the queue ranks it first by construction. The priority-weight perturbation test only shows this is not a fragile tuning; it does not show that a harder case would be found.
-- *Baseline paths depend on my persona heuristics.* The baseline personas sort accounts by signals (ARR, contract age, stage) that also describe the seeded account. In set B one persona reaches a different security blocker first. A different set of heuristics could give a lower or higher baseline success.
+- *The demonstration blocker is built to be findable.* It is the oldest blocker, at the highest escalation level, on an enterprise account, so the queue ranks it first by construction. That is why ranking quality is evaluated separately on the hard set, against baselines. On that set an oldest-blocker-first ordering is at least as good as the engine, partly because most critical scenarios are long-standing blockers.
+- *Baseline paths depend on my persona heuristics.* The baseline personas' account orderings are heuristics I wrote; they are fixed objects and do not depend on the planted case. Both interfaces run the same three search policies (exhaustive, first match, bounded). A different set of heuristics could give a lower or higher baseline success.
 - *Parameters.* Detection thresholds (5 business days idle, 3 days overdue grace), escalation ladders and priority weights are documented assumptions. They were not tuned against outcomes. Changes made after seeing results are listed in `evaluation/report.md`, section 5.
 - *Within-subject design in the protocol* risks learning and fatigue. Counterbalanced order and two parallel datasets reduce, not remove, this.
 
 **External validity**
 
-- *Synthetic accounts.* Companies, people and timings are generated. The generator adds no background slippage, so apart from the planted issues the accounts are clean. Real portfolios will have more flagged accounts and messier data; the flagged-share sweep covers part of that.
+- *Synthetic accounts.* Companies, people and timings are generated. The hard set adds benign look-alikes, ordinary slippage and missed go-lives, but it is still far tidier than real data.
 - *One seeded case type.* A security questionnaire stalled before SSO. Other kinds of stall (billing, data migration, champion turnover) are not tested.
 - *Tiny sample for the real test.* Six participants, five for review time. Intervals are wide.
 - *Business days* are Monday to Friday with no holidays. Account time zones affect the review date only through `local_date`, which the generator does not use for ages.

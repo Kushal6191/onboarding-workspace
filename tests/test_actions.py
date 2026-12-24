@@ -60,3 +60,12 @@ def test_issue_from_another_account_is_rejected():
 def test_every_role_can_nudge_and_escalate():
     for role, allowed in ALLOWED_ACTIONS.items():
         assert {ActionKind.NUDGE_OWNER, ActionKind.ESCALATE} <= allowed
+
+
+def test_h6_actions_are_rejected_outside_the_authorised_account_set():
+    acct, i, e = setup()
+    with pytest.raises(ActionError):
+        apply_action(acct, i, e, ActionKind.NUDGE_OWNER, Role.CUSTOMER_ADMIN, AS_OF, authorized_accounts=frozenset({"ACC-OTHER"}))
+    new, _ = apply_action(acct, i, e, ActionKind.PROVIDE_INPUT, Role.CUSTOMER_ADMIN, AS_OF, authorized_accounts=frozenset({acct.account_id}))
+    assert next(t for t in new.tasks if t.key == "q").blocker is None
+    apply_action(acct, i, e, ActionKind.ESCALATE, Role.CSM, AS_OF, authorized_accounts=None)  # None means unscoped

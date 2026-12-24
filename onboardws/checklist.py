@@ -76,8 +76,62 @@ def validate_dependencies(tasks: Sequence[Task]) -> list[str]:
                 ready.append(c)
         ready.sort(key=pos)
     if len(order) != len(tasks):
-        raise DependencyCycleError(sorted(k for k, v in indegree.items() if v > 0))
+        remaining = {k for k, v in indegree.items() if v > 0}
+        raise DependencyCycleError(sorted(_cycle_members(remaining, tasks)))
     return order
+
+
+def _cycle_members(remaining: set[str], tasks: Sequence[Task]) -> set[str]:
+    """Tasks that lie on a cycle: members of strongly connected components of size 2 or more.
+
+    Kahn's algorithm leaves behind every task that is stuck behind a cycle, including tasks that merely
+    depend on one. Tarjan's algorithm (iterative) keeps only the tasks that are on a loop themselves.
+    """
+    graph = {t.task_id: [d for d in t.depends_on if d in remaining] for t in tasks if t.task_id in remaining}
+    index: dict[str, int] = {}
+    low: dict[str, int] = {}
+    on_stack: set[str] = set()
+    stack: list[str] = []
+    members: set[str] = set()
+    counter = 0
+    for root in sorted(graph):
+        if root in index:
+            continue
+        work = [(root, 0)]
+        while work:
+            node, i = work.pop()
+            if i == 0:
+                index[node] = low[node] = counter
+                counter += 1
+                stack.append(node)
+                on_stack.add(node)
+            nbrs = sorted(graph[node])
+            recurse = False
+            for j in range(i, len(nbrs)):
+                w = nbrs[j]
+                if w not in index:
+                    work.append((node, j + 1))
+                    work.append((w, 0))
+                    recurse = True
+                    break
+                if w in on_stack:
+                    low[node] = min(low[node], index[w])
+            if recurse:
+                continue
+            if low[node] == index[node]:
+                comp = []
+                while True:
+                    w = stack.pop()
+                    on_stack.discard(w)
+                    comp.append(w)
+                    if w == node:
+                        break
+                if len(comp) > 1:
+                    members.update(comp)
+            if work:
+                parent = work[-1][0]
+                low[parent] = min(low[parent], low[node])
+    return members or remaining
 
 
 def dependents(tasks: Sequence[Task]) -> dict[str, set[str]]:
@@ -91,7 +145,12 @@ def dependents(tasks: Sequence[Task]) -> dict[str, set[str]]:
 
 
 def downstream(tasks: Sequence[Task], task_id: str, only_open: bool = True) -> list[str]:
-    """Transitive dependents of task_id, in topological order. Done tasks are skipped by default."""
+    """Structural descendants of task_id, in topological order.
+
+    With only_open (the default) the walk does not pass through completed tasks and completed tasks are not
+    listed, so a task that is already done (or only reachable through done tasks) is never counted.
+    Use impeded_downstream for the tasks that are actually held up right now.
+    """
     order = validate_dependencies(tasks)
     by_id = index_tasks(tasks)
     if task_id not in by_id:
@@ -101,10 +160,30 @@ def downstream(tasks: Sequence[Task], task_id: str, only_open: bool = True) -> l
     stack = [task_id]
     while stack:
         for c in direct[stack.pop()]:
-            if c not in seen:
-                seen.add(c)
-                stack.append(c)
-    return [t for t in order if t in seen and not (only_open and by_id[t].status is Status.DONE)]
+            if c in seen:
+                continue
+            if only_open and by_id[c].status is Status.DONE:
+                continue
+            seen.add(c)
+            stack.append(c)
+    return [t for t in order if t in seen]
+
+
+def impeded_downstream(tasks: Sequence[Task], task_id: str) -> list[str]:
+    """Open descendants that are waiting right now. Tasks already ready, started or blocked are excluded."""
+    states = derive_states(tasks)
+    held = (TaskState.WAITING, TaskState.WAITING_ON_BLOCKED)
+    return [t for t in downstream(tasks, task_id) if states[t] in held]
+
+
+def ready_since(task: Task, by_id: dict[str, Task]) -> date | None:
+    """When the task became actionable: the latest completion among its dependencies.
+
+    Uses completed_on where recorded, else the dependency's last update. None for a task with no dependencies.
+    """
+    if not task.depends_on:
+        return None
+    return max((by_id[d].completed_on or by_id[d].last_update) for d in task.depends_on)
 
 
 def derive_states(tasks: Sequence[Task]) -> dict[str, TaskState]:
@@ -162,6 +241,7 @@ class ChecklistItem:
     days_overdue: int  # business days past due, 0 when not overdue or done
     action_needed: bool
     note: str
+    relationship: str = "owned"  # "owned", or "requested" when another role's task waits on this role
 
 
 STATE_RANK = {
@@ -175,25 +255,29 @@ STATE_RANK = {
 
 
 def role_checklist(account: Account, role: Role, as_of: date, include_done: bool = False) -> list[ChecklistItem]:
-    """Tasks owned by role on one account, most urgent first.
+    """Tasks a role owns, plus tasks of other roles that are blocked waiting on this role, most urgent first.
 
-    Order: blocked, in progress, ready, waiting on a blocked task, waiting, then done. Within a
-    group, earlier due dates come first and the task id breaks ties.
-    A task needs action from this role when it is blocked, in progress or ready. A blocked task
-    whose blocker waits on a different role is still shown, with a note naming that role.
+    Order: blocked, in progress, ready, waiting on a blocked task, waiting, then done. Within a group,
+    earlier due dates come first and the task id breaks ties. A task needs action from this role when it is
+    blocked, in progress or ready. Requested items (relationship "requested") are blocked tasks owned by
+    someone else whose blocker names this role: the customer admin sees the questionnaire the CSM is waiting on.
     """
     states = derive_states(account.tasks)
     by_id = index_tasks(account.tasks)
     items: list[ChecklistItem] = []
     for t in account.tasks:
-        if t.owner_role is not role:
+        owned = t.owner_role is role
+        requested = (not owned) and t.blocker is not None and t.blocker.waiting_on is role and t.status is Status.BLOCKED
+        if not (owned or requested):
             continue
         st = states[t.task_id]
         if st is TaskState.DONE and not include_done:
             continue
-        overdue = business_days_between(t.due, as_of) if st is not TaskState.DONE else 0
+        overdue = business_days_between(t.effective_due, as_of) if st is not TaskState.DONE else 0
         note = ""
-        if st is TaskState.BLOCKED and t.blocker is not None:
+        if requested and t.blocker is not None:
+            note = f"Requested from you by {t.owner_name}: {t.blocker.reason}"
+        elif st is TaskState.BLOCKED and t.blocker is not None:
             note = f"Blocked: {t.blocker.reason} (waiting on {t.blocker.waiting_on.value})"
         elif st in (TaskState.WAITING, TaskState.WAITING_ON_BLOCKED):
             names = [by_id[d].title for d in t.depends_on if by_id[d].status is not Status.DONE]
@@ -206,10 +290,11 @@ def role_checklist(account: Account, role: Role, as_of: date, include_done: bool
                 stage=t.stage,
                 category=t.category,
                 state=st,
-                due=t.due,
+                due=t.effective_due,
                 days_overdue=overdue,
-                action_needed=st in (TaskState.BLOCKED, TaskState.IN_PROGRESS, TaskState.READY),
+                action_needed=requested or st in (TaskState.BLOCKED, TaskState.IN_PROGRESS, TaskState.READY),
                 note=note,
+                relationship="requested" if requested else "owned",
             )
         )
     items.sort(key=lambda i: (STATE_RANK[i.state], i.due, i.task_id))

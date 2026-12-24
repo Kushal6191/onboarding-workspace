@@ -47,3 +47,13 @@ def test_streamlit_app_runs_headless_and_records_an_action():
     assert not at.exception and any("Nothing was sent" in s.value for s in at.success)
     at.sidebar.radio[0].set_value("Set B (seed 2027)").run()
     assert not at.exception
+
+
+def test_m4_customer_admin_checklist_shows_items_requested_from_them():
+    import streamlit_app
+
+    ds = generate_dataset()
+    rows = streamlit_app.checklist_rows(ds, Role.CUSTOMER_ADMIN, None)
+    requested = [r for r in rows if r["relationship"] == "requested from you"]
+    assert len(requested) == 1 and requested[0]["action needed"] == "yes" and "requested from you" in requested[0]["note"].lower()
+    assert all(r["relationship"] == "owned" for r in streamlit_app.checklist_rows(ds, Role.CSM, None))

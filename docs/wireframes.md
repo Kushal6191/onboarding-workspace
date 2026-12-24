@@ -26,7 +26,7 @@ Purpose: show one role everything it owns, most urgent first. Data: `workspace_r
 +--------------------------------------------------------------------------------+
 ```
 
-Values in the sketch are illustrative except the ACC-014 and ACC-005 rows, which match dataset A.
+Values in the sketch are illustrative except the ACC-014 and ACC-005 rows, which match dataset A. A role also sees a section "Requested from you" for blocked tasks owned by another role that are waiting on this role (the customer admin's main view); items there are marked as requested, not owned. A persona restricted to some accounts sees only those accounts, in every screen and action.
 
 Behaviour: sorted blocked, in progress, ready, waiting on blocked, waiting, then done; within a group by due date. "Action needed" items carry a left bar. A blocked row expands to the reason, who it waits on, and the downstream tasks it holds up. Empty state: "Nothing needs your action. Next due: ...".
 
@@ -70,19 +70,19 @@ Purpose: one prioritised list of all 25 accounts for the weekly review. Data: `q
 
 ```
 +--------------------------------------------------------------------------------+
-| Review queue   25 accounts · 7 flagged   [Segment v] [Tier v] [Download CSV]   |
+| Review queue   25 accounts · 8 flagged   [Segment v] [Tier v] [Download CSV]   |
 +----+---------+----------------------+------+--------+---------------------------+
 | #  | Account | Name                 | Tier | Health | Top issue                 |
 +----+---------+----------------------+------+--------+---------------------------+
-| 1  | ACC-014 | Juniper Learning     | ACT  | 60 amb | Security questionnaire    |
+| 1  | ACC-014 | Juniper Learning     | ACT  | 60 red | Security questionnaire    |
 |    |         | Enterprise           |      |        | blocked 14 bd, 6 held up  |
-| 2  | ACC-005 | Kestrel Robotics     | ACT  | 72 amb | Kickoff: no update 6 bd   |
+| 2  | ACC-005 | Kestrel Robotics     | ACT  | 68 amb | Kickoff: no update 6 bd   |
 | ...                                                                            |
 | 8  | ACC-001 | ...                  | OK   | 100 grn| No issues                 |
 +----+---------+----------------------+------+--------+---------------------------+
 ```
 
-Behaviour: accounts with no issues stay listed (greyed, "OK") so the reviewer can see coverage. Clicking a row opens Screen 2's detail for that account. Filter chips: segment, tier, issue kind, category. The CSV matches `evaluation/review_queue.csv`, with the formula-injection guard on text cells.
+Behaviour: an account whose go-live target has passed with first-value work incomplete is listed with a go-live headline even when no task is flagged. Accounts with no issues stay listed (greyed, "OK") so the reviewer can see coverage. Clicking a row opens Screen 2's detail for that account. Filter chips: segment, tier, issue kind, category. The CSV matches `evaluation/review_queue.csv`, with the formula-injection guard on text cells.
 
 ## States and edge cases to design
 

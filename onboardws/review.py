@@ -2,15 +2,16 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from datetime import date, datetime
 from enum import Enum
 from typing import Sequence
 
-from .calendar_utils import local_date
+from .calendar_utils import business_days_between, local_date
 from .detection import DetectionRules, Issue, IssueKind, detect_issues
 from .escalation import Escalation, EscalationPolicy, escalate
-from .models import ROLE_LABELS, Account, Segment, Status
+from .models import ROLE_LABELS, Account, Role, Segment, Status
 
 
 class Tier(str, Enum):
@@ -54,15 +55,17 @@ class ScoredIssue:
 @dataclass(frozen=True)
 class AccountReview:
     account: Account
-    issues: tuple[ScoredIssue, ...]  # root-cause issues, highest score first
+    issues: tuple[ScoredIssue, ...]  # root-cause issues, most severe first (escalation level, then score)
     secondary: tuple[Issue, ...]  # dependency-blocked tasks reported under a root
     health_score: int
     health_band: str
     tier: Tier
     priority: float
     go_live_missed: bool
+    go_live_late_bdays: int
     n_tasks: int
     n_done: int
+    impacted_task_ids: tuple[str, ...]  # tasks held up by any issue, each counted once
 
 
 @dataclass(frozen=True)
@@ -74,6 +77,8 @@ class QueueItem:
 
 
 HEALTH_PENALTY = {IssueKind.BLOCKED: 14, IssueKind.NO_PROGRESS: 10, IssueKind.OVERDUE: 5}
+GO_LIVE_ACT_BDAYS = 5  # a missed go-live this many business days late is an SLA-level problem
+GO_LIVE_RED_BDAYS = 10
 
 
 def issue_score(issue: Issue, esc: Escalation, weights: QueueWeights) -> float:
@@ -81,16 +86,42 @@ def issue_score(issue: Issue, esc: Escalation, weights: QueueWeights) -> float:
     return weights.kind_weight(issue.kind) * (1 + esc.level) * impact
 
 
-def go_live_missed(account: Account, as_of: date) -> bool:
+def go_live_late_bdays(account: Account, as_of: date) -> int | None:
+    """Business days past the go-live target while first value is not done. None when there is no miss.
+
+    Independent of task issues: an account can miss go-live with every task recently updated.
+    """
     first_value = [t for t in account.tasks if t.key == "first_value"]
-    if not first_value:
-        return False  # no first-value task to miss
-    done = all(t.status is Status.DONE for t in first_value)
-    return as_of > account.go_live_target and not done
+    if not first_value or all(t.status is Status.DONE for t in first_value):
+        return None
+    if as_of <= account.go_live_target:
+        return None
+    return business_days_between(account.go_live_target, as_of)
 
 
-def health_band(score: int) -> str:
+def go_live_missed(account: Account, as_of: date) -> bool:
+    return go_live_late_bdays(account, as_of) is not None
+
+
+def band_from_score(score: int) -> str:
     return "green" if score >= 80 else "amber" if score >= 50 else "red"
+
+
+health_band = band_from_score  # kept for callers of the earlier name
+
+
+def band_with_severity(score: int, max_level: int, late_bdays: int | None) -> str:
+    """Health band: the score band, raised by severity so the band never contradicts the tier.
+
+    Level 4 (executive sponsor) is always red. A missed go-live 10 or more business days late is red.
+    Level 2 or 3, or any missed go-live, is at least amber. Otherwise the score decides.
+    """
+    base = band_from_score(score)
+    if max_level >= 4 or (late_bdays is not None and late_bdays >= GO_LIVE_RED_BDAYS):
+        return "red"
+    if (max_level >= 2 or late_bdays is not None) and base == "green":
+        return "amber"
+    return base
 
 
 def review_account(
@@ -101,42 +132,50 @@ def review_account(
     weights: QueueWeights = QueueWeights(),
 ) -> AccountReview:
     all_issues = detect_issues(account, as_of, rules)
-    roots = [i for i in all_issues if i.root_cause]
-    scored = []
-    for i in roots:
+    scored: list[ScoredIssue] = []
+    for i in (x for x in all_issues if x.root_cause):
         esc = escalate(i, account, policy)
         scored.append(ScoredIssue(i, esc, issue_score(i, esc, weights)))
-    scored.sort(key=lambda s: (-s.score, s.issue.task_id))
-    missed = go_live_missed(account, as_of)
-    penalty = sum(HEALTH_PENALTY[s.issue.kind] + 4 * s.escalation.level + 2 * min(len(s.issue.impacted_task_ids), 5) for s in scored) + (10 if missed else 0)
+    # Most severe first: the escalation level decides what to act on, the score breaks ties.
+    scored.sort(key=lambda s: (-s.escalation.level, -s.score, s.issue.task_id))
+    late = go_live_late_bdays(account, as_of)
+    missed = late is not None
+    max_level = max((s.escalation.level for s in scored), default=0)
+    penalty = sum(HEALTH_PENALTY[s.issue.kind] + 4 * s.escalation.level + 2 * min(len(s.issue.impacted_task_ids), 5) for s in scored)
+    if late is not None:
+        penalty += 10 + min(late, 10)
     health = max(0, 100 - penalty)
-    if not scored:
-        tier = Tier.OK
-    elif any(s.escalation.level >= 2 for s in scored):
+    if max_level >= 2 or (late is not None and late >= GO_LIVE_ACT_BDAYS):
         tier = Tier.ACT
-    else:
+    elif scored or missed:
         tier = Tier.WATCH
-    priority = weights.segment_weight(account.segment) * sum(s.score for s in scored)
-    if missed and scored:
-        priority += weights.go_live_missed_bonus
-    n_done = sum(t.status is Status.DONE for t in account.tasks)
+    else:
+        tier = Tier.OK
+    priority = weights.segment_weight(account.segment) * math.fsum(s.score for s in scored)
+    if late is not None:
+        priority += weights.segment_weight(account.segment) * weights.go_live_missed_bonus * (1 + min(late, 10) / 10)
+    order = {t.task_id: n for n, t in enumerate(account.tasks)}
+    impacted = sorted({t for s in scored for t in s.issue.impacted_task_ids}, key=order.__getitem__)
     return AccountReview(
         account=account,
         issues=tuple(scored),
         secondary=tuple(i for i in all_issues if not i.root_cause),
         health_score=health,
-        health_band=health_band(health),
+        health_band=band_with_severity(health, max_level, late),
         tier=tier,
         priority=round(priority, 6),
         go_live_missed=missed,
+        go_live_late_bdays=late or 0,
         n_tasks=len(account.tasks),
-        n_done=n_done,
+        n_done=sum(t.status is Status.DONE for t in account.tasks),
+        impacted_task_ids=tuple(impacted),
     )
 
 
 def headline(r: AccountReview) -> str:
+    late = f"go-live target missed by {_bd(r.go_live_late_bdays)}" if r.go_live_missed else ""
     if not r.issues:
-        return "No issues"
+        return late[0].upper() + late[1:] + "; first-value milestone not complete" if late else "No issues"
     top = r.issues[0]
     t = next(t for t in r.account.tasks if t.task_id == top.issue.task_id)
     n = len(top.issue.impacted_task_ids)
@@ -145,17 +184,33 @@ def headline(r: AccountReview) -> str:
         base += f", waiting on {ROLE_LABELS[t.blocker.waiting_on].lower()}"
     if n:
         base += f"; {n} downstream task{'s' if n != 1 else ''} held up"
+    if len(r.issues) > 1:
+        base += f"; {len(r.issues) - 1} more issue{'s' if len(r.issues) > 2 else ''}"
+    if late:
+        base += f"; {late}"
     return base
 
 
 def next_action(r: AccountReview) -> str:
-    if not r.issues:
-        return "None"
-    e = r.issues[0].escalation
-    if e.level == 0:
-        return "Watch; no action yet"
-    names = ", ".join(ROLE_LABELS[x] for x in e.recipients)
-    return f"{e.level_name}: notify {names}"
+    """The recommended action. A tier of ACT never reads as no action."""
+    if r.issues:
+        e = r.issues[0].escalation
+        if e.level == 0:
+            if r.tier is not Tier.OK and r.go_live_missed:
+                return "Account team: confirm the go-live plan (notify Customer success manager)"
+            return "Watch; no action yet"
+        names = ", ".join(ROLE_LABELS[x] for x in e.recipients)
+        return f"{e.level_name}: notify {names}"
+    if r.go_live_missed:
+        roles = [Role.CSM] + ([] if r.account.segment is Segment.SMB else [Role.ACCOUNT_EXEC])
+        if r.go_live_late_bdays >= GO_LIVE_RED_BDAYS:
+            roles.append(Role.ONBOARDING_MANAGER)
+        return "Account team: confirm the go-live plan (notify " + ", ".join(ROLE_LABELS[x] for x in roles) + ")"
+    return "None"
+
+
+def _bd(n: int) -> str:
+    return f"{n} business day{'' if n == 1 else 's'}"
 
 
 def _review_date(account: Account, as_of: date | datetime) -> date:

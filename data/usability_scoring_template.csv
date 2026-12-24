@@ -1,7 +1,7 @@
-participant_id,role,first_condition,baseline_set,workspace_set,baseline_found_account,baseline_root_cause_task,baseline_action_correct,baseline_seconds_to_resolve,baseline_review_seconds,baseline_review_flagged_accounts,baseline_seq_ease_1to7,workspace_found_account,workspace_root_cause_task,workspace_action_correct,workspace_seconds_to_resolve,workspace_review_seconds,workspace_review_flagged_accounts,workspace_seq_ease_1to7,facilitator_notes
-P01,csm,baseline,A,B,,,,,,,,,,,,,,,
-P02,implementation_engineer,workspace,A,B,,,,,,,,,,,,,,,
-P03,account_exec,baseline,B,A,,,,,,,,,,,,,,,
-P04,customer_admin,workspace,B,A,,,,,,,,,,,,,,,
-P05,security_reviewer,baseline,A,B,,,,,,,,,,,,,,,
-P06,onboarding_manager,workspace,A,B,,,,,,,,,,,,,,,
+participant_id,role,first_condition,baseline_set,workspace_set,baseline_found_account,baseline_root_cause_task,baseline_action_correct,baseline_seconds_to_action,baseline_blocker_removed,baseline_review_seconds,baseline_review_flagged_accounts,baseline_seq_ease_1to7,workspace_found_account,workspace_root_cause_task,workspace_action_correct,workspace_seconds_to_action,workspace_blocker_removed,workspace_review_seconds,workspace_review_flagged_accounts,workspace_seq_ease_1to7,facilitator_notes
+P01,csm,baseline,A,B,,,,,,,,,,,,,,,,,
+P02,implementation_engineer,workspace,A,B,,,,,,,,,,,,,,,,,
+P03,account_exec,baseline,B,A,,,,,,,,,,,,,,,,,
+P04,customer_admin,workspace,B,A,,,,,,,,,,,,,,,,,
+P05,security_reviewer,baseline,A,B,,,,,,,,,,,,,,,,,
+P06,onboarding_manager,workspace,A,B,,,,,,,,,,,,,,,,,

@@ -1,22 +1,37 @@
-"""SIMULATED walkthroughs: scripted personas drive the real views and engine to find and address the seeded blocker.
+"""SIMULATED walkthroughs: scripted personas drive the real views and engine to find and address the planted blocker.
 
-THIS IS NOT USER-TEST EVIDENCE. No human took part. The personas follow fixed scripts that I wrote, so
-the output shows whether the views contain what a person would need and how many navigation steps
-the scripted paths take. It cannot show whether real people would find the screens usable.
+THIS IS NOT USER-TEST EVIDENCE. No human took part. The personas follow fixed scripts, so the output shows whether the
+views carry what a person would need and how many screens the scripted paths take. It cannot show whether real people
+would find the screens usable.
 
-Pre-registered before the first run (not tuned afterwards):
-  * Task given to every persona: find the account that has been blocked longest on a security or SSO
-    item, name its root-cause task, and take one action available to the persona's role.
-  * Step budget: 40 steps. A persona that has not finished by then gives up and counts as a failure.
-  * A step is one screen opened or one action taken. Reading what is already on screen is free.
+Design, fixed before the first run of this version:
+  * Task for every persona: find the account that has been blocked longest on a security or SSO item, name its root-cause
+    task, and take one action available to the persona's role. The right answer is computed from the raw data (the oldest
+    blocked security or SSO task), not from the queue.
+  * Interfaces: "baseline" (account list, one task list per account, task detail) and "workspace" (review queue, issue detail).
+    Personas touch the data only through Session methods, which return what the screens show and count a screen per call.
+  * Policies, applied identically in both interfaces: "exhaustive" (examine every item, pick the oldest candidate),
+    "first_match" (stop at the first candidate) and "bounded" (examine at most 5 items, pick the oldest candidate).
+    An item is an account in the baseline and a queue row in the workspace.
+  * Personas differ only in the order they open accounts in the baseline (the workspace order is the queue's): by id, own
+    book first, integration stage first, ARR descending, oldest contract first. Names are fixed, not chosen from the seeded case.
+  * Customer admin is separate: authorised for a single account, so the search task does not apply; the task is to find and
+    act on what blocks that account.
+  * Step budget 40 screens (several budgets are reported). A persona that runs out gives up and fails.
+Outcomes are reported separately: account identified, root cause identified, action initiated, blocker removed, dependent work resumed.
+Only supplying the missing input removes a blocker, so internal personas can initiate an action but never remove it.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .actions import ActionKind, apply_action, blocker_addressed
-from .models import Account, Dataset, Role
+from .actions import ActionError, ActionKind, ActionRecord, apply_action, blocker_addressed
+from .checklist import TaskState, derive_states
+from .detection import detect_issues
+from .escalation import escalate
+from .generate import AES, CSMS
+from .models import Account, Dataset, Role, Status
 from .review import QueueItem
 from .views import (
     baseline_account_list,
@@ -29,34 +44,28 @@ from .views import (
 )
 
 STEP_BUDGET = 40
+BOUNDED_ITEMS = 5
 GOAL_CATEGORIES = frozenset({"security", "sso"})
 SIMULATION_LABEL = "SIMULATED: scripted personas, not human participants"
+POLICIES = ("exhaustive", "first_match", "bounded")
+INTERFACES = ("baseline", "workspace")
 
 
-@dataclass(frozen=True)
-class Persona:
-    persona_id: str
-    role: Role
-    scan_order: str  # baseline account order: by_id, own_first, integration_first, arr_desc, oldest_first
-    satisfice: bool  # baseline: stop at the first security or SSO blocker found
-    queue_depth: int  # workspace: how many queue rows are read before deciding
-    opens_checklist_first: bool
-    scope: str  # "all" or "own_account"
-    action: ActionKind
-    person: str = ""
+_QUEUE_CACHE: dict[int, tuple[Dataset, list[QueueItem]]] = {}
 
 
-@dataclass
-class Session:
-    """Counts steps and logs each screen opened. The persona only ever sees what the views return."""
+def _cached_queue(ds: Dataset) -> list[QueueItem]:
+    """The queue is a pure function of the dataset, so one run per dataset is enough."""
+    hit = _QUEUE_CACHE.get(id(ds))
+    if hit is not None and hit[0] is ds:
+        return hit[1]
+    q = workspace_queue(ds)
+    _QUEUE_CACHE[id(ds)] = (ds, q)
+    return q
 
-    budget: int = STEP_BUDGET
-    steps: list[tuple[str, str]] = field(default_factory=list)
 
-    def step(self, screen: str, target: str = "") -> None:
-        if len(self.steps) >= self.budget:
-            raise BudgetExceeded
-        self.steps.append((screen, target))
+class AccessDenied(PermissionError):
+    pass
 
 
 class BudgetExceeded(Exception):
@@ -64,169 +73,309 @@ class BudgetExceeded(Exception):
 
 
 @dataclass(frozen=True)
+class Persona:
+    persona_id: str
+    role: Role
+    scan_order: str  # baseline account order: by_id, own_first, integration_first, arr_desc, oldest_first
+    person: str = ""
+    authorized_accounts: frozenset[str] | None = None  # None means every account
+
+
+@dataclass
+class Session:
+    """One persona's run. Everything the persona sees comes from these methods; each screen costs one step."""
+
+    ds: Dataset
+    persona: Persona
+    budget: int = STEP_BUDGET
+    steps: list[tuple[str, str]] = field(default_factory=list)
+    rows_read: int = 0
+    records: list[ActionRecord] = field(default_factory=list)
+    _accounts: dict[str, Account] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        self._accounts = {a.account_id: a for a in self.ds.accounts}
+
+    # -- access control and counting --
+    def _auth(self, account_id: str) -> Account:
+        if self.persona.authorized_accounts is not None and account_id not in self.persona.authorized_accounts:
+            raise AccessDenied(f"{self.persona.persona_id} may not open {account_id}")
+        if account_id not in self._accounts:
+            raise KeyError(account_id)
+        return self._accounts[account_id]
+
+    def _visible_accounts(self) -> list[Account]:
+        auth = self.persona.authorized_accounts
+        return [a for a in self.ds.accounts if auth is None or a.account_id in auth]
+
+    def _step(self, screen: str, target: str = "") -> None:
+        if len(self.steps) >= self.budget:
+            raise BudgetExceeded
+        self.steps.append((screen, target))
+
+    def read(self, n: int = 1) -> None:
+        self.rows_read += n
+
+    # -- baseline screens --
+    def account_list(self) -> list[dict]:
+        self._step("account_list")
+        rows = baseline_account_list(self._visible_accounts())
+        return rows
+
+    def task_list(self, account_id: str) -> list[dict]:
+        a = self._auth(account_id)
+        self._step("task_list", account_id)
+        rows = baseline_task_list(a)
+        self.read(len(rows))
+        return rows
+
+    def task_detail(self, account_id: str, task_id: str) -> dict:
+        a = self._auth(account_id)
+        self._step("task_detail", task_id)
+        return baseline_task_detail(a, task_id)
+
+    # -- workspace screens --
+    def queue(self) -> tuple[list[dict], list[QueueItem]]:
+        self._step("review_queue")
+        auth = self.persona.authorized_accounts
+        items = [i for i in _cached_queue(self.ds) if auth is None or i.review.account.account_id in auth]
+        return queue_rows(items), items
+
+    def issue_detail(self, item: QueueItem) -> dict:
+        self._auth(item.review.account.account_id)
+        self._step("issue_detail", item.review.account.account_id)
+        return workspace_issue_detail(item)
+
+    def checklist(self) -> list:
+        self._step("role_checklist", self.persona.role.value)
+        return workspace_role_checklist(self.ds, self.persona.role, sorted(self.persona.authorized_accounts) if self.persona.authorized_accounts is not None else None)
+
+    # -- action (both interfaces) --
+    def act(self, account_id: str, task_id: str, kind: ActionKind) -> bool:
+        """Apply an action to the discovered task. Scored from the engine's own issue for that task, not from the queue."""
+        acct = self._auth(account_id)
+        self._step("action", f"{kind.value}:{task_id}")
+        issue = next((i for i in detect_issues(acct, self.ds.as_of) if i.task_id == task_id and i.root_cause), None)
+        if issue is None:
+            return False
+        esc = escalate(issue, acct)
+        try:
+            new_acct, rec = apply_action(acct, issue, esc, kind, self.persona.role, self.ds.as_of)
+        except ActionError:
+            return False
+        self._accounts[account_id] = new_acct
+        self.records.append(rec)
+        return True
+
+    def account_state(self, account_id: str) -> Account:
+        return self._accounts[account_id]
+
+
+def truth_task(ds: Dataset) -> tuple[str, str]:
+    """The right answer: the oldest blocked security or SSO task, from raw data. Ties break on task id."""
+    best = None
+    for a in ds.accounts:
+        for t in a.tasks:
+            if t.status is Status.BLOCKED and t.category in GOAL_CATEGORIES and t.blocker:
+                k = (t.blocker.since, t.task_id)
+                if best is None or k < best[0]:
+                    best = (k, a.account_id, t.task_id)
+    assert best is not None, "dataset has no blocked security or SSO task"
+    return best[1], best[2]
+
+
+def internal_personas() -> tuple[Persona, ...]:
+    """Five internal personas with fixed names. Nothing here depends on the seeded case."""
+    return (
+        Persona("P1", Role.CSM, "own_first", CSMS[0]),
+        Persona("P2", Role.IMPLEMENTATION, "integration_first"),
+        Persona("P3", Role.ACCOUNT_EXEC, "arr_desc", AES[0]),
+        Persona("P5", Role.SECURITY_REVIEWER, "by_id"),
+        Persona("P6", Role.ONBOARDING_MANAGER, "oldest_first"),
+    )
+
+
+def customer_admin_persona(account_id: str) -> Persona:
+    return Persona("P4", Role.CUSTOMER_ADMIN, "by_id", authorized_accounts=frozenset({account_id}))
+
+
+_ROLE_ACTION = {
+    Role.CSM: ActionKind.ESCALATE,
+    Role.IMPLEMENTATION: ActionKind.NUDGE_OWNER,
+    Role.ACCOUNT_EXEC: ActionKind.ESCALATE,
+    Role.SECURITY_REVIEWER: ActionKind.NUDGE_OWNER,
+    Role.ONBOARDING_MANAGER: ActionKind.ESCALATE,
+    Role.CUSTOMER_ADMIN: ActionKind.PROVIDE_INPUT,
+}
+
+
+def _order_accounts(p: Persona, rows: list[dict]) -> list[str]:
+    """Baseline order, from fields shown on the account list only."""
+    if p.scan_order == "by_id":
+        key = lambda r: r["account_id"]
+    elif p.scan_order == "own_first":
+        key = lambda r: (r["csm"] != p.person, r["account_id"])
+    elif p.scan_order == "integration_first":
+        key = lambda r: (r["stage"] != "Data and SSO integration", r["account_id"])
+    elif p.scan_order == "arr_desc":
+        key = lambda r: (-r["arr"], r["account_id"])
+    elif p.scan_order == "oldest_first":
+        key = lambda r: (r["contract_date"], r["account_id"])
+    else:
+        raise ValueError(p.scan_order)
+    return [r["account_id"] for r in sorted(rows, key=key)]
+
+
+@dataclass(frozen=True)
 class WalkResult:
     persona_id: str
     role: str
-    condition: str  # "baseline" or "workspace"
-    steps: int
+    interface: str
+    policy: str
+    screens: int
+    rows_read: int
+    first_correct_identification_step: int | None
     found_account: str
     found_task: str
-    root_cause_correct: bool
-    action_taken: str
-    addressed: bool
-    success: bool
+    account_identified: bool
+    root_cause_identified: bool
+    action_initiated: bool
+    blocker_removed: bool
+    dependent_work_resumed: bool
     gave_up: bool
     note: str
 
 
-def default_personas(ds: Dataset) -> tuple[Persona, ...]:
-    """Six personas, one per role. Internal personas are staff who are not on the seeded account's team."""
-    seeded = next(a for a in ds.accounts if a.account_id == ds.seeded.account_id)
-
-    def outsider(role: Role, pool: tuple[str, ...]) -> str:
-        return next(p for p in pool if p != seeded.team[role])
-
-    from .generate import AES, CSMS, IMPLS, SECS, MANAGER
-
-    return (
-        Persona("P1", Role.CSM, "own_first", False, 5, True, "all", ActionKind.ESCALATE, outsider(Role.CSM, CSMS)),
-        Persona("P2", Role.IMPLEMENTATION, "integration_first", True, 3, True, "all", ActionKind.NUDGE_OWNER, outsider(Role.IMPLEMENTATION, IMPLS)),
-        Persona("P3", Role.ACCOUNT_EXEC, "arr_desc", True, 5, False, "all", ActionKind.ESCALATE, outsider(Role.ACCOUNT_EXEC, AES)),
-        Persona("P4", Role.CUSTOMER_ADMIN, "by_id", False, 1, True, "own_account", ActionKind.PROVIDE_INPUT, seeded.name + " admin"),
-        Persona("P5", Role.SECURITY_REVIEWER, "by_id", False, 10, False, "all", ActionKind.NUDGE_OWNER, outsider(Role.SECURITY_REVIEWER, SECS)),
-        Persona("P6", Role.ONBOARDING_MANAGER, "oldest_first", True, 5, False, "all", ActionKind.ESCALATE, MANAGER),
-    )
+def _select(policy: str, candidates: list[tuple[str, str, str]]) -> tuple[str, str] | None:
+    """candidates are (since_iso, account_id, task_id). Oldest wins; ties break on task id."""
+    if not candidates:
+        return None
+    _s, a, t = min(candidates, key=lambda c: (c[0], c[2]))
+    return a, t
 
 
-def _scan_order(p: Persona, accounts: list[Account]) -> list[Account]:
-    if p.scan_order == "by_id":
-        return sorted(accounts, key=lambda a: a.account_id)
-    if p.scan_order == "own_first":
-        own = [a for a in accounts if p.person in a.team.values()]
-        rest = [a for a in accounts if a not in own]
-        return sorted(own, key=lambda a: a.account_id) + sorted(rest, key=lambda a: a.account_id)
-    if p.scan_order == "integration_first":
-        from .models import Stage
-        from .checklist import current_stage
-
-        first = [a for a in accounts if current_stage(a) is Stage.INTEGRATION]
-        rest = [a for a in accounts if a not in first]
-        return sorted(first, key=lambda a: a.account_id) + sorted(rest, key=lambda a: a.account_id)
-    if p.scan_order == "arr_desc":
-        return sorted(accounts, key=lambda a: (-a.arr, a.account_id))
-    if p.scan_order == "oldest_first":
-        return sorted(accounts, key=lambda a: (a.contract_date, a.account_id))
-    raise ValueError(p.scan_order)
-
-
-def _finish(
-    ds: Dataset, p: Persona, condition: str, session: Session, found: tuple[str, str] | None, gave_up: bool, note: str
-) -> WalkResult:
-    target = ds.seeded
-    account_id, task_id = found if found else ("", "")
-    correct = found == (target.account_id, target.task_id)
-    taken, addressed = "none", False
-    if found and not gave_up:
-        acct = next(a for a in ds.accounts if a.account_id == account_id)
-        item = _queue_item_for(ds, account_id)
-        issue = item.review.issues[0].issue if item.review.issues else None
-        if issue is not None and issue.task_id == task_id:
-            # The baseline has no escalation ladder, so a persona there can only message the owner by hand
-            # (or, for the customer admin, supply the input). The workspace persona uses its scripted action.
-            kind = p.action if condition == "workspace" or p.action is ActionKind.PROVIDE_INPUT else ActionKind.NUDGE_OWNER
-            new_acct, rec = apply_action(acct, issue, item.review.issues[0].escalation, kind, p.role, ds.as_of)
-            taken = kind.value
-            addressed = blocker_addressed(new_acct, issue, [rec])
-    return WalkResult(
-        persona_id=p.persona_id,
-        role=p.role.value,
-        condition=condition,
-        steps=len(session.steps),
-        found_account=account_id,
-        found_task=task_id,
-        root_cause_correct=correct,
-        action_taken=taken,
-        addressed=addressed,
-        success=bool(correct and addressed and not gave_up),
-        gave_up=gave_up,
-        note=note,
-    )
-
-
-def _queue_item_for(ds: Dataset, account_id: str) -> QueueItem:
-    return next(i for i in workspace_queue(ds) if i.review.account.account_id == account_id)
-
-
-def walk_baseline(ds: Dataset, p: Persona, budget: int = STEP_BUDGET) -> WalkResult:
-    """Manual workflow: open the account list, then each account's task list, then details of candidates."""
-    s = Session(budget)
-    candidates: list[tuple[str, str, str]] = []  # (since, account_id, task_id)
-    try:
-        if p.scope == "own_account":
-            account = next(a for a in ds.accounts if a.account_id == ds.seeded.account_id)
-            accounts = [account]
-        else:
-            s.step("account_list")
-            rows = baseline_account_list(ds.accounts)
-            by_id = {a.account_id: a for a in ds.accounts}
-            accounts = _scan_order(p, [by_id[r["account_id"]] for r in rows])
-        for a in accounts:
-            s.step("task_list", a.account_id)
-            stop = False
-            for row in baseline_task_list(a):
-                if row["status"] == "blocked" and row["category"] in GOAL_CATEGORIES:
-                    s.step("task_detail", row["task_id"])
-                    d = baseline_task_detail(a, row["task_id"])
-                    candidates.append((d["blocked_since"], a.account_id, row["task_id"]))
-                    stop = p.satisfice
-            if stop:
+def _search(s: Session, interface: str, policy: str) -> tuple[tuple[str, str] | None, str]:
+    """One search loop for both interfaces. Only how an item is opened and read differs."""
+    p = s.persona
+    candidates: list[tuple[str, str, str]] = []
+    limit = BOUNDED_ITEMS if policy == "bounded" else None
+    examined = 0
+    if interface == "baseline":
+        rows = s.account_list()
+        for acct_id in _order_accounts(p, rows):
+            if limit is not None and examined >= limit:
                 break
-        if not candidates:
-            return _finish(ds, p, "baseline", s, None, False, "no security or SSO blocker found")
-        _since, acct_id, task_id = min(candidates)  # earliest start date = longest blocked
-        s.step("action", p.role.value)
-        note = "stopped at first match" if p.satisfice and len(candidates) >= 1 else f"compared {len(candidates)} candidate(s)"
-        return _finish(ds, p, "baseline", s, (acct_id, task_id), False, note)
-    except BudgetExceeded:
-        return _finish(ds, p, "baseline", s, None, True, f"gave up after {budget} steps")
+            examined += 1
+            for r in s.task_list(acct_id):
+                if r["status"] == "blocked" and r["category"] in GOAL_CATEGORIES:
+                    d = s.task_detail(acct_id, r["task_id"])
+                    candidates.append((d["blocked_since"], acct_id, r["task_id"]))
+            if policy == "first_match" and candidates:
+                break
+    else:
+        rows, items = s.queue()
+        by_acct = {i.review.account.account_id: i for i in items}
+        for r in rows:
+            if limit is not None and examined >= limit:
+                break
+            examined += 1
+            s.read(1)
+            if r["category"] in GOAL_CATEGORIES and r["issue_kind"] == "blocked":
+                d = s.issue_detail(by_acct[r["account_id"]])
+                candidates.append((d["blocked_since"], r["account_id"], d["task_id"]))
+                if policy == "first_match":
+                    break
+    return _select(policy, candidates), f"examined {examined} item(s), {len(candidates)} candidate(s)"
 
 
-def walk_workspace(ds: Dataset, p: Persona, budget: int = STEP_BUDGET) -> WalkResult:
-    """Workspace workflow: role checklist and/or review queue, then issue detail, then one action."""
-    s = Session(budget)
+def _first_identification(s: Session, truth: tuple[str, str]) -> int | None:
+    for n, (screen, target) in enumerate(s.steps, start=1):
+        if screen == "task_detail" and target == truth[1]:
+            return n
+        if screen == "issue_detail" and target == truth[0]:
+            return n
+    return None
+
+
+def _outcomes(s: Session, found: tuple[str, str] | None, truth: tuple[str, str], gave_up: bool, interface: str, policy: str, note: str, ident_step: int | None = None) -> WalkResult:
+    acct_ok = found is not None and found[0] == truth[0]
+    task_ok = found is not None and found == truth
+    action_ok = removed = resumed = False
+    if found and task_ok and not gave_up:
+        acct = next(a for a in s.ds.accounts if a.account_id == found[0])
+        impeded = [t for t, v in derive_states(acct.tasks).items() if v in (TaskState.WAITING, TaskState.WAITING_ON_BLOCKED)]
+        action_ok = s.act(found[0], found[1], _ROLE_ACTION[s.persona.role])
+        after_acct = s.account_state(found[0])
+        issue = next((i for i in detect_issues(acct, s.ds.as_of) if i.task_id == found[1] and i.root_cause), None)
+        action_ok = action_ok and issue is not None and blocker_addressed(after_acct, issue, s.records)
+        t = next(t for t in after_acct.tasks if t.task_id == found[1])
+        removed = t.status is not Status.BLOCKED
+        now = derive_states(after_acct.tasks)
+        # Work resumes only when a previously waiting task becomes actionable. Supplying the input restarts the
+        # blocked task itself; downstream tasks stay waiting until it completes, which this harness does not simulate.
+        resumed = any(now[t] in (TaskState.READY, TaskState.IN_PROGRESS) for t in impeded)
+    elif found and not gave_up:
+        s.act(found[0], found[1], _ROLE_ACTION[s.persona.role])  # an action on the wrong target still costs a screen
+    return WalkResult(
+        persona_id=s.persona.persona_id, role=s.persona.role.value, interface=interface, policy=policy,
+        screens=len(s.steps), rows_read=s.rows_read, first_correct_identification_step=ident_step if ident_step is not None else _first_identification(s, truth),
+        found_account=found[0] if found else "", found_task=found[1] if found else "", account_identified=acct_ok,
+        root_cause_identified=task_ok, action_initiated=action_ok, blocker_removed=removed, dependent_work_resumed=resumed,
+        gave_up=gave_up, note=note,
+    )
+
+
+def walk(ds: Dataset, persona: Persona, interface: str, policy: str, budget: int = STEP_BUDGET) -> WalkResult:
+    """One internal persona, one interface, one policy."""
+    if interface not in INTERFACES or policy not in POLICIES:
+        raise ValueError((interface, policy))
+    s = Session(ds, persona, budget)
+    truth = truth_task(ds)
     try:
-        if p.scope == "own_account" or p.opens_checklist_first:
-            s.step("role_checklist", p.role.value)
-            scope = [ds.seeded.account_id] if p.scope == "own_account" else None
-            items = workspace_role_checklist(ds, p.role, scope)
-            own = [i for i in items if i.state.value == "blocked" and i.category in GOAL_CATEGORIES]
-            if p.scope == "own_account" and own:
-                s.step("action", p.role.value)
-                return _finish(ds, p, "workspace", s, (own[0].account_id, own[0].task_id), False, "found on own checklist")
-        s.step("review_queue")
-        queue = workspace_queue(ds)
-        rows = queue_rows(queue)[: p.queue_depth]
-        cands = [r for r in rows if r["category"] in GOAL_CATEGORIES and r["issue_kind"] == "blocked"]
-        if not cands:
-            return _finish(ds, p, "workspace", s, None, False, f"no security or SSO blocker in top {p.queue_depth}")
-        best: tuple[int, str, str] | None = None
-        for r in cands:
-            item = next(i for i in queue if i.review.account.account_id == r["account_id"])
-            s.step("issue_detail", r["account_id"])
-            d = workspace_issue_detail(item)
-            if best is None or d["age_bdays"] > best[0]:
-                best = (d["age_bdays"], r["account_id"], d["task_id"])
-        assert best is not None
-        s.step("action", p.role.value)
-        return _finish(ds, p, "workspace", s, (best[1], best[2]), False, f"checked {len(cands)} candidate(s) in top {p.queue_depth}")
+        found, note = _search(s, interface, policy)
+        if found is None:
+            return _outcomes(s, None, truth, False, interface, policy, note + "; no candidate found")
+        return _outcomes(s, found, truth, False, interface, policy, note)
     except BudgetExceeded:
-        return _finish(ds, p, "workspace", s, None, True, f"gave up after {budget} steps")
+        return _outcomes(s, None, truth, True, interface, policy, f"gave up after {budget} screens")
 
 
-def run_walkthroughs(ds: Dataset, budget: int = STEP_BUDGET, personas: tuple[Persona, ...] | None = None) -> list[WalkResult]:
-    ps = personas or default_personas(ds)
+def walk_customer_admin(ds: Dataset, interface: str, budget: int = STEP_BUDGET) -> WalkResult:
+    """The customer admin of the planted account: find what blocks the account and supply the missing input.
+
+    The admin is authorised for one account only. The persona is the admin of the right account by the design of
+    this role's task, so its numbers say nothing about finding a blocker among many accounts.
+    """
+    truth = truth_task(ds)
+    p = customer_admin_persona(truth[0])
+    s = Session(ds, p, budget)
+    try:
+        found: tuple[str, str] | None = None
+        ident: int | None = None
+        if interface == "baseline":
+            for r in s.task_list(truth[0]):
+                if r["status"] == "blocked" and r["category"] in GOAL_CATEGORIES:
+                    s.task_detail(truth[0], r["task_id"])
+                    found = (truth[0], r["task_id"])
+                    break
+        else:
+            for it in s.checklist():
+                s.read(1)
+                if it.state is TaskState.BLOCKED and it.category in GOAL_CATEGORIES:
+                    found = (it.account_id, it.task_id)
+                    ident = len(s.steps)  # the checklist itself shows the item and its reason
+                    break
+        return _outcomes(s, found, truth, False, interface, "own_account", "scoped to one account", ident)
+    except BudgetExceeded:
+        return _outcomes(s, None, truth, True, interface, "own_account", f"gave up after {budget} screens")
+
+
+def run_walkthroughs(ds: Dataset, budget: int = STEP_BUDGET) -> list[WalkResult]:
     out: list[WalkResult] = []
-    for p in ps:
-        out.append(walk_baseline(ds, p, budget))
-        out.append(walk_workspace(ds, p, budget))
+    for persona in internal_personas():
+        for policy in POLICIES:
+            for interface in INTERFACES:
+                out.append(walk(ds, persona, interface, policy, budget))
+    for interface in INTERFACES:
+        out.append(walk_customer_admin(ds, interface, budget))
     return out

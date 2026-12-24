@@ -1,55 +1,62 @@
-# Review-time cost model
+# Review-time cost model: a conditional feasibility analysis
 
-This is a **model with assumptions I chose**, not a measurement. Nobody has timed a reviewer. It exists to show what the 25% target depends on, and where it would fail. Code: `onboardws/timemodel.py`. Outputs: `evaluation/review_time_*.csv` and the two SVG charts.
+This is a **model with assumptions I chose**, not a measurement. Nobody has timed a reviewer. It asks under which assumptions a ranked review queue would beat a manual scan by 25%, and where it fails. The **break-even points and failure boundary are the primary results**; the nominal reduction is one point inside them. Code: `onboardws/timemodel.py`. Outputs: `evaluation/review_time_*.csv` and three SVG charts.
 
-## Definitions
+The first version of this project used a model in which rank did nothing (a shuffled queue gave the same time) and the saving was built into one structural assumption. Its 67.8% headline is withdrawn. This model is rank-aware and runs on the 40 hard portfolios (`docs/hard_set_rubric.md`), using the engine's real flags, so missed and false flags are part of every number.
 
-Seconds of reviewer time for one review cycle over all accounts.
+## Conditions
 
-**Baseline (manual scan).** For each account: open it, read every task row, and investigate each account that has an issue.
+Applied to the same portfolio of 25 accounts:
+
+| | Condition | What the reviewer does |
+|---|---|---|
+| A | Manual scan | Opens accounts in id order, reads every task row, investigates what looks wrong |
+| B | Unranked flagged list | Sees the engine's flags, in id order (a filter only); glances at unflagged accounts and re-checks a share of them |
+| C | Ranked flagged list | As B, in queue-rank order |
+| D | Ranked list with summaries | As C, and each investigation costs `investigate_factor` times the manual cost because the cause is already summarised |
 
 ```
-B = sum over accounts [ open_s + n_tasks * scan_s + n_issues * investigate_s ]
+manual(account)   = open_s + n_tasks * scan_s + investigate_s * (visible + p_hidden * hidden + benign_share * look-alikes)
+flagged account   = triage_s + n_engine_issues * investigate_s * f        (f = 1 for B and C, investigate_factor for D)
+unflagged account = glance_s + spot_check * manual(account)
+B, C, D also pay queue_load_s once.
 ```
 
-**Workspace (prioritised queue).** Load the queue once. Triage each flagged account from its summary. Spend a fraction of the baseline investigation time per issue, because the cause is already summarised. Glance at each unflagged account. Spot-check a share of unflagged accounts the baseline way, because reviewers may not trust the queue at first.
+A critical account the engine leaves unflagged is found only through a spot-check. In the manual scan an issue that a status and due-date list does not show (a stall, a missed go-live) is noticed with probability `p_hidden`, and benign look-alikes cost `benign_share` of an investigation.
 
-```
-W = queue_load_s
-  + sum over flagged accounts   [ triage_s + n_issues * investigate_s * investigate_factor ]
-  + sum over unflagged accounts [ glance_s + spot_check * (open_s + n_tasks * scan_s) ]
-```
+## Outcomes
 
-**Modelled reduction** = `1 - W / B`. Target: 25% or more.
+Per condition: total review time; expected time to the first critical account found (an account never found counts as the full review time); the expected share of critical accounts found within 10 minutes, within 20 minutes, and overall. The full target is: D's total time at least 25% below A **and** critical accounts found overall no lower than in A.
 
-`n_tasks`, `n_issues` and the flagged flag come from the real engine run on the 25 accounts. An account is flagged when it has at least one root-cause issue (tier act or watch).
-
-## Assumptions
+## Assumptions (none comes from observation)
 
 | Parameter | Meaning | Low | Nominal | High |
 |---|---|---|---|---|
 | `open_s` | Open one account from the list | 10 | 20 | 40 |
 | `scan_s` | Read one task row | 2 | 4 | 8 |
-| `investigate_s` | Open a flagged task and work out what is wrong, manual | 45 | 90 | 180 |
+| `investigate_s` | Open a flagged task and work out what is wrong, manually | 45 | 90 | 180 |
 | `queue_load_s` | Load and read the top of the queue, once | 5 | 10 | 30 |
 | `triage_s` | Read a flagged account's row and summary | 15 | 30 | 90 |
-| `investigate_factor` | Share of the manual investigation still needed | 0.3 | 0.6 | 1.0 |
+| `investigate_factor` | Share of manual investigation still needed (may exceed 1: a summary that costs more than looking) | 0.3 | 0.6 | 1.5 |
 | `glance_s` | Read an unflagged row | 1 | 2 | 5 |
-| `spot_check` | Share of unflagged accounts re-checked manually | 0.0 | 0.10 | 0.5 |
+| `spot_check` | Share of unflagged accounts re-checked manually (up to 100%) | 0.0 | 0.10 | 1.0 |
+| `p_hidden` | Chance a manual reviewer notices an issue that status and due dates do not show | 0.0 | 0.3 | 1.0 |
+| `benign_share` | Share of benign look-alikes a manual reviewer investigates | 0.0 | 0.5 | 1.0 |
 
-None of these comes from observation. The ranges were set before the first run and have not changed.
+Parameters are validated at construction (no negative costs, shares between 0 and 1). The ranges were set and widened while I looked at exploratory output, so they are not predefined against the results; see section 5 of the report.
 
 ## Analyses
 
-- **Nominal** value of the reduction.
-- **Monte Carlo**: all eight parameters drawn together from triangular distributions over the ranges above, resampling the 25 accounts with replacement each draw (5,000 draws, seed 1). The spread mixes assumption uncertainty with account-mix uncertainty. The share of draws above 25% is a statement about my ranges, not about reality.
-- **One-at-a-time sensitivity** (tornado): each parameter at its low and high value, the rest nominal.
-- **Break-even**: the value of a parameter at which the reduction equals exactly 25%, found by bisection.
-- **Flagged share sweep**: the reduction if 20% to 100% of accounts carried issues instead of 28%.
-- **Stress scenarios**, including full re-scanning of unflagged accounts and an adversarial corner (baseline costs low, workspace costs high), where the workspace loses.
+- **Break-even** for each assumption on its own: the value at which D's reduction is exactly 25%, by bisection, or "none" if it never crosses inside the range.
+- **Failure boundary:** a grid of `spot_check` (0 to 100%) by `investigate_factor` (0 to 1.5) showing where the full target holds (`review_time_failure_boundary.svg`).
+- **Correlated distrust:** spot-checking, summary cost and triage time rise together with a single parameter tau from 0 to 1; the tau at which the reduction falls to 25% is reported.
+- **Detection errors:** the engine's flags degraded further by a miss rate and a false-flag rate.
+- **Rank effect:** the same flags with the queue order scrambled.
+- **Joint draws:** all ten assumptions drawn together from triangular distributions, portfolios resampled each draw. The share of draws meeting the target describes my ranges, not reality.
+- **One-at-a-time sensitivity** (tornado) and named stress cases, including the adversarial corner.
 
 ## What the model cannot say
 
-- It treats both workflows as finding the same issues. In the baseline task list a stalled task shows no signal, so a real manual review may miss issues and be faster and less accurate. The human test checks accuracy with a guard.
-- Savings come from skipping the scan of unflagged accounts. If the real portfolio has many flagged accounts, or reviewers re-scan, the saving shrinks (see the sweep). The break-even for re-scanning is the main risk to the target.
-- It ignores learning time, acting on issues, interruptions, and the cost of a wrong queue.
+- Learning time, acting on issues, interruptions, how real reviewers react to a queue they find wrong, and whether the rubric's idea of "critical" matches an operator's.
+- A higher miss rate raises the modelled reduction because there is less to review; the cost appears in the share of critical accounts found, which is why that is part of the target.
+- Savings come mainly from not scanning unflagged accounts. Reviewers who re-check them (spot-check near 100%) or who distrust the summaries remove the saving.

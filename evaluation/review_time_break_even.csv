@@ -1,0 +1,11 @@
+parameter,low,nominal,high,break_even
+open_s,10,20,40,none
+scan_s,2,4,8,none
+investigate_s,45,90,180,none
+queue_load_s,5,10,30,none
+triage_s,15,30,90,85.2436
+investigate_factor,0.3000,0.6000,1.5000,1.1717
+glance_s,1,2,5,none
+spot_check,0.0000,0.1000,1.0000,none
+p_hidden,0.0000,0.3000,1.0000,none
+benign_share,0.0000,0.5000,1.0000,none

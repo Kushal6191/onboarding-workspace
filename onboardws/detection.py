@@ -7,8 +7,8 @@ from datetime import date
 from enum import Enum
 
 from .calendar_utils import business_days_between
-from .checklist import TaskState, derive_states, downstream, index_tasks
-from .models import Account, Role, Status
+from .checklist import TaskState, derive_states, impeded_downstream, index_tasks, ready_since
+from .models import Account, Role, Status, Task
 
 
 class IssueKind(str, Enum):
@@ -16,6 +16,9 @@ class IssueKind(str, Enum):
     NO_PROGRESS = "no_progress"  # actionable task with no update for N business days
     OVERDUE = "overdue"  # actionable task past its due date by the grace period, still moving
     DEPENDENCY_BLOCKED = "dependency_blocked"  # waiting task past due because an upstream task has an issue
+
+
+KIND_RANK = {IssueKind.BLOCKED: 0, IssueKind.NO_PROGRESS: 1, IssueKind.OVERDUE: 2, IssueKind.DEPENDENCY_BLOCKED: 3}
 
 
 @dataclass(frozen=True)
@@ -34,125 +37,164 @@ class DetectionRules:
 class Issue:
     account_id: str
     task_id: str
-    kind: IssueKind
+    kind: IssueKind  # primary kind, for display
     reasons: tuple[str, ...]
-    age_bdays: int
+    age_bdays: int  # age of the primary clock, for display
     owner_role: Role
     owner_name: str
     actor_role: Role  # the role that has to act next (the blocker's waiting_on role, else the owner)
-    root_cause: bool  # False for DEPENDENCY_BLOCKED, which is reported under its root
-    upstream_task_id: str | None  # for DEPENDENCY_BLOCKED, the nearest upstream issue task
-    impacted_task_ids: tuple[str, ...]  # open tasks downstream of this one (root issues only)
+    root_cause: bool  # False for DEPENDENCY_BLOCKED, which is reported under its roots
+    upstream_task_id: str | None  # for DEPENDENCY_BLOCKED, the primary upstream root
+    impacted_task_ids: tuple[str, ...]  # open tasks held up by this one (root issues only)
     detail: str
+    # Every clock that is running, in business days. Escalation uses the worst of them, so an issue
+    # cannot de-escalate because its primary kind changed.
+    blocked_bdays: int = 0
+    idle_bdays: int = 0
+    late_bdays: int = 0
+    upstream_task_ids: tuple[str, ...] = ()  # all nearest upstream roots, primary first
 
 
 def _bd(n: int) -> str:
     return f"{n} business day{'' if n == 1 else 's'}"
 
 
+def _stale_status(task: Task, by_id: dict[str, Task], dependents_of: dict[str, list[Task]]) -> bool:
+    """A task still shown as open although work that depends on it has started or finished."""
+    return any(c.status in (Status.DONE, Status.IN_PROGRESS) for c in dependents_of.get(task.task_id, []))
+
+
 def detect_issues(account: Account, as_of: date, rules: DetectionRules = DetectionRules()) -> list[Issue]:
-    """All issues on an account, root causes first by age.
+    """All issues on an account, root causes first by severity.
 
     Rules:
       1. BLOCKED: status is blocked. Age counts from the blocker's start date.
-      2. NO_PROGRESS: the task is ready or in progress and last_update is at least no_progress_days old.
-      3. OVERDUE: the task is ready or in progress and at least overdue_grace_days past due. When it is
-         also stalled, one NO_PROGRESS issue carries both reasons.
-      4. DEPENDENCY_BLOCKED: the task is waiting, at least overdue_grace_days past due, and an open
-         ancestor has a root issue. It is reported under that root rather than escalated separately.
+      2. NO_PROGRESS: the task is ready or in progress and has had no update for at least no_progress_days
+         since the later of its last update and the day it became actionable (its dependencies completed).
+      3. OVERDUE: the task is ready or in progress and at least overdue_grace_days past its (extended) due date,
+         counted from the later of that date and the day it became actionable. When it is also stalled, one
+         NO_PROGRESS issue carries both reasons.
+      4. DEPENDENCY_BLOCKED: the task is waiting, at least overdue_grace_days past due, and an open ancestor has a
+         root issue. It is reported under those roots rather than escalated separately.
+    Benign exceptions produce no issue: a customer-requested pause that has not ended, and a status that is stale
+    because work depending on the task has already started or finished.
     A task produces at most one issue.
     """
     by_id = index_tasks(account.tasks)
     states = derive_states(account.tasks)
+    dependents_of: dict[str, list[Task]] = {t.task_id: [] for t in account.tasks}
+    for t in account.tasks:
+        for d in t.depends_on:
+            dependents_of[d].append(t)
     roots: dict[str, Issue] = {}
 
     for t in account.tasks:
         st = states[t.task_id]
         if st is TaskState.DONE:
             continue
+        if t.paused_until is not None and as_of <= t.paused_until:
+            continue
+        if _stale_status(t, by_id, dependents_of):
+            continue
+        blocked = idle = late = 0
         reasons: tuple[str, ...]
         if st is TaskState.BLOCKED:
             since = t.blocker.since if t.blocker else t.last_update
-            age = business_days_between(since, as_of)
+            blocked = business_days_between(since, as_of)
             actor = t.blocker.waiting_on if t.blocker else t.owner_role
             reason = t.blocker.reason if t.blocker else "marked blocked without a reason"
-            kind, reasons, detail = IssueKind.BLOCKED, (f"blocked for {_bd(age)}",), reason
+            kind, reasons, detail, age = IssueKind.BLOCKED, (f"blocked for {_bd(blocked)}",), reason, blocked
         elif st in (TaskState.READY, TaskState.IN_PROGRESS):
-            idle = business_days_between(t.last_update, as_of)
-            late = business_days_between(t.due, as_of)
-            reasons_l: list[str] = []
+            rs = ready_since(t, by_id)
+            idle_from = max(t.last_update, rs) if rs else t.last_update
+            late_from = max(t.effective_due, rs) if rs else t.effective_due
+            idle = business_days_between(idle_from, as_of)
+            late = business_days_between(late_from, as_of)
+            rl: list[str] = []
             if idle >= rules.no_progress_days:
-                reasons_l.append(f"no update for {_bd(idle)}")
+                rl.append(f"no update for {_bd(idle)}")
             if late >= rules.overdue_grace_days:
-                reasons_l.append(f"{_bd(late)} past due")
-            if not reasons_l:
+                rl.append(f"{_bd(late)} past due")
+            if not rl:
                 continue
-            kind = IssueKind.NO_PROGRESS if idle >= rules.no_progress_days else IssueKind.OVERDUE
-            age = idle if kind is IssueKind.NO_PROGRESS else late
-            reasons, actor = tuple(reasons_l), t.owner_role  # noqa: F841
-            detail = f"{t.title}: " + ", ".join(reasons_l)
+            stalled = idle >= rules.no_progress_days
+            kind = IssueKind.NO_PROGRESS if stalled else IssueKind.OVERDUE
+            age = idle if stalled else late
+            reasons, actor = tuple(rl), t.owner_role
+            detail = f"{t.title}: " + ", ".join(rl)
+            if not stalled:
+                idle = 0  # below threshold: not a running clock
+            if late < rules.overdue_grace_days:
+                late = 0
         else:
             continue
-        impacted = tuple(downstream(account.tasks, t.task_id))
         roots[t.task_id] = Issue(
             account_id=account.account_id,
             task_id=t.task_id,
             kind=kind,
-            reasons=tuple(reasons),
+            reasons=reasons,
             age_bdays=age,
             owner_role=t.owner_role,
             owner_name=t.owner_name,
             actor_role=actor,
             root_cause=True,
             upstream_task_id=None,
-            impacted_task_ids=impacted,
+            impacted_task_ids=tuple(impeded_downstream(account.tasks, t.task_id)),
             detail=detail,
+            blocked_bdays=blocked,
+            idle_bdays=idle,
+            late_bdays=late,
         )
 
     issues = list(roots.values())
     for t in account.tasks:
         if states[t.task_id] not in (TaskState.WAITING, TaskState.WAITING_ON_BLOCKED):
             continue
-        late = business_days_between(t.due, as_of)
+        late = business_days_between(t.effective_due, as_of)
         if late < rules.overdue_grace_days:
             continue
-        up = _nearest_root_ancestor(t.task_id, by_id, roots)
-        if up is None:
+        ups = _root_ancestors(t.task_id, by_id, roots)
+        if not ups:
             continue
+        primary = ups[0]
         issues.append(
             Issue(
                 account_id=account.account_id,
                 task_id=t.task_id,
                 kind=IssueKind.DEPENDENCY_BLOCKED,
-                reasons=(f"{_bd(late)} past due, waiting on {by_id[up].title}",),
-                age_bdays=roots[up].age_bdays,
+                reasons=(f"{_bd(late)} past due, waiting on {by_id[primary].title}",),
+                age_bdays=roots[primary].age_bdays,
                 owner_role=t.owner_role,
                 owner_name=t.owner_name,
-                actor_role=roots[up].actor_role,
+                actor_role=roots[primary].actor_role,
                 root_cause=False,
-                upstream_task_id=up,
+                upstream_task_id=primary,
                 impacted_task_ids=(),
-                detail=f"{t.title} is waiting on {by_id[up].title}",
+                detail=f"{t.title} is waiting on {by_id[primary].title}",
+                upstream_task_ids=tuple(ups),
             )
         )
-    issues.sort(key=lambda i: (not i.root_cause, -i.age_bdays, i.task_id))
+    issues.sort(key=lambda i: (not i.root_cause, KIND_RANK[i.kind], -i.age_bdays, i.task_id))
     return issues
 
 
-def _nearest_root_ancestor(task_id: str, by_id: dict, roots: dict[str, Issue]) -> str | None:
-    """Breadth-first search upstream for the closest task that has a root issue."""
-    frontier = list(by_id[task_id].depends_on)
+def _root_ancestors(task_id: str, by_id: dict[str, Task], roots: dict[str, Issue]) -> list[str]:
+    """Every nearest upstream task that has a root issue, most severe first.
+
+    The walk goes upstream through open tasks and stops at the first root on each path. Severity order is
+    blocked before stalled before overdue, then older first, then task id.
+    """
+    found: set[str] = set()
     seen: set[str] = set()
-    while frontier:
-        nxt: list[str] = []
-        hits = sorted(d for d in frontier if d in roots)
-        if hits:
-            return hits[0]
-        for d in frontier:
-            if d in seen:
-                continue
-            seen.add(d)
-            if by_id[d].status is not Status.DONE:
-                nxt.extend(by_id[d].depends_on)
-        frontier = nxt
-    return None
+    stack = list(by_id[task_id].depends_on)
+    while stack:
+        d = stack.pop()
+        if d in seen:
+            continue
+        seen.add(d)
+        if d in roots:
+            found.add(d)
+            continue
+        if by_id[d].status is not Status.DONE:
+            stack.extend(by_id[d].depends_on)
+    return sorted(found, key=lambda r: (KIND_RANK[roots[r].kind], -roots[r].age_bdays, r))

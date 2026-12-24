@@ -25,20 +25,20 @@
     },
     {
       "fields": {
-        "description": "Account: Kestrel Robotics (ACC-005, mid_market, ARR $115,000)\nTask: Schedule kickoff call (ACC-005/kickoff_sched)\nIssue: no_progress; no update for 6 business days, 21 business days past due\nCause: no blocker recorded\nAction needed from: Customer success manager\nEscalation level 2 (Account team (SLA breach)); SLA breached\nNotify: Customer success manager, Account executive\nDownstream tasks held up: 10\nSynthetic data from the onboarding-workspace project.",
-        "duedate": "2026-11-05",
+        "description": "Account: Kestrel Robotics (ACC-005, mid_market, ARR $115,000)\nTask: Schedule kickoff call (ACC-005/kickoff_sched)\nIssue: no_progress; no update for 6 business days, 21 business days past due\nCause: no blocker recorded\nAction needed from: Customer success manager\nEscalation level 3 (Onboarding manager); SLA breached\nNotify: Customer success manager, Account executive, Onboarding manager\nDownstream tasks held up: 10\nSynthetic data from the onboarding-workspace project.",
+        "duedate": "2026-11-04",
         "issuetype": {
           "name": "Task"
         },
         "labels": [
           "onboarding-escalation",
-          "level-2",
+          "level-3",
           "no-progress",
           "kickoff",
           "mid-market"
         ],
         "priority": {
-          "name": "Medium"
+          "name": "High"
         },
         "project": {
           "key": "ONB"

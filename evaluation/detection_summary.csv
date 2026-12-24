@@ -1,0 +1,5 @@
+source,n,tp,fp,fn,tn,precision,recall
+hand_cases_task,34,14,0,0,20,1.0000,1.0000
+hand_cases_account,26,13,0,0,13,1.0000,1.0000
+hard_set_account,1000,568,15,0,417,0.9743,1.0000
+hard_set_planted_task,760,520,0,0,240,1.0000,1.0000

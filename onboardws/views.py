@@ -14,7 +14,7 @@ from .review import QueueItem, QueueWeights, review_queue
 # ----- Baseline: the manual workflow. A list of accounts, then one task list per account. -----
 
 def baseline_account_list(accounts: Sequence[Account]) -> list[dict]:
-    """Account index with progress counts. No issue information: the reviewer has to open each account."""
+    """Account index: size, age, owners and progress counts, like a CRM list. No issue information: the reviewer has to open each account."""
     rows = []
     for a in accounts:
         stage = current_stage(a)
@@ -24,6 +24,10 @@ def baseline_account_list(accounts: Sequence[Account]) -> list[dict]:
                 "name": a.name,
                 "segment": a.segment.value,
                 "stage": STAGE_LABELS[stage] if stage else "Complete",
+                "arr": a.arr,
+                "contract_date": a.contract_date.isoformat(),
+                "csm": a.team[Role.CSM],
+                "account_exec": a.team[Role.ACCOUNT_EXEC],
                 "done": sum(t.status is Status.DONE for t in a.tasks),
                 "total": len(a.tasks),
             }

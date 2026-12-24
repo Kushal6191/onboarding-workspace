@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import random
 from typing import Any
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 
 from .checklist import validate_dependencies
@@ -91,9 +91,15 @@ MANAGER, EXEC = "Rachel Ames", "Daniel Cho"
 
 @dataclass(frozen=True)
 class Override:
-    """Plants an issue on one task. Ages are calendar days before the as-of date."""
+    """Plants an issue (or a benign look-alike) on one task. Ages are calendar days before the as-of date.
 
-    kind: str  # "blocked" | "stalled" | "late_active"
+    Kinds: "blocked", "stalled" (no update), "late_active" (past due but updated yesterday),
+    and the benign ones "paused" (customer-requested pause, no update), "extended" (late against the original
+    due date, inside an approved extension), "stale_done" (work finished but the status was never updated),
+    and "unblocked" (blocker cleared yesterday).
+    """
+
+    kind: str
     days: int
     reason: str = ""
     waiting_on: Role | None = None
@@ -160,13 +166,13 @@ def _simulate_account(
     seed_text: str,
     team: dict[Role, str],
     admin_name: str,
-    override_key: str | None,
-    override: Override | None,
+    overrides: dict[str, Override],
 ) -> tuple[list[Task], timedelta | None]:
     """Build one account's tasks. Returns (tasks, days to move the contract date earlier, or None).
 
-    The second value is set when the override cannot start on its required date with this contract
+    The second value is set when a planted task cannot start on its required date with this contract
     date; the caller then shifts the contract date earlier and calls again.
+    Overrides must not sit downstream of another override on the same account.
     """
     rng = random.Random(seed_text)
     templates = _applicable(segment)
@@ -175,6 +181,11 @@ def _simulate_account(
     actual_done: dict[str, date | None] = {}
     tasks: list[Task] = []
     need_shift: timedelta | None = None
+
+    def want(shift: timedelta) -> None:
+        nonlocal need_shift
+        if need_shift is None or shift > need_shift:
+            need_shift = shift
 
     def owner(role: Role) -> str:
         return admin_name if role is Role.CUSTOMER_ADMIN else team[role]
@@ -194,36 +205,57 @@ def _simulate_account(
             task_id=tid, account_id=acct_id, key=t.key, title=t.title, stage=t.stage, category=t.category,
             owner_role=t.role, owner_name=owner(t.role), depends_on=dep_ids,
         )
+        override = overrides.get(t.key)
         if any(d is None for d in dep_done):
-            if override is not None and t.key == override_key:
-                need_shift = timedelta(days=5)  # upstream work is not finished yet: start earlier and retry
+            if override is not None:
+                want(timedelta(days=5))  # upstream work is not finished yet: start earlier and retry
             tasks.append(Task(**common, status=Status.TODO, due=due, last_update=contract))
             actual_done[t.key] = None
             continue
         ready_at = max([d for d in dep_done if d is not None] + [contract])
         start = ready_at + timedelta(days=lag)
 
-        if override is not None and t.key == override_key:
-            if override.kind == "blocked":
-                since = as_of - timedelta(days=override.days)
+        if override is not None:
+            k, n = override.kind, override.days
+            if k == "blocked":
+                since = as_of - timedelta(days=n)
                 if ready_at > since:
-                    need_shift = ready_at - since
-                tasks.append(
-                    Task(**common, status=Status.BLOCKED, due=due, last_update=since, blocker=Blocker(override.reason, since, override.waiting_on or Role.CUSTOMER_ADMIN))
-                )
-            elif override.kind == "stalled":
-                last = as_of - timedelta(days=override.days)
+                    want(ready_at - since)
+                waiting = override.waiting_on or Role.CUSTOMER_ADMIN
+                tasks.append(Task(**common, status=Status.BLOCKED, due=due, last_update=since, blocker=Blocker(override.reason, since, waiting)))
+                actual_done[t.key] = None
+            elif k in ("stalled", "paused"):
+                last = as_of - timedelta(days=n)
                 if start > last:
-                    need_shift = start - last
-                tasks.append(Task(**common, status=Status.IN_PROGRESS, due=due, last_update=last, started_on=min(start, last)))
-            else:  # late_active
-                late_due = as_of - timedelta(days=override.days)
+                    want(start - last)
+                extra: dict[str, Any] = {"paused_until": as_of + timedelta(days=5)} if k == "paused" else {}
+                tasks.append(Task(**common, status=Status.IN_PROGRESS, due=due, last_update=last, started_on=min(start, last), **extra))
+                actual_done[t.key] = None
+            elif k in ("late_active", "extended"):
+                late_due = as_of - timedelta(days=n)
+                if ready_at > late_due:  # the task must have been actionable before it fell due
+                    want(ready_at - late_due)
                 if start > as_of - timedelta(days=2):
-                    need_shift = start - (as_of - timedelta(days=2))
+                    want(start - (as_of - timedelta(days=2)))
+                extra = {"extended_due": as_of + timedelta(days=7)} if k == "extended" else {}
                 tasks.append(
-                    Task(**common, status=Status.IN_PROGRESS, due=late_due, last_update=as_of - timedelta(days=1), started_on=min(start, as_of - timedelta(days=2)))
+                    Task(**common, status=Status.IN_PROGRESS, due=late_due, last_update=as_of - timedelta(days=1), started_on=min(start, as_of - timedelta(days=2)), **extra)
                 )
-            actual_done[t.key] = None
+                actual_done[t.key] = None
+            elif k == "stale_done":
+                last = as_of - timedelta(days=n)
+                if start > last:
+                    want(start - last)
+                # The work finished on the last update date, but the status was never changed. Dependents proceed.
+                tasks.append(Task(**common, status=Status.IN_PROGRESS, due=due, last_update=last, started_on=min(start, last)))
+                actual_done[t.key] = last
+            elif k == "unblocked":
+                if start > as_of - timedelta(days=2):
+                    want(start - (as_of - timedelta(days=2)))
+                tasks.append(Task(**common, status=Status.IN_PROGRESS, due=as_of + timedelta(days=3), last_update=as_of - timedelta(days=1), started_on=min(start, as_of - timedelta(days=2))))
+                actual_done[t.key] = None
+            else:
+                raise ValueError(f"unknown override kind {k}")
             continue
 
         finish = start + timedelta(days=dur)
@@ -238,6 +270,56 @@ def _simulate_account(
             tasks.append(Task(**common, status=Status.IN_PROGRESS, due=due, last_update=last, started_on=start))
             actual_done[t.key] = None
     return tasks, need_shift
+
+
+def build_accounts(
+    seed: int,
+    as_of: date,
+    segs: list[Segment],
+    plans: dict[int, dict[str, Override]],
+    names: list[str],
+    go_live_miss_days: dict[int, int] | None = None,
+    tag: str = "",
+    ages: dict[int, int] | None = None,
+) -> list[Account]:
+    """Build one account per entry of segs. plans maps an account index to its planted overrides.
+
+    go_live_miss_days maps an index to a number of calendar days by which the go-live target is moved before
+    as_of. Accounts that already finished first value are left alone (the caller checks).
+    """
+    accounts: list[Account] = []
+    for i, seg in enumerate(segs):
+        acct_id = f"ACC-{i + 1:03d}"
+        arng = random.Random(f"acct-{tag}{seed}-{i}")
+        team = {Role.CSM: _pick(arng, CSMS), Role.IMPLEMENTATION: _pick(arng, IMPLS), Role.ACCOUNT_EXEC: _pick(arng, AES), Role.SECURITY_REVIEWER: _pick(arng, SECS)}
+        admin = f"{_pick(arng, ADMIN_FIRST)} {_pick(arng, ADMIN_LAST)}"
+        lo, hi = ARR_RANGE[seg]
+        arr = _ri(arng, lo, hi) * 1000
+        tz = _pick(arng, TIMEZONES)
+        age = _ri(arng, *AGE_RANGE[seg])
+        if ages and i in ages:
+            age = ages[i]
+        contract = as_of - timedelta(days=age)
+        ovs = plans.get(i, {})
+        seed_text = f"sim-{tag}{seed}-{i}"
+        tasks, shift = _simulate_account(acct_id, seg, contract, as_of, seed_text, team, admin, ovs)
+        for _ in range(30):  # move the contract date earlier until the planted tasks are reachable
+            if shift is None:
+                break
+            contract = contract - timedelta(days=max(1, shift.days))
+            tasks, shift = _simulate_account(acct_id, seg, contract, as_of, seed_text, team, admin, ovs)
+        assert shift is None, "planted issue unreachable"
+        validate_dependencies(tasks)
+        go_live = contract + timedelta(days=GO_LIVE_DAYS[seg])
+        if go_live_miss_days and i in go_live_miss_days:
+            go_live = as_of - timedelta(days=go_live_miss_days[i])
+        accounts.append(
+            Account(
+                account_id=acct_id, name=names[i], segment=seg, plan=PLAN[seg], arr=arr, timezone=tz,
+                contract_date=contract, go_live_target=go_live, team=team, tasks=tuple(tasks),
+            )
+        )
+    return accounts
 
 
 def generate_dataset(seed: int = SEED_A, as_of: date = DEFAULT_AS_OF, blocker_index: int = 14) -> Dataset:
@@ -261,50 +343,15 @@ def generate_dataset(seed: int = SEED_A, as_of: date = DEFAULT_AS_OF, blocker_in
 
     names = [f"{a} {b}" for a in NAME_A for b in NAME_B]
     names = _shuffle(rng, names)[:N_ACCOUNTS]
-    accounts: list[Account] = []
-    seeded_task = ""
+    plans = {i: {scenarios[n][1]: scenarios[n][2]} for i, n in assigned.items()}
+    accounts = build_accounts(seed, as_of, segs, plans, names)
+    seeded_idx = blocker_index - 1
+    a = accounts[seeded_idx]
+    accounts[seeded_idx] = replace(a, arr=max(a.arr, 500_000))  # the seeded account is a large enterprise deal
     distractors: list[tuple[str, str, str]] = []
-    for i, seg in enumerate(segs):
-        acct_id = f"ACC-{i + 1:03d}"
-        arng = random.Random(f"acct-{seed}-{i}")
-        team = {Role.CSM: _pick(arng, CSMS), Role.IMPLEMENTATION: _pick(arng, IMPLS), Role.ACCOUNT_EXEC: _pick(arng, AES), Role.SECURITY_REVIEWER: _pick(arng, SECS)}
-        admin = f"{_pick(arng, ADMIN_FIRST)} {_pick(arng, ADMIN_LAST)}"
-        lo, hi = ARR_RANGE[seg]
-        arr = _ri(arng, lo, hi) * 1000
-        if assigned.get(i) == "seeded":
-            arr = max(arr, 500_000)  # the seeded account is a large enterprise deal
-        tz = _pick(arng, TIMEZONES)
-        age = _ri(arng, *AGE_RANGE[seg])
-        contract = as_of - timedelta(days=age)
-        scen = assigned.get(i)
-        okey, ov = (scenarios[scen][1], scenarios[scen][2]) if scen else (None, None)
-        seed_text = f"sim-{seed}-{i}"
-        tasks, shift = _simulate_account(acct_id, seg, contract, as_of, seed_text, team, admin, okey, ov)
-        for _ in range(30):  # move the contract date earlier until the planted issue is reachable
-            if shift is None:
-                break
-            contract = contract - timedelta(days=max(1, shift.days))
-            tasks, shift = _simulate_account(acct_id, seg, contract, as_of, seed_text, team, admin, okey, ov)
-        assert shift is None, "planted issue unreachable"
-        validate_dependencies(tasks)
-        if scen == "seeded":
-            seeded_task = f"{acct_id}/{okey}"
-        elif scen:
-            distractors.append((acct_id, f"{acct_id}/{okey}", scenarios[scen][3]))
-        accounts.append(
-            Account(
-                account_id=acct_id,
-                name=names[i],
-                segment=seg,
-                plan=PLAN[seg],
-                arr=arr,
-                timezone=tz,
-                contract_date=contract,
-                go_live_target=contract + timedelta(days=GO_LIVE_DAYS[seg]),
-                team=team,
-                tasks=tuple(tasks),
-            )
-        )
+    for i, n in sorted(assigned.items()):
+        if n != "seeded":
+            distractors.append((f"ACC-{i + 1:03d}", f"ACC-{i + 1:03d}/{scenarios[n][1]}", scenarios[n][3]))
     seeded_acct = f"ACC-{blocker_index:03d}"
-    seeded = SeededCase(seeded_acct, seeded_task, scenarios["seeded"][3], tuple(distractors))
+    seeded = SeededCase(seeded_acct, f"{seeded_acct}/{scenarios['seeded'][1]}", scenarios["seeded"][3], tuple(distractors))
     return Dataset(seed=seed, as_of=as_of, accounts=tuple(accounts), seeded=seeded)
