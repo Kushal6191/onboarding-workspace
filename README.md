@@ -1,5 +1,12 @@
 # Customer onboarding workspace for B2B SaaS
 
+**Problem:** New customers stall between signing a contract and getting value, because blockers sit unseen between teams.  
+**What I built:** A workspace with a checklist per role, automatic blocker escalation and a ranked review queue.  
+**Result:** The queue's top 3 caught 99.2% of critical accounts in simulated portfolios. Sorting by oldest blocker did as well, so the ranking alone is not the advantage. No real users have tested it yet.  
+**Data:** Synthetic accounts.
+
+![Customer onboarding workspace](docs/screenshot.png)
+
 Project 08 of my engineering management portfolio. The question: **which handoffs should an onboarding product support so that new accounts do not stall between contract signing and first value, and would it make account review at least 25% faster?**
 
 The project has four parts:
