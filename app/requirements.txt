@@ -1,0 +1,2 @@
+# Used by the hosted demo (Streamlit Community Cloud). Local setup: see the README.
+streamlit==1.69.0
