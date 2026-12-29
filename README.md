@@ -1,5 +1,7 @@
 # Customer onboarding workspace for B2B SaaS
 
+**[Try the live demo](https://kushalankush-customer-setup.streamlit.app/)** (free hosting: if it is asleep, press the wake button and wait about a minute)
+
 **Problem:** New customers stall between signing a contract and getting value, because blockers sit unseen between teams.  
 **What I built:** A workspace with a checklist per role, automatic blocker escalation and a ranked review queue.  
 **Result:** The queue's top 3 caught 99.2% of critical accounts in simulated portfolios. Sorting by oldest blocker did as well, so the ranking alone is not the advantage. No real users have tested it yet.  
